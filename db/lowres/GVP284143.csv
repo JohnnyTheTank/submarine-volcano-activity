@@ -1299,3 +1299,9 @@ date,src,n_passes,cls,level,dw_km2,bright_km2,dw_two_pass_km2
 2026-11-14,viirs,2,B,L1,0,0,0
 2026-11-15,viirs,2,B,L1,0,0,0
 2026-11-16,viirs,2,A,L1,0,0,0
+2026-11-17,viirs,2,A,L1,0,0,0
+2026-11-18,viirs,2,A,L2,1.12,0,0
+2026-11-19,viirs,2,B,L1,0,0,0
+2026-11-20,viirs,2,A,L1,0,0,0
+2026-11-21,viirs,2,A,L2,0.62,0,0
+2026-11-22,viirs,2,A,L1,0,0,0
