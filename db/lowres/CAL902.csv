@@ -250,3 +250,6 @@ date,src,n_passes,cls,level,dw_km2,bright_km2,dw_two_pass_km2
 2026-11-09,olci,2,B,L3,0,12.62,0
 2026-11-15,viirs,2,A,L1,1.19,0,0
 2026-11-18,viirs,2,A,L1,0,0,0
+2026-11-23,viirs,2,A,L3,12.94,0,3.44
+2026-11-25,viirs,2,B,L3,10.81,0.56,0
+2026-11-27,viirs,2,B,L1,0,0,0

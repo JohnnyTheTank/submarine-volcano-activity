@@ -1,16 +1,16 @@
 {
- "generated": "2026-11-23T02:54Z",
- "monitor_commit": "77f5be9",
+ "generated": "2026-11-28T13:14Z",
+ "monitor_commit": "a7e5514",
  "image_base": "https://gis.ikgm.net/submvolc",
  "cut": "2025-11-12T00:00:00Z",
  "first_pass": "2013-04-01",
- "last_pass": "2026-11-22",
+ "last_pass": "2026-11-28",
  "volcanoes": 204,
  "zones": 408,
- "passes": 244615,
- "quicklooks": 127969,
- "lowres_days": 193422,
- "episodes": 3930,
+ "passes": 244935,
+ "quicklooks": 128133,
+ "lowres_days": 194051,
+ "episodes": 3934,
  "episodes_by_class": {
   "known": 95,
   "likely": 77,
@@ -18,16 +18,16 @@
   "recurrent": 214,
   "airborne": 22,
   "undetermined": 161,
-  "nonvolcanic": 3185,
+  "nonvolcanic": 3189,
   "unreviewed": 100
  },
  "episodes_by_source": {
   "hindcast2": 3435,
-  "monitor": 318,
+  "monitor": 322,
   "olci_survey": 177
  },
  "episodes_by_review_status": {
-  "ai-reviewed": 3450,
+  "ai-reviewed": 3454,
   "automatic": 238,
   "human-reviewed": 242
  },
