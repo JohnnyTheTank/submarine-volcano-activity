@@ -10,6 +10,7 @@ curation/crosswalk_overrides.csv and curation/area_names.csv. Writes
     db/areas.csv       one row per area: the polygons of the AOI, and the archive's volcanoes that
                        fall in none of them
     db/index.json      what the map page needs: areas with their archive episodes
+    db/legacy_hidden.json  the archive's episodes the current monitor's record repeats (below)
     db/meta.json       the stamp of the build and the counts
 
 Records keep the zone ids they were made with; only this crosswalk says where they are shown, so
@@ -29,6 +30,15 @@ The low-resolution zone of a volcano (W-<volcano>) goes with the volcano's main 
 the first one placed). A volcano of the low-resolution survey only is placed by its position with
 rules 1, 2, 4, 5 and 7. A live zone goes to the area of the same id, else to the area its
 centroid lies in.
+
+Where the current monitor's record repeats the archive's, the archive's is not shown (the author,
+2026-12-01): a pass of an archive zone whose centre lies in the area (rule "inside") is repeated
+when the live record of the area has a pass of the same satellite on the same day; an archive
+episode is repeated when every one of its alert passes is; a low-resolution day when the area's
+live low-resolution record has the same day. The pages hide the repeated passes and days
+themselves (assets/js/data.js); the repeated episodes are listed in db/legacy_hidden.json and left
+out of db/index.json. The archive's passes that the live record lacks stay (Sentinel-2 of 2015 to
+2018, which Earth Engine holds only in part). Run this again after a hindcast is published.
 """
 
 from __future__ import annotations
@@ -190,6 +200,57 @@ def place_point(areas: Areas, v: dict, override: str | None) -> tuple:
     return None, "none", ""
 
 
+def repeated(cross: list[dict], episodes: list[dict]) -> tuple[set[str], dict[str, list[str]]]:
+    """The archive episodes the live record repeats, and per area the archive zones inside it whose
+    passes the live record can repeat (see the module's text)."""
+    live_of: dict[str, list[str]] = defaultdict(list)
+    for c in cross:
+        if c["source"] == "live":
+            live_of[c["area_id"]].append(c["zone_id"])
+    seen: dict[str, set[tuple[str, str]]] = {}
+    low: dict[str, set[str]] = {}
+    for aid, zs in live_of.items():
+        keys: set[tuple[str, str]] = set()
+        days: set[str] = set()
+        for z in zs:
+            keys |= {(r["time"][:10], r["sat"]) for r in read(LIVE / "passes" / f"{z}.csv")}
+            days |= {r["date"] for r in read(LIVE / "lowres" / f"{z}.csv")}
+        if keys:
+            seen[aid] = keys
+        if days:
+            low[aid] = days
+    inside: dict[str, list[str]] = defaultdict(list)
+    area_of: dict[str, str] = {}
+    for c in cross:
+        if c["source"] == "legacy" and c["rule"] == "inside" and c["area_id"] in seen:
+            inside[c["area_id"]].append(c["zone_id"])
+            area_of[c["zone_id"]] = c["area_id"]
+        if c["source"] == "legacy" and c["zone_id"].startswith("W-") and c["area_id"] in low:
+            area_of[c["zone_id"]] = c["area_id"]
+    passes: dict[str, list[dict]] = {}
+    lowres: dict[str, list[dict]] = {}
+    hidden: set[str] = set()
+    for e in episodes:
+        aid = area_of.get(e["zone_id"]) or area_of.get(e["zone_id"].removesuffix("-LS"))
+        if aid is None:
+            continue
+        vid = e["volcano_id"]
+        if e["tier"] == "lowres":
+            if vid not in lowres:
+                lowres[vid] = read(LEGACY / "lowres" / f"{vid}.csv")
+            alert = [d["date"] for d in lowres[vid] if e["start"] <= d["date"] <= e["end"] and d["level"] in ("L2", "L3")]
+            if alert and all(d in low[aid] for d in alert):
+                hidden.add(e["episode_id"])
+            continue
+        if vid not in passes:
+            passes[vid] = read(LEGACY / "passes" / f"{vid}.csv")
+        alert = [(p["time"][:10], p["sat"]) for p in passes[vid]
+                 if p["episode_id"] == e["episode_id"] and p["level"] in ("L2", "L3")]
+        if alert and all(k in seen[aid] for k in alert):
+            hidden.add(e["episode_id"])
+    return hidden, {a: sorted(z) for a, z in sorted(inside.items())}
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     aoi = json.loads((DB / "aoi.geojson").read_text(encoding="utf-8"))
@@ -265,9 +326,14 @@ def main() -> None:
             return "excluded"
         return "archive" if tier is None else "not_monitored"
 
+    hidden, inside = repeated(cross, episodes)
+    (DB / "legacy_hidden.json").write_text(json.dumps(dict(episodes=sorted(hidden), zones=inside), ensure_ascii=False,
+                                                       separators=(",", ":")) + "\n", encoding="utf-8")
     rows, index_areas = [], []
     eps_by_area: dict[str, list] = defaultdict(list)
     for e in episodes:
+        if e["episode_id"] in hidden:
+            continue
         aid = zone_area.get(e["zone_id"]) or zone_area.get(f"{e['volcano_id']}-A") or e["volcano_id"]
         eps_by_area[aid].append([e["start"], e["end"], CLASSES.index(e["class"])])
     for p in areas.props:
@@ -319,7 +385,7 @@ def main() -> None:
         areas=len(rows), areas_by_status=dict(sorted(stat.items())), legacy_only_areas=len(legacy_areas),
         legacy=dict(generated=lmeta.get("generated"), first_pass=lmeta.get("first_pass"), last_pass=lmeta.get("last_pass"),
                     volcanoes=lmeta.get("volcanoes"), passes=lmeta.get("passes"), episodes=lmeta.get("episodes")),
-        crosswalk=dict(Counter(f"{c['source']}:{c['rule']}" for c in cross)))
+        crosswalk=dict(Counter(f"{c['source']}:{c['rule']}" for c in cross)), legacy_hidden_episodes=len(hidden))
     (DB / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"areas {len(rows)} ({dict(stat)}), legacy-only {len(legacy_areas)}; crosswalk {meta['crosswalk']}")
 

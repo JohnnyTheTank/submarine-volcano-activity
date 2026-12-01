@@ -9,7 +9,7 @@ import {
   quicklookURL, showError,
 } from "./common.js";
 import { Timeline, ms, DAY } from "./timeline.js";
-import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyShown, LIVE, LEGACY } from "./data.js";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY } from "./data.js";
 
 renderChrome("");
 
@@ -18,6 +18,7 @@ const wantEpisode = new URLSearchParams(location.search).get("ep") || "";
 const $ = (x) => document.getElementById(x);
 const S = { zone: "", showDismissed: false, listDismissed: false, selected: null, target: wantEpisode };
 let A, R, feature, meta, liveMeta, legacyVols, zones, episodes, passes, lowres, periods, figures, ring, bands, reports, chart, passByKey, last;
+let nRepeated = 0;
 
 const siteOf = (z) => (z.endsWith("-LS") ? z.slice(0, -3) : z);
 const stamp = (p) => p.time.slice(0, 4) + p.time.slice(5, 7) + p.time.slice(8, 10) + "T" + p.time.slice(11, 13) + p.time.slice(14, 16);
@@ -65,7 +66,7 @@ async function load() {
       radius_km: "30", sensors: "lowres", part: "live" });
   }
   episodes = [
-    ...legEps.filter((e) => episodeArea(e, zoneArea) === id && legacyShown(A, e.start)).map((e) => ({ ...e, part: "legacy" })),
+    ...legEps.filter((e) => episodeArea(e, zoneArea) === id && legacyEpisodeShown(all, e)).map((e) => ({ ...e, part: "legacy" })),
     ...liveEps.filter((e) => A.live.includes(e.volcano_id)).map((e) => ({ ...e, part: "live" })),
   ].map((e) => ({ ...e, t0: ms(e.start), t1: ms(e.end) }));
   const lastT = ms(last) + DAY;
@@ -86,15 +87,17 @@ async function load() {
     loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
     loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
-  const legRows = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)) && legacyShown(A, p.time));
+  const shown = legacyPassTest(A, livP.flat());
+  const legRows = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)) && shown(p));
+  nRepeated = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)) && !shown(p)).length;
   passes = [...legRows.map((p) => ({ ...p, part: "legacy" })), ...livP.flat().map((p) => ({ ...p, part: "live" }))]
     .map((p) => ({ ...p, t: ms(p.time), dw: Number(p.dw_km2 || 0), alert: p.level === "L2" || p.level === "L3", img: p.img === "1",
       site: siteOf(p.zone_id) }))
     .sort((a, b) => a.t - b.t);
   passByKey = new Map(passes.map((p) => [obsId(p), p]));
   const seenDay = new Set();
-  lowres = [...legL.flat().filter((d) => legacyShown(A, d.date)).map((d) => ({ ...d, part: "legacy" })),
-    ...livL.flat().map((d) => ({ ...d, part: "live" }))]
+  // A day of both parts is the live part's day (the live days come first).
+  lowres = [...livL.flat().map((d) => ({ ...d, part: "live" })), ...legL.flat().map((d) => ({ ...d, part: "legacy" }))]
     .filter((d) => (seenDay.has(d.date) ? false : (seenDay.add(d.date), true)))
     .map((d) => ({ ...d, t: ms(d.date), dw: Number(d.dw_km2 || 0), alert: d.level === "L2" || d.level === "L3" }))
     .sort((a, b) => a.t - b.t);
@@ -155,7 +158,7 @@ function renderHead() {
       fact("v.facts.coverage", lz.sensors ? t("coverage." + (lz.sensors === "s2" ? "s2" : lz.sensors.includes("s2") ? "s2+landsat" : lz.sensors === "landsat" ? "landsat" : "lowres_only")) : ""),
       fact("v.facts.baseline", baseline ? t("baseline." + baseline) : "")),
     R.tier_note ? el("p", { class: "summary" }, el("b", { text: t("a.note") + ": " }), R.tier_note) : null,
-    A.liveFrom && A.legacy.length ? el("p", { class: "notice", text: t("a.liveFrom", { d: A.liveFrom }) }) : null,
+    A.liveFrom && nRepeated ? el("p", { class: "notice", text: t("a.repeated", { d: A.liveFrom, n: nRepeated.toLocaleString() }) }) : null,
     ...legacyVols.map((v) => {
       const sum = noteText(v, "summary");
       if (!sum.text) return null;

@@ -278,9 +278,15 @@ def check_site() -> None:
     index = json.loads((SITE / "index.json").read_text(encoding="utf-8"))
     if len(index["areas"]) != len(areas):
         fail(f"index.json: {len(index['areas'])} areas, areas.csv {len(areas)}")
-    n_legacy = len(read(DB / "episodes.csv"))
-    if (n := sum(len(a["episodes"]) for a in index["areas"])) != n_legacy:
-        fail(f"index.json: {n} archive episodes placed, the archive has {n_legacy}")
+    legacy_ids = {e["episode_id"] for e in read(DB / "episodes.csv")}
+    hidden_path = SITE / "legacy_hidden.json"
+    hidden = set(json.loads(hidden_path.read_text(encoding="utf-8"))["episodes"]) if hidden_path.exists() else set()
+    if hidden - legacy_ids:
+        fail(f"legacy_hidden.json: {len(hidden - legacy_ids)} episodes the archive does not have")
+    # Every archive episode is placed in an area, or left out because the live record repeats it.
+    if (n := sum(len(a["episodes"]) for a in index["areas"])) + len(hidden) != len(legacy_ids):
+        fail(f"index.json: {n} archive episodes placed and {len(hidden)} repeated by the live record, "
+             f"the archive has {len(legacy_ids)}")
     meta = json.loads((SITE / "meta.json").read_text(encoding="utf-8"))
     if meta["areas"] != len(areas) or meta["aoi"]["areas"] != len(feats):
         fail("meta.json: counts of areas differ from the tables")

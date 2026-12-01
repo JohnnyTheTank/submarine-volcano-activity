@@ -10,13 +10,19 @@ export const LEGACY = DB + "legacy/";
 
 /** {areas, byId, meta, liveMeta, liveZones}: every area with its episodes of both parts. */
 export async function loadAreas() {
-  const [index, meta, liveIndex, liveMeta, liveZones] = await Promise.all([
+  const [index, meta, liveIndex, liveMeta, liveZones, hiddenRaw] = await Promise.all([
     loadJSON(DB + "index.json"), loadJSON(DB + "meta.json"),
     loadJSON(LIVE + "index.json").catch(() => ({ zones: {} })),
     loadJSON(LIVE + "meta.json").catch(() => null),
     loadJSON(LIVE + "zones.json").catch(() => ({ zones: {}, excluded: {} })),
+    loadJSON(DB + "legacy_hidden.json").catch(() => ({ episodes: [], zones: {} })),
   ]);
-  const byId = new Map(index.areas.map((a) => [a.id, { ...a, episodes: [...a.episodes], liveStats: null, liveFrom: "" }]));
+  // Where the current monitor's record repeats the archive's (the same satellite on the same day),
+  // the archive's record is not shown (the author, 2026-12-01; tools/build_site.py). The index
+  // already leaves out the repeated episodes; the pages leave out the repeated passes and days.
+  const hidden = new Set(hiddenRaw.episodes || []);
+  const byId = new Map(index.areas.map((a) => [a.id, { ...a, episodes: [...a.episodes], liveStats: null, liveFrom: "",
+    repeatZones: new Set((hiddenRaw.zones || {})[a.id] || []) }]));
   // A live zone shows under the area the build placed it in, else under the area of the same id.
   const placed = new Map();
   for (const a of byId.values()) for (const z of a.live) placed.set(z, a.id);
@@ -24,13 +30,11 @@ export async function loadAreas() {
     const a = byId.get(placed.get(z) || z);
     if (!a) continue;
     if (!a.live.includes(z)) a.live.push(z);
-    // Where the current monitor's record begins, it replaces the archive's (the author, 2026-12-01).
     if (s.first_pass && (!a.liveFrom || s.first_pass < a.liveFrom)) a.liveFrom = s.first_pass;
   }
   for (const [z, s] of Object.entries(liveIndex.zones || {})) {
     const a = byId.get(placed.get(z) || z);
     if (!a) continue;
-    if (!a.liveStats) a.episodes = a.episodes.filter((e) => !a.liveFrom || e[0] < a.liveFrom);
     a.episodes.push(...(s.episodes || []));
     a.liveStats = s;
   }
@@ -45,12 +49,22 @@ export async function loadAreas() {
     if (a && a.status !== "monitored") { a.status = "excluded"; a.excluded = reason; }
   }
   const areas = [...byId.values()];
-  return { areas, byId, meta, liveMeta, liveZones };
+  return { areas, byId, meta, liveMeta, liveZones, hidden };
 }
 
-/** Whether a record of the archive is shown: not from the day the area's current record begins. */
-export function legacyShown(a, day) {
-  return !a || !a.liveFrom || !day || day.slice(0, 10) < a.liveFrom;
+/** Whether an episode of the archive is shown: not when the current record repeats all its alerts. */
+export function legacyEpisodeShown(all, e) {
+  return !all.hidden.has(e.episode_id);
+}
+
+/** A test for the archive's passes of an area: false for a pass of a zone inside the area that the
+ *  area's live passes repeat (the same satellite on the same day). */
+export function legacyPassTest(a, livePasses) {
+  const keys = new Set(livePasses.map((p) => `${p.time.slice(0, 10)}|${p.sat}`));
+  return (p) => {
+    const z = p.zone_id.endsWith("-LS") ? p.zone_id.slice(0, -3) : p.zone_id;
+    return !(a.repeatZones.has(z) && keys.has(`${p.time.slice(0, 10)}|${p.sat}`));
+  };
 }
 
 /** The last day with data, of either part. */

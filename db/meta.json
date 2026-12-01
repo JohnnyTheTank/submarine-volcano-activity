@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T06:09Z",
+ "generated": "2026-12-01T13:04Z",
  "image_base": "https://gis.ikgm.net/submvolc",
  "aoi": {
   "version": "v3",
@@ -37,5 +37,6 @@
   "legacy:volcano_name": 8,
   "legacy:main_zone": 169,
   "live:same_id": 114
- }
+ },
+ "legacy_hidden_episodes": 106
 }

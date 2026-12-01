@@ -10,8 +10,9 @@ The record has two parts, shown together on every page.
 - The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.
 - The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).
 
-Where the current monitor has a record for an area, its record replaces the archive's from the day of its first pass there; the current monitor also searches the image archives back in time, and where it has done so its record begins with that search.
-The archive's passes and episodes from that day on are not shown on the pages; they remain in the data files.
+The current monitor also searches the image archives back in time (from April 2013 for the areas of tiers 1 and 2).
+Where its record repeats the archive's (the same satellite on the same day, at an archive zone whose centre lies in the area), the archive's pass is not shown on the pages, nor an archive episode whose alert passes are all repeated; they remain in the data files.
+The archive's other passes stay, among them most Sentinel-2 passes of 2015 to 2018, which Earth Engine holds only in part.
 
 This is not a volcano warning and not official volcano information.
 The reviews were made with the help of AI (Claude, by Anthropic), and most records have not been checked by a person.

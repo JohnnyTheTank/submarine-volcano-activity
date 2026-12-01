@@ -84,6 +84,7 @@ def test_built_site_tables_agree():
     legacy_zones = {z["zone_id"] for z in read(ROOT / "db" / "legacy" / "zones.csv")}
     assert legacy_zones == {r["zone_id"] for r in cross if r["source"] == "legacy"}
     index = json.loads((ROOT / "db" / "index.json").read_text(encoding="utf-8"))
-    assert sum(len(a["episodes"]) for a in index["areas"]) == len(read(ROOT / "db" / "legacy" / "episodes.csv"))
+    hidden = json.loads((ROOT / "db" / "legacy_hidden.json").read_text(encoding="utf-8"))["episodes"]
+    assert sum(len(a["episodes"]) for a in index["areas"]) + len(hidden) == len(read(ROOT / "db" / "legacy" / "episodes.csv"))
     names = read(ROOT / "curation" / "area_names.csv")
     assert all(r["area_id"] in areas for r in names)
