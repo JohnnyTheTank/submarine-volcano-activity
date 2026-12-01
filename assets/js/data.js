@@ -16,7 +16,7 @@ export async function loadAreas() {
     loadJSON(LIVE + "meta.json").catch(() => null),
     loadJSON(LIVE + "zones.json").catch(() => ({ zones: {}, excluded: {} })),
   ]);
-  const byId = new Map(index.areas.map((a) => [a.id, { ...a, episodes: [...a.episodes], liveStats: null }]));
+  const byId = new Map(index.areas.map((a) => [a.id, { ...a, episodes: [...a.episodes], liveStats: null, liveFrom: "" }]));
   // A live zone shows under the area the build placed it in, else under the area of the same id.
   const placed = new Map();
   for (const a of byId.values()) for (const z of a.live) placed.set(z, a.id);
@@ -24,6 +24,13 @@ export async function loadAreas() {
     const a = byId.get(placed.get(z) || z);
     if (!a) continue;
     if (!a.live.includes(z)) a.live.push(z);
+    // Where the current monitor's record begins, it replaces the archive's (the author, 2026-12-01).
+    if (s.first_pass && (!a.liveFrom || s.first_pass < a.liveFrom)) a.liveFrom = s.first_pass;
+  }
+  for (const [z, s] of Object.entries(liveIndex.zones || {})) {
+    const a = byId.get(placed.get(z) || z);
+    if (!a) continue;
+    if (!a.liveStats) a.episodes = a.episodes.filter((e) => !a.liveFrom || e[0] < a.liveFrom);
     a.episodes.push(...(s.episodes || []));
     a.liveStats = s;
   }
@@ -39,6 +46,11 @@ export async function loadAreas() {
   }
   const areas = [...byId.values()];
   return { areas, byId, meta, liveMeta, liveZones };
+}
+
+/** Whether a record of the archive is shown: not from the day the area's current record begins. */
+export function legacyShown(a, day) {
+  return !a || !a.liveFrom || !day || day.slice(0, 10) < a.liveFrom;
 }
 
 /** The last day with data, of either part. */

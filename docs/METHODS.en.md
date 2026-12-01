@@ -10,6 +10,9 @@ The record has two parts, shown together on every page.
 - The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.
 - The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).
 
+Where the current monitor has a record for an area, its record replaces the archive's from the day of its first pass there; the current monitor also searches the image archives back in time, and where it has done so its record begins with that search.
+The archive's passes and episodes from that day on are not shown on the pages; they remain in the data files.
+
 This is not a volcano warning and not official volcano information.
 The reviews were made with the help of AI (Claude, by Anthropic), and most records have not been checked by a person.
 Please read the section "Limits" below before you use the data.
@@ -93,6 +96,9 @@ The review had three stages.
 The field "Basis" of an episode says which stage its class comes from.
 Each episode also carries a review status, as earthquake catalogues do: "human-reviewed" when the author has judged it from the images, "AI-reviewed" when only the AI-assisted review has looked at it, and "automatic" when nobody has looked at it: it rests on the screening and a date match, or on a decision taken for its whole zone.
 The status carries the day of the author's review; passes added to an episode after that day were not part of it.
+
+The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after.
+Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away.
 
 The archives were searched twice in November 2026; the notes call the two runs the first and the second hindcast and refer to their reports.
 The second run kept the review of the first for every episode that overlaps an episode reviewed there.

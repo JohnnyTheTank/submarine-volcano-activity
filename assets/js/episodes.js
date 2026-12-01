@@ -4,7 +4,7 @@ import {
   CLASSES, RANK, LANG, t, el, clear, renderChrome, loadCSV, onLang, applyI18n, countryName,
   classLabel, classBadge, phenomena, fmtNum, noteText, toCSV, download, showError,
 } from "./common.js";
-import { loadAreas, loadCrosswalk, episodeArea, areaName, LIVE, LEGACY } from "./data.js";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, legacyShown, LIVE, LEGACY } from "./data.js";
 
 renderChrome("episodes");
 
@@ -101,7 +101,8 @@ async function main() {
   const [legacy, live, all, cross] = await Promise.all([loadCSV(LEGACY + "episodes.csv"), loadCSV(LIVE + "episodes.csv", { optional: true }),
     loadAreas(), loadCrosswalk()]);
   rows = [...legacy.map((e) => ({ ...e, part: "legacy" })), ...live.map((e) => ({ ...e, part: "live" }))]
-    .map((e) => ({ ...e, area_id: episodeArea(e, cross.zoneArea) }));
+    .map((e) => ({ ...e, area_id: episodeArea(e, cross.zoneArea) }))
+    .filter((e) => e.part === "live" || legacyShown(all.byId.get(e.area_id), e.start));
   area = all.byId;
   const years = [...new Set(rows.flatMap((e) => [e.start.slice(0, 4), e.end.slice(0, 4)]))].sort();
   for (const [idSel, first] of [["y0", years[0]], ["y1", years[years.length - 1]]]) {
