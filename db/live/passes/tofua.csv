@@ -1,0 +1,4 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+tofua,2026-11-12T21:42,L9,B,0.39,L3,dw+th,7.052,white,2.29,,0,,4,0,tofua_20261112,0
+tofua,2026-11-22T22:01,S2B,C,0.01,L0,,,,,,,,,,,0
+tofua,2026-11-27T22:01,S2C,B,0.53,L1,,0.032,green,3.98,,0,,9,0,,0

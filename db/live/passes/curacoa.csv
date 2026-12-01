@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+curacoa,2026-11-12T21:41,L9,C,0,L0,,,,,,,,,,,0
+curacoa,2026-11-13T21:35,L8,A,1,L1,,0.022,white,1.21,,0,,0,0,,0
+curacoa,2026-11-21T21:35,L9,C,0,L0,,,,,,,,,,,0
+curacoa,2026-11-22T22:00,S2B,A,0.84,L1,,0,,,,0,,0,0,,0
+curacoa,2026-11-24T21:50,S2C,B,0.31,L1,,0.027,white,1.74,,0,,0,0,,0
+curacoa,2026-11-27T22:00,S2C,C,0,L0,,,,,,,,,,,0
+curacoa,2026-11-29T21:50,S2B,A,0.91,L1,,0.233,white,1.32,,0,,0,0,,0

@@ -1,0 +1,5 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+dakataua,2026-11-13T00:06,L8,C,0,L0,,,,,,,,,,,0
+dakataua,2026-11-21T00:06,L9,B,0.42,L2,dw,7.3,green,1.98,,0,,0,0,dakataua_20261121,0
+dakataua,2026-11-23T00:28,S2C,C,0,L0,,,,,,,,,,,0
+dakataua,2026-11-28T00:28,S2B,B,0.62,L1,,0.522,green,4.29,,0,,0,0,,0

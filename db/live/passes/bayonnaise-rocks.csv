@@ -1,0 +1,10 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+bayonnaise-rocks,2026-11-08T01:17,L8,A,0.96,L1,,0,,,,0,,0,0,,0
+bayonnaise-rocks,2026-11-09T01:10,L9,C,0,L0,,,,,,,,,,,0
+bayonnaise-rocks,2026-11-16T01:17,L9,A,0.95,L1,,0,,,,0,,0,0,,0
+bayonnaise-rocks,2026-11-17T01:11,L8,C,0.24,L0,,,,,,,,,,,0
+bayonnaise-rocks,2026-11-22T01:38,S2B,C,0,L0,,,,,,,,,,,0
+bayonnaise-rocks,2026-11-24T01:28,S2C,A,0.98,L1,,0.032,white,0.25,,0,,0,0,,0
+bayonnaise-rocks,2026-11-25T01:10,L9,C,0.12,L0,,,,,,,,,,,0
+bayonnaise-rocks,2026-11-27T01:38,S2C,C,0,L0,,,,,,,,,,,0
+bayonnaise-rocks,2026-11-29T01:28,S2B,C,0.23,L0,,,,,,,,,,,0

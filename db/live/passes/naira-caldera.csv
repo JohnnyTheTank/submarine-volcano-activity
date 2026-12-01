@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+naira-caldera,2026-11-07T01:33,L9,C,0.13,L0,,,,,,,,,,,0
+naira-caldera,2026-11-08T01:27,L8,B,0.57,L1,,0,,,,0,,0,0,,0
+naira-caldera,2026-11-15T01:33,L8,B,0.52,L1,,0.065,white,1.17,,0,,0,0,,0
+naira-caldera,2026-11-16T01:27,L9,C,0,L0,,,,,,,,,,,0
+naira-caldera,2026-11-22T01:48,S2B,C,0,L0,,,,,,,,,,,0
+naira-caldera,2026-11-23T01:33,L9,C,0.25,L0,,,,,,,,,,,0
+naira-caldera,2026-11-27T01:48,S2C,C,0.01,L0,,,,,,,,,,,0

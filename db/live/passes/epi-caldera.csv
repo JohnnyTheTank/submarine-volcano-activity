@@ -1,0 +1,7 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+epi-caldera,2026-11-09T22:49,L9,A,0.86,L1,,0.374,white,2.54,,0,,0,0,,0
+epi-caldera,2026-11-20T23:01,S2B,B,0.49,L1,,0,,,,0,,0,0,,0
+epi-caldera,2026-11-23T23:10,S2B,B,0.62,L1,,0,,,,0,,0,0,,0
+epi-caldera,2026-11-25T22:49,L9,B,0.55,L1,,0.195,white,5.99,,0,,0,0,,0
+epi-caldera,2026-11-25T23:00,S2C,A,0.71,L1,,0,,,,0,,0,0,,0
+epi-caldera,2026-11-28T23:10,S2C,C,0.16,L0,,,,,,,,,,,0

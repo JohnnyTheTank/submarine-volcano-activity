@@ -14,17 +14,25 @@
 <div data-lang-block="en" lang="en">
 <h1>Methods and data</h1>
 <h2>This database</h2>
-<p>This database records what public satellite imagery has shown at shallow submarine volcanoes around the world since 2013: discoloured water, floating matter such as pumice, new land, thermal anomalies and bands in the air. It covers 204 volcanoes. Every satellite pass is screened by the same rules; the passes that raise an alert are grouped into episodes, and the episodes are reviewed. A few are not reviewed yet and are marked so.</p>
-<p>The record up to November 2025 comes from a hindcast through the image archives. Later records come from the monitoring system and are updated whenever the monitoring runs. The monitoring is built to run twice a week; as of November 2026 the routine runs have not yet begun.</p>
+<p>This database records what public satellite imagery has shown at shallow submarine volcanoes around the world since 2013: discoloured water, floating matter such as pumice, new land, thermal anomalies and bands in the air. Every satellite pass is screened by rules; the passes that raise an alert are grouped into episodes, and the episodes are reviewed. Some are not reviewed yet and are marked so.</p>
+<p>The record has two parts, shown together on every page.</p>
+<ul>
+<li>The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.</li>
+<li>The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).</li>
+</ul>
 <p>This is not a volcano warning and not official volcano information. The reviews were made with the help of AI (Claude, by Anthropic), and most records have not been checked by a person. Please read the section "Limits" below before you use the data.</p>
 <h2>Targets and monitoring zones</h2>
 <p>The targets are submarine volcanoes whose summit or vent is shallow enough for activity to show at the sea surface, submarine vents around volcanic islands, and submarine calderas. The author chose them from the volcano list of the Smithsonian's Global Volcanism Program (GVP) and from the literature.</p>
 <p>Each volcano has monitoring zones. A high-resolution zone is a circle of 2 to 20 km radius around a summit, a vent or a caldera; there are 193 of them at 169 volcanoes. The low-resolution zone is one circle of 30 km radius per volcano. Sentinel-2 and Landsat do not image 35 of the volcanoes, which are watched in low-resolution imagery only.</p>
+<h2>Areas of interest</h2>
+<p>The site is organised by the author's list of areas of interest: 754 polygons drawn round shallow summits, vents, islands and calderas, in four tiers. The current monitor watches the 119 areas of tiers 1 and 2, except five in harbours and bays beside towns, where ships and turbid coastal water raise candidates on most clear passes (Wakamiko, Shinjima, Rabaul, Campi Flegrei, Santorini). The areas of tiers 3 and 4 are shown with their shape and the height of their top, but they are not watched. The list will change; the records keep the zones they were made with, and the site places each zone in an area when it is built.</p>
+<p>A zone of the archive is shown in the area its centre lies in, else in an area of the same name or one within 5 km, else with the other zones of its volcano. 41 volcanoes of the archive lie in no area; they are shown as places of the archive only. The rules are given with the table <code>crosswalk.csv</code> in <code>docs/DATA.md</code>.</p>
 <h2>Imagery</h2>
 <table><thead><tr><th>Tier</th><th>Sensors</th><th>Pixel</th><th>Period in the database</th></tr></thead><tbody>
 <tr><td>High resolution</td><td>Sentinel-2 (L2A), Landsat 8 and 9 (Collection 2 Level-2)</td><td>screened at 20 to 80 m: most passes at 40 m, most Landsat passes at 60 m</td><td>from April 2013</td></tr>
 <tr><td>Low resolution</td><td>Sentinel-3 OLCI; daily VIIRS images of NASA GIBS; MODIS is also used to check candidates</td><td>300 m (OLCI); the VIIRS images are served on a 250 m grid</td><td>from November 2017</td></tr>
 </tbody></table>
+<p>The current monitor reads the same Sentinel-2 and Landsat products on Google Earth Engine, at 20 m (Sentinel-2; 40 m for large areas) and 30 m (Landsat), every Landsat pass included; its low-resolution lane uses the daily VIIRS images only.</p>
 <h2>Screening</h2>
 <p>For every pass the first decision is whether the sea surface was visible. If 70 % or more of the pixels of the zone's circle are neither cloud nor cloud shadow the pass is class A, with 30 % or more class B, with less class C. A pass of class C counts as "not seen", never as "nothing there".</p>
 <p>On a pass with the sea visible the following are measured.</p>
@@ -84,10 +92,11 @@
 <li>Landsat takes more sun glint than Sentinel-2, and a larger share of its alerts was dismissed. A part of the Landsat passes of 2022 could not be read.</li>
 <li>The hindcast, which ends on 11 November 2025, read Landsat for every zone. The monitoring system reads Landsat only for the zones Sentinel-2 does not image, so from 12 November 2025 the zones of both sensors have Sentinel-2 passes only.</li>
 <li>An AI review both overlooks and misreads. An area is the sum of the pixels the rules took as candidates, not a calibrated measurement.</li>
+<li>The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts only, and an episode no one has looked at yet is marked "not reviewed". The parts overlap in November 2026, where the same scene can appear in both.</li>
 </ul>
 <h2>Data</h2>
-<p>The tables are in <code>db/</code> of the GitHub repository, as CSV (UTF-8) and JSON. All times are UTC.</p>
-<table><thead><tr><th>File</th><th>Content</th></tr></thead><tbody>
+<p>The tables are in <code>db/</code> of the GitHub repository, as CSV (UTF-8) and JSON. All times are UTC. <code>db/aoi.geojson</code> holds the areas of interest, <code>db/areas.csv</code> one row per area and <code>db/crosswalk.csv</code> the area each zone is shown in. The archive is under <code>db/legacy/</code>, the current monitor's part under <code>db/live/</code>, with the same columns where the tables are alike.</p>
+<table><thead><tr><th>File (in <code>db/legacy/</code>)</th><th>Content</th></tr></thead><tbody>
 <tr><td><code>volcanoes.csv</code>, <code>zones.csv</code></td><td>The volcanoes and their monitoring zones</td></tr>
 <tr><td><code>episodes.csv</code></td><td>Every episode with its class, basis and review note (Japanese and English)</td></tr>
 <tr><td><code>passes/&lt;volcano&gt;.csv</code></td><td>Every high-resolution pass, including the passes without an alert and those with the sea not visible</td></tr>
@@ -97,7 +106,7 @@
 <tr><td><code>records/</code></td><td>Records of concentric ring waves and of airborne bands</td></tr>
 </tbody></table>
 <p>The fields are described in <code>docs/DATA.md</code> of the repository.</p>
-<p>For every pass with the sea visible there is a JPEG image of 640 by 320 pixels. The left half is true colour, the right half the short-wave infrared composite, and the circle is the monitoring zone. The address is <code>https://gis.ikgm.net/submvolc/ql/&lt;zone&gt;/&lt;zone&gt;_&lt;time&gt;_&lt;satellite&gt;.jpg</code>.</p>
+<p>For every pass with the sea visible there is a JPEG image of 640 by 320 pixels. The left half is true colour, the right half the short-wave infrared composite, and the circle (in the current monitor's images, the polygon) is the monitoring zone. The address is <code>https://gis.ikgm.net/submvolc/ql/&lt;zone&gt;/&lt;zone&gt;_&lt;time&gt;_&lt;satellite&gt;.jpg</code>.</p>
 <h2>Sources</h2>
 <ul>
 <li>Sentinel-2 and Sentinel-3: contains modified Copernicus Sentinel data (2015 to 2026), obtained from Element 84's Earth Search, Microsoft's Planetary Computer and Google Cloud's public copy of the Sentinel-2 products.</li>
@@ -106,6 +115,8 @@
 <li>Eruption periods and volcano numbers: Volcanoes of the World, Global Volcanism Program, Smithsonian Institution (retrieved on 11 November 2026).</li>
 <li>The positions of ten hydrothermal sites and the names of eleven targets without a GVP number: InterRidge Vents Database.</li>
 <li>Observations by aircraft and ship at the volcanoes of Japan: made by editing the Japan Coast Guard's database of submarine volcanoes (海域火山データベース, <a href="https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm">https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm</a>, used on 14 November 2026). The author of this database extracted the records since 2013, sorted them and summarised them in English.</li>
+<li>The current monitor: Sentinel-2 (contains modified Copernicus Sentinel data 2026) and Landsat 8 and 9 (USGS) read on Google Earth Engine, with Google's Cloud Score+ for cloud; ESA WorldCover and the Copernicus DEM (GLO-30) for the coast.</li>
+<li>The areas of interest are the author's. The height of their top is read from the GEBCO 2025 Grid (GEBCO Compilation Group 2025) or from the author's compilation of ship-track bathymetry (CSTB).</li>
 <li>The land on the map is from Natural Earth; the map is drawn with Leaflet.</li>
 </ul>
 <h2>Terms of use and citation</h2>
@@ -117,17 +128,25 @@
 <div data-lang-block="ja" lang="ja">
 <h1>方法とデータ</h1>
 <h2>このデータベース</h2>
-<p>このデータベースは、世界の浅い海底火山に公開の衛星画像で何が写ったかを 2013 年から記録したものです。記録する現象は変色水、軽石などの浮遊物、新しい陸、熱異常、大気中の帯です。対象は 204 火山で、衛星が通過するたびに同じ規則でふるい分け、警戒になった通過をエピソードにまとめて判定しています。まだ判定していないエピソードも少数あり、未判定と表示しています。</p>
-<p>2025 年 11 月までの記録は衛星画像の保管庫をさかのぼって調べた結果です。それ以降は監視システムの記録で、監視を実行するたびに更新します。監視は週 2 回の実行を想定して作ってありますが、2026 年 11 月の時点では定期の実行をまだ始めていません。</p>
+<p>このデータベースは、世界の浅い海底火山に公開の衛星画像で何が写ったかを 2013 年から記録したものです。記録する現象は変色水、軽石などの浮遊物、新しい陸、熱異常、大気中の帯です。衛星が通過するたびに規則でふるい分け、警戒になった通過をエピソードにまとめて判定しています。まだ判定していないエピソードもあり、未判定と表示しています。</p>
+<p>記録は 2 つの部分からなり、どのページでも合わせて表示しています。</p>
+<ul>
+<li>旧版の記録 (2013 年〜2026 年 11 月)。最初の監視システムの記録で、204 火山に円形の監視区域を置いていました。2025 年 11 月までは衛星画像の保管庫をさかのぼって調べた結果、それ以降はそのシステムの実行の結果です。この部分はもう変わりません。</li>
+<li>現行の監視。2026 年 11 月から Google Earth Engine 上で週 2 回実行し、実行のたびに自分の部分を更新します。作者の監視区域の一覧 (次の節) の Tier 1 と 2 の区域を見ています。</li>
+</ul>
 <p>これは火山の警報ではなく、公的な火山情報でもありません。判定には AI (Anthropic の Claude) を使っており、大半の記録は人が確かめていません。下の「限界」の節を読んだうえで使ってください。</p>
 <h2>対象と監視区域</h2>
 <p>対象は、山頂や火口が浅く、活動が海面に現れうる海底火山、火山島のまわりの海底火口、海底カルデラです。スミソニアンの Global Volcanism Program (GVP) の火山一覧と文献から、作者が選びました。</p>
 <p>火山ごとに監視区域を置いています。高解像度の区域は山頂、火口、カルデラを囲む半径 2〜20 km の円で、169 火山に 193 あります。低解像度の区域は 1 火山に 1 つで、半径 30 km の円です。35 火山は Sentinel-2 と Landsat が撮影していないので、低解像度の画像だけで見ています。</p>
+<h2>監視の区域</h2>
+<p>サイトは作者の監視区域の一覧に沿って構成しています。浅い山頂、火口、島、カルデラを囲む 754 のポリゴンで、4 段階の Tier に分かれます。現行の監視は Tier 1 と 2 の 119 区域を見ています。ただし、町に面した港や湾にあり、船と濁った沿岸水のために晴れた通過の多くが候補になる 5 区域 (若尊、新島、ラバウル、カンピ・フレグレイ、サントリーニ) は外しています。Tier 3 と 4 の区域は形と頂部の高さを示していますが、監視はしていません。一覧は今後も変わります。記録は作られたときの監視区域のまま残し、サイトを作るときにどの区域に表示するかを決めます。</p>
+<p>旧版の監視区域は、中心が入る区域に表示します。入る区域がなければ、名前の同じ区域か 5 km 以内の区域に、それもなければ同じ火山のほかの区域と一緒に表示します。旧版の 41 火山はどの区域にも入らず、旧版の記録だけの場所として表示しています。規則は <code>docs/DATA.md</code> の <code>crosswalk.csv</code> の項にあります。</p>
 <h2>使っている画像</h2>
 <table><thead><tr><th>系統</th><th>センサー</th><th>画素</th><th>データベースの期間</th></tr></thead><tbody>
 <tr><td>高解像度</td><td>Sentinel-2 (L2A)、Landsat 8 と 9 (Collection 2 Level-2)</td><td>ふるい分けは 20〜80 m。大半の通過は 40 m、Landsat の大半は 60 m</td><td>2013 年 4 月から</td></tr>
 <tr><td>低解像度</td><td>Sentinel-3 OLCI、NASA GIBS の VIIRS の毎日の画像。候補の確認には MODIS も使う</td><td>OLCI は 300 m。VIIRS の画像は 250 m の格子で配信されている</td><td>2017 年 11 月から</td></tr>
 </tbody></table>
+<p>現行の監視は、同じ Sentinel-2 と Landsat の製品を Google Earth Engine 上で 20 m (Sentinel-2。広い区域は 40 m) と 30 m (Landsat) で読み、Landsat はすべての通過を読みます。低解像度の系統は VIIRS の毎日の画像だけを使います。</p>
 <h2>ふるい分け</h2>
 <p>通過ごとに、まず海面が見えたかどうかを決めます。区域の円のうち雲でも雲の影でもない画素が 7 割以上なら A、3 割以上なら B、それ未満は C です。C の通過は「何も無かった」ではなく「見えなかった」と数えます。</p>
 <p>海面が見えた通過では、次の量を測ります。</p>
@@ -187,10 +206,11 @@
 <li>Landsat は Sentinel-2 よりサングリントを強く受け、棄却の割合が高くなっています。2022 年の Landsat の一部は読み出せませんでした。</li>
 <li>2025 年 11 月 11 日までの遡及調査では、すべての区域で Landsat を読みました。監視システムが Landsat を読むのは Sentinel-2 が撮影しない区域だけなので、2025 年 11 月 12 日以降は、両方のセンサーが撮る区域の通過が Sentinel-2 だけになります。</li>
 <li>AI の判定は見落としと見誤りのどちらも起こします。面積は規則が候補とした画素の合計で、較正した測定値ではありません。</li>
+<li>2 つの部分は 1 つの系列ではありません。現行の監視は円ではなくポリゴンを別の格子で読み、画質の確認 (海氷、大気補正の失敗、開けた海面の不足) に通らない画像を外します。そのエピソードの区分は作者の判定だけから決まり、まだ誰も見ていないものは未判定と表示します。2026 年 11 月は 2 つの部分が重なり、同じ画像が両方に出ることがあります。</li>
 </ul>
 <h2>データ</h2>
-<p>データの表は GitHub のリポジトリの <code>db/</code> にあり、CSV (UTF-8) と JSON です。時刻はすべて UTC です。</p>
-<table><thead><tr><th>ファイル</th><th>内容</th></tr></thead><tbody>
+<p>データの表は GitHub のリポジトリの <code>db/</code> にあり、CSV (UTF-8) と JSON です。時刻はすべて UTC です。<code>db/aoi.geojson</code> が監視の区域、<code>db/areas.csv</code> が区域ごとの 1 行、<code>db/crosswalk.csv</code> が各監視区域を表示する区域です。旧版の記録は <code>db/legacy/</code>、現行の監視の記録は <code>db/live/</code> にあり、同じ種類の表は列も同じです。</p>
+<table><thead><tr><th>ファイル (<code>db/legacy/</code>)</th><th>内容</th></tr></thead><tbody>
 <tr><td><code>volcanoes.csv</code>、<code>zones.csv</code></td><td>火山と監視区域</td></tr>
 <tr><td><code>episodes.csv</code></td><td>全エピソード。区分、根拠、所見 (日本語と英語)</td></tr>
 <tr><td><code>passes/&lt;火山&gt;.csv</code></td><td>高解像度の全通過。警戒にならなかった通過と、海面が見えなかった通過も含みます</td></tr>
@@ -200,7 +220,7 @@
 <tr><td><code>records/</code></td><td>同心円状の波紋と大気中の帯の記録</td></tr>
 </tbody></table>
 <p>項目の説明はリポジトリの <code>docs/DATA.md</code> にあります。</p>
-<p>画像は、海面が見えたすべての通過について 640×320 画素の JPEG を置いています。左半分が真色、右半分が短波長赤外の合成で、円が監視区域です。場所は <code>https://gis.ikgm.net/submvolc/ql/&lt;区域&gt;/&lt;区域&gt;_&lt;日時&gt;_&lt;衛星&gt;.jpg</code> です。</p>
+<p>画像は、海面が見えたすべての通過について 640×320 画素の JPEG を置いています。左半分が真色、右半分が短波長赤外の合成で、円 (現行の監視の画像ではポリゴン) が監視区域です。場所は <code>https://gis.ikgm.net/submvolc/ql/&lt;区域&gt;/&lt;区域&gt;_&lt;日時&gt;_&lt;衛星&gt;.jpg</code> です。</p>
 <h2>出典</h2>
 <ul>
 <li>Sentinel-2 と Sentinel-3 は、Copernicus Sentinel のデータ (2015〜2026 年) を加工したものです。Element 84 の Earth Search、Microsoft の Planetary Computer、Google Cloud が公開している Sentinel-2 の写しから取得しました。</li>
@@ -209,6 +229,8 @@
 <li>噴火期間と火山番号は、スミソニアンの Global Volcanism Program の Volcanoes of the World によります (2026 年 11 月 11 日に取得)。</li>
 <li>熱水域 10 か所の位置と、GVP の番号を持たない 11 の対象の名前は、InterRidge Vents Database によります。</li>
 <li>日本の火山の航空機と船による観測記録は、海上保安庁「海域火山データベース」(<a href="https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm、2026">https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm、2026</a> 年 11 月 14 日に利用) を加工して作成しました。2013 年以降の記録を抜き出し、区分と英語の要約を付けたのは、このデータベースの作者です。</li>
+<li>現行の監視は、Sentinel-2 (Copernicus Sentinel のデータ 2026 年を加工) と Landsat 8・9 (USGS) を Google Earth Engine 上で読み、雲の判定に Google の Cloud Score+、海岸線に ESA WorldCover と Copernicus DEM (GLO-30) を使っています。</li>
+<li>監視の区域は作者のものです。頂部の高さは GEBCO 2025 Grid (GEBCO Compilation Group 2025) か、作者が船の測深をまとめた CSTB から読みました。</li>
 <li>地図の陸地は Natural Earth、地図の表示には Leaflet を使っています。</li>
 </ul>
 <h2>利用条件と引用</h2>

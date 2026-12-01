@@ -1,0 +1,12 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+chirinkotan,2026-11-06T00:35,L9,Q,0,LQ,,,,,,,,,,,0
+chirinkotan,2026-11-13T00:41,L9,Q,0,LQ,,,,,,,,,,,0
+chirinkotan,2026-11-14T00:35,L8,Q,0,LQ,,,,,,,,,,,0
+chirinkotan,2026-11-20T00:53,S2B,C,0.28,L0,,,,,,,,,,,0
+chirinkotan,2026-11-20T01:03,S2A,C,0.19,L0,,,,,,,,,,,0
+chirinkotan,2026-11-22T00:35,L9,Q,0.13,LQ,,,,,,,,,,,0
+chirinkotan,2026-11-23T01:03,S2B,C,0,L0,,,,,,,,,,,0
+chirinkotan,2026-11-25T00:53,S2C,C,0,L0,,,,,,,,,,,0
+chirinkotan,2026-11-27T00:53,S2A,C,0,L0,,,,,,,,,,,0
+chirinkotan,2026-11-28T01:03,S2C,Q,0,LQ,,,,,,,,,,,0
+chirinkotan,2026-11-30T00:53,S2B,Q,0.4,LQ,,,,,,,,,,,0

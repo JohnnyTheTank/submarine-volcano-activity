@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Episodes · Submarine Volcano Activity Database</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body data-title="nav.episodes">
 <main class="wrap">
@@ -28,6 +28,12 @@
         <option value="ai-reviewed" data-i18n="status.ai-reviewed"></option>
         <option value="automatic" data-i18n="status.automatic"></option>
       </select></label>
+    <label><span data-i18n="part.label"></span>
+      <select id="part">
+        <option value="" data-i18n="part.all"></option>
+        <option value="live" data-i18n="part.live"></option>
+        <option value="legacy" data-i18n="part.legacy"></option>
+      </select></label>
   </div>
   <div class="filters"><div class="chips" id="classes" role="group" data-i18n-label="map.classes"></div></div>
   <div class="pager">
@@ -38,8 +44,8 @@
     <button type="button" class="btn" id="download" data-i18n="e.download"></button>
   </div>
   <div class="table-wrap"><table class="data" id="table"></table></div>
-  <noscript><p class="error">This page needs JavaScript. The table is <a href="db/episodes.csv">db/episodes.csv</a>.</p></noscript>
+  <noscript><p class="error">This page needs JavaScript. The table is <a href="db/legacy/episodes.csv">db/legacy/episodes.csv</a> and <a href="db/live/episodes.csv">db/live/episodes.csv</a>.</p></noscript>
 </main>
-<script type="module" src="assets/js/episodes.js?v=3"></script>
+<script type="module" src="assets/js/episodes.js?v=10"></script>
 </body>
 </html>

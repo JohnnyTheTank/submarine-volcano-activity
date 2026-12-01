@@ -1,0 +1,12 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+douglas-strait-caldera,2026-11-06T10:58,L9,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-12T11:10,L8,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-13T11:04,L9,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-14T10:58,L8,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-20T11:10,L9,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-20T11:28,S2B,Q,0.04,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-22T10:58,L9,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-22T11:18,S2C,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-25T11:28,S2C,C,0,L0,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-27T11:18,S2B,Q,0,LQ,,,,,,,,,,,0
+douglas-strait-caldera,2026-11-30T11:28,S2B,Q,0,LQ,,,,,,,,,,,0

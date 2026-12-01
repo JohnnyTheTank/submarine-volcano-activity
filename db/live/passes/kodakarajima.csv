@@ -1,0 +1,5 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+kodakarajima,2026-11-10T01:55,L9,C,0.12,L0,,,,,,,,,,,0
+kodakarajima,2026-11-21T02:09,S2B,A,0.82,L1,,0,,,,0,,0,0,,0
+kodakarajima,2026-11-26T01:55,L9,C,0,L0,,,,,,,,,,,0
+kodakarajima,2026-11-26T02:09,S2C,B,0.61,L1,,0,,,,0,,0,0,,0

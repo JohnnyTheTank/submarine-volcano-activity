@@ -1,0 +1,4 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+ioto,2026-11-11T01:00,L9,A,0.74,L3,dw+th,9.685,green,3.64,,0.009,,7,0,ioto_20261111,0
+ioto,2026-11-21T01:20,S2C,B,0.67,L1,,2.36,green,0.82,,0,,25,0,,0
+ioto,2026-11-26T01:20,S2B,C,0.3,L0,,,,,,,,,,,0

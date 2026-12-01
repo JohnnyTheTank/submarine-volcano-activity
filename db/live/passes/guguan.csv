@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+guguan,2026-11-07T00:37,L8,C,0.26,L0,,,,,,,,,,,0
+guguan,2026-11-15T00:37,L9,A,0.92,L1,,0,,,,0,,0,0,,0
+guguan,2026-11-20T01:02,S2B,A,0.92,L1,,0,,,,0,,0,0,,0
+guguan,2026-11-22T00:52,S2C,A,0.84,L1,,0,,,,0,,0,0,,0
+guguan,2026-11-25T01:02,S2C,A,0.98,L1,,0,,,,0,,0,0,,0
+guguan,2026-11-27T00:52,S2B,C,0.25,L0,,,,,,,,,,,0
+guguan,2026-11-30T01:02,S2B,A,0.85,L1,,0,,,,0,,0,0,,0

@@ -1,19 +1,21 @@
 // Episode table: every episode of the database, filtered and sorted in the browser.
 
 import {
-  CLASSES, RANK, DB, LANG, t, el, clear, renderChrome, loadCSV, onLang, applyI18n, volcanoName, countryName,
+  CLASSES, RANK, LANG, t, el, clear, renderChrome, loadCSV, onLang, applyI18n, countryName,
   classLabel, classBadge, phenomena, fmtNum, noteText, toCSV, download, showError,
 } from "./common.js";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, LIVE, LEGACY } from "./data.js";
 
 renderChrome("episodes");
 
 const $ = (x) => document.getElementById(x);
 const PAGE = 100;
 const S = {
-  q: "", y0: "", y1: "", tier: "", status: "", page: 0, sort: "start", dir: -1,
+  q: "", y0: "", y1: "", tier: "", status: "", part: "", page: 0, sort: "start", dir: -1,
   shown: new Set(CLASSES.filter((c) => c !== "nonvolcanic")),
 };
-let rows = [], volcano = new Map(), view = [];
+let rows = [], area = new Map(), view = [];
+const areaOf = (e) => area.get(e.area_id) || { name: e.area_id, id: e.area_id };
 
 const COLS = [
   ["volcano", "e.col.volcano", false], ["start", "e.col.start", false], ["end", "e.col.end", false],
@@ -22,7 +24,7 @@ const COLS = [
 ];
 
 function sortKey(e, key) {
-  if (key === "volcano") return volcanoName(volcano.get(e.volcano_id)).toLowerCase();
+  if (key === "volcano") return areaName(areaOf(e)).toLowerCase();
   if (key === "class") return RANK[e.class];
   if (key === "max_dw_km2" || key === "n_detect") return Number(e[key] || 0);
   if (key === "note") return noteText(e, "note").text;
@@ -35,11 +37,13 @@ function filter() {
     if (!S.shown.has(e.class)) return false;
     if (S.tier && e.tier !== S.tier) return false;
     if (S.status && e.review_status !== S.status) return false;
+    if (S.part && e.part !== S.part) return false;
     if (S.y0 && e.end.slice(0, 4) < S.y0) return false;
     if (S.y1 && e.start.slice(0, 4) > S.y1) return false;
     if (q) {
-      const v = volcano.get(e.volcano_id);
-      const hay = [v.name, v.name_ja, v.country, countryName(v.country), e.episode_id, e.note_en, e.note_ja, e.known_ref].join("\n").toLowerCase();
+      const v = areaOf(e);
+      const hay = [v.name, v.name_ja, v.country, countryName(v.country), e.area_id, e.volcano_id, e.episode_id, e.note_en, e.note_ja,
+        e.owner_en, e.owner_ja, e.known_ref].join("\n").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -71,13 +75,13 @@ function drawTable() {
       t(label), S.sort === key ? (S.dir > 0 ? " ▲" : " ▼") : "")))));
   const body = el("tbody");
   for (const e of view.slice(S.page * PAGE, (S.page + 1) * PAGE)) {
-    const v = volcano.get(e.volcano_id);
-    const note = noteText(e, "note");
+    const v = areaOf(e);
+    const note = noteText(e, "note"), owner = noteText(e, "owner");
     const cause = e.class === "nonvolcanic" && e.cause ? t("cause." + e.cause) : "";
-    const text = [cause, note.fallback && LANG === "en" && cause ? "" : note.text].filter(Boolean).join(LANG === "ja" ? "。" : ". ");
+    const text = [cause, note.fallback && LANG === "en" && cause ? "" : note.text, owner.text].filter(Boolean).join(LANG === "ja" ? "。" : ". ");
     body.append(el("tr", {},
-      el("td", {}, el("a", { href: `volcano.html?id=${encodeURIComponent(e.volcano_id)}&ep=${encodeURIComponent(e.episode_id)}`, text: volcanoName(v) }),
-        el("div", { class: "notice", style: "font-size:.78rem", text: countryName(v.country) })),
+      el("td", {}, el("a", { href: `area.html?id=${encodeURIComponent(e.area_id)}&ep=${encodeURIComponent(e.episode_id)}`, text: areaName(v) }),
+        el("div", { class: "notice", style: "font-size:.78rem", text: [v.country ? countryName(v.country) : "", t("part." + e.part)].filter(Boolean).join(" · ") })),
       el("td", { class: "nowrap", text: e.start }), el("td", { class: "nowrap", text: e.end }),
       el("td", {}, classBadge(e.class, true), e.tier === "lowres" ? el("div", {}, el("span", { class: "tag", text: t("tier.lowres") })) : null,
         e.review_status === "human-reviewed" ? el("div", {}, el("span", { class: "tag human", text: t("status.human-reviewed") })) : null),
@@ -94,9 +98,11 @@ function drawTable() {
 function draw() { filter(); drawChips(); drawTable(); }
 
 async function main() {
-  const [eps, vols] = await Promise.all([loadCSV(DB + "episodes.csv"), loadCSV(DB + "volcanoes.csv")]);
-  rows = eps;
-  volcano = new Map(vols.map((v) => [v.volcano_id, v]));
+  const [legacy, live, all, cross] = await Promise.all([loadCSV(LEGACY + "episodes.csv"), loadCSV(LIVE + "episodes.csv", { optional: true }),
+    loadAreas(), loadCrosswalk()]);
+  rows = [...legacy.map((e) => ({ ...e, part: "legacy" })), ...live.map((e) => ({ ...e, part: "live" }))]
+    .map((e) => ({ ...e, area_id: episodeArea(e, cross.zoneArea) }));
+  area = all.byId;
   const years = [...new Set(rows.flatMap((e) => [e.start.slice(0, 4), e.end.slice(0, 4)]))].sort();
   for (const [idSel, first] of [["y0", years[0]], ["y1", years[years.length - 1]]]) {
     $(idSel).append(...years.map((y) => el("option", { value: y, text: y, selected: y === first })));
@@ -107,12 +113,13 @@ async function main() {
   $("q").addEventListener("input", (e) => { S.q = e.target.value; S.page = 0; draw(); });
   $("tier").addEventListener("change", (e) => { S.tier = e.target.value; S.page = 0; draw(); });
   $("status").addEventListener("change", (e) => { S.status = e.target.value; S.page = 0; draw(); });
+  $("part").addEventListener("change", (e) => { S.part = e.target.value; S.page = 0; draw(); });
   $("prev").addEventListener("click", () => { S.page--; drawTable(); window.scrollTo({ top: 0 }); });
   $("next").addEventListener("click", () => { S.page++; drawTable(); window.scrollTo({ top: 0 }); });
   $("download").addEventListener("click", () => {
     const cols = Object.keys(rows[0]);
     const out = view.map((e) => ({ ...e }));
-    download("episodes_filtered.csv", toCSV(["volcano", ...cols], out.map((e) => ({ volcano: volcano.get(e.volcano_id).name, ...e }))));
+    download("episodes_filtered.csv", toCSV(["area", ...cols], out.map((e) => ({ area: areaOf(e).name || e.area_id, ...e }))));
   });
   onLang(() => { applyI18n(document); draw(); });
   draw();

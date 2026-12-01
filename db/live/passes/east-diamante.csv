@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+east-diamante,2026-11-07T00:38,L8,C,0,L0,,,,,,,,,,,0
+east-diamante,2026-11-15T00:38,L9,C,0,L0,,,,,,,,,,,0
+east-diamante,2026-11-20T01:02,S2B,C,0,L0,,,,,,,,,,,0
+east-diamante,2026-11-22T00:52,S2C,A,0.77,L1,,0,,,,0,,0,0,,0
+east-diamante,2026-11-25T01:02,S2C,C,0.05,L0,,,,,,,,,,,0
+east-diamante,2026-11-27T00:52,S2B,B,0.65,L1,,0,,,,0,,0,0,,0
+east-diamante,2026-11-30T01:02,S2B,C,0,L0,,,,,,,,,,,0

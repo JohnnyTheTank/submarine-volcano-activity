@@ -7,13 +7,14 @@ Both default to the entries `monitor` and `work` of local.toml (not committed; s
 The monitoring system (not part of this repository) keeps its observations in SQLite stores and
 its reviews in CSV tables. This tool reads them, never writes to them, and produces:
 
-    db/volcanoes.csv, db/zones.csv        the targets and their monitoring zones
-    db/episodes.csv                       one row per episode with its public class and notes
-    db/passes/<volcano_id>.csv            every high-resolution pass, alert or not
-    db/lowres/<volcano_id>.csv            daily low-resolution screening (sea visible days)
-    db/known_periods.csv                  eruption periods the episodes were matched against
-    db/records/*.csv                      ring waves and airborne bands
-    db/index.json, db/meta.json           what the map page needs, and the build stamp
+    db/legacy/ (the archive of the first system; paths below are relative to it):
+    volcanoes.csv, zones.csv              the targets and their monitoring zones
+    episodes.csv                          one row per episode with its public class and notes
+    passes/<volcano_id>.csv               every high-resolution pass, alert or not
+    lowres/<volcano_id>.csv               daily low-resolution screening (sea visible days)
+    known_periods.csv                     eruption periods the episodes were matched against
+    records/*.csv                         ring waves and airborne bands
+    index.json, meta.json                 the archive's index and build stamp
     <work>/lists/ql_*.txt                 quicklooks to publish (for tools/sync_images.py)
 
 High-resolution passes before CUT come from the second hindcast (data/retro2), later ones from
@@ -42,7 +43,7 @@ from safeio import write_csv, write_text  # noqa: E402
 from vocab import CAUSES, CLASS_EN, CLASS_JA, CLASSES, COVERAGE, DEPTH_CLASS, VERDICT_CLASS, ZONE_TYPE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "db"
+DB = ROOT / "db" / "legacy"
 CURATION = ROOT / "curation"
 CUT = "2025-11-12T00:00:00Z"
 IMAGE_BASE = "https://gis.ikgm.net/submvolc"
@@ -53,8 +54,8 @@ RANK = {c: i for i, c in enumerate(CLASSES)}
 # Figures of the reports that are not published: they overlay bathymetry that is not yet public.
 WITHHELD_FIGURES = {"hindcast1/fig28_fonuafoou_10m_study.jpg"}
 # Working documents of the monitoring system that notes refer to, and where their content is here.
-PUBLIC_COPIES = {"docs/AIRBORNE_BANDS.md": "db/records/airborne_bands.csv",
-                 "docs/RING_WAVES.md": "db/records/ring_waves.csv"}
+PUBLIC_COPIES = {"docs/AIRBORNE_BANDS.md": "db/legacy/records/airborne_bands.csv",
+                 "docs/RING_WAVES.md": "db/legacy/records/ring_waves.csv"}
 REEF_ZONES = {"Curacoa", "Hankow Reef"}
 REEF_JA = "礁と海岸。毎回同じ場所に出るので、1 件ずつの確認からは外した (2 回目の遡及調査の報告)。"
 USUAL_EN = ("The low-resolution review filed this as the usual appearance of the zone. At this volcano the usual "

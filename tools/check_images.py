@@ -2,7 +2,7 @@
 
     python tools/check_images.py [N]
 
-Draws N passes with an image at random from db/passes/ (default 20), builds the address of each
+Draws N passes with an image at random from db/legacy/passes/ (default 20), builds the address of each
 quicklook by the rule of docs/DATA.md, and asks the image store for its header. Exits with
 status 1 when one does not answer with an image.
 """
@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "db"
+DB = ROOT / "db" / "legacy"
 
 
 def main() -> None:

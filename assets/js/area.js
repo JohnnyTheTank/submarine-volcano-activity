@@ -1,11 +1,15 @@
-// Volcano page: facts, timeline, pass images, episodes, figures, records, zones.
+// Area page: one area of the author's AOI (or a volcano of the archive outside every area) with
+// the records of both parts: the archive of the first system (db/legacy/) for the zones that fall
+// in it, and the live monitor (db/live/). Facts, map, timeline, pass images, episodes, figures,
+// records, zones.
 
 import {
-  CLASSES, RANK, DB, LANG, t, el, clear, add, renderChrome, loadJSON, loadCSV, onLang, onTheme, applyI18n, volcanoName,
-  volcanoAlt, countryName, classLabel, classBadge, phenomena, fmtNum, fmtInt, fmtLatLon, dateRange, noteText,
+  CLASSES, RANK, DB, LANG, t, el, clear, add, renderChrome, loadJSON, loadCSV, onLang, onTheme, applyI18n, cssVar,
+  countryName, classLabel, classBadge, phenomena, fmtNum, fmtInt, fmtLatLon, dateRange, noteText,
   quicklookURL, showError,
 } from "./common.js";
 import { Timeline, ms, DAY } from "./timeline.js";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, LIVE, LEGACY } from "./data.js";
 
 renderChrome("");
 
@@ -13,7 +17,7 @@ const id = new URLSearchParams(location.search).get("id") || "";
 const wantEpisode = new URLSearchParams(location.search).get("ep") || "";
 const $ = (x) => document.getElementById(x);
 const S = { zone: "", showDismissed: false, listDismissed: false, selected: null, target: wantEpisode };
-let V, meta, zones, episodes, passes, lowres, periods, figures, ring, bands, reports, chart, passByKey;
+let A, R, feature, meta, liveMeta, legacyVols, zones, episodes, passes, lowres, periods, figures, ring, bands, reports, chart, passByKey, last;
 
 const siteOf = (z) => (z.endsWith("-LS") ? z.slice(0, -3) : z);
 const stamp = (p) => p.time.slice(0, 4) + p.time.slice(5, 7) + p.time.slice(8, 10) + "T" + p.time.slice(11, 13) + p.time.slice(14, 16);
@@ -29,72 +33,180 @@ function partialDate(s, end) {
 }
 
 async function load() {
-  const [index, m, vols, zoneRows, eps, known] = await Promise.all([
-    loadJSON(DB + "index.json"), loadJSON(DB + "meta.json"), loadCSV(DB + "volcanoes.csv"), loadCSV(DB + "zones.csv"),
-    loadCSV(DB + "episodes.csv"), loadCSV(DB + "known_periods.csv"),
+  const all = await loadAreas();
+  A = all.byId.get(id);
+  if (!A) {
+    // An id of the archive (a volcano or a zone) leads to the area it lies in.
+    const { zoneArea } = await loadCrosswalk();
+    const to = zoneArea.get(`${id}-A`) || zoneArea.get(id) || zoneArea.get(`W-${id}`);
+    if (to && all.byId.has(to)) { location.replace(`area.html?id=${encodeURIComponent(to)}${wantEpisode ? `&ep=${encodeURIComponent(wantEpisode)}` : ""}`); return false; }
+    throw Object.assign(new Error(t("v.notfound")), { plain: true });
+  }
+  const LZ = all.liveZones.zones || {};
+  meta = all.meta; liveMeta = all.liveMeta;
+  last = lastDay(meta, liveMeta);
+  const [areaRows, cross, aoi, legZones, legEps, legKnown, legVols, liveEps, liveKnown] = await Promise.all([
+    loadCSV(DB + "areas.csv"), loadCrosswalk(), loadJSON(DB + "aoi.geojson").catch(() => null),
+    loadCSV(LEGACY + "zones.csv"), loadCSV(LEGACY + "episodes.csv"), loadCSV(LEGACY + "known_periods.csv"),
+    loadCSV(LEGACY + "volcanoes.csv"),
+    loadCSV(LIVE + "episodes.csv", { optional: true }), loadCSV(LIVE + "known_periods.csv", { optional: true }),
   ]);
-  meta = m;
-  V = vols.find((v) => v.volcano_id === id);
-  if (!V) throw Object.assign(new Error(t("v.notfound")), { plain: true });
-  zones = zoneRows.filter((z) => z.volcano_id === id);
-  episodes = eps.filter((e) => e.volcano_id === id).map((e) => ({ ...e, t0: ms(e.start), t1: ms(e.end) }));
-  const lastT = ms(meta.last_pass) + DAY;
-  periods = known.filter((k) => k.volcano_id === id).map((k) => ({
-    ...k, t0: partialDate(k.start, false),
-    // Continuing when the catalogue was read: the band runs to the end of the record, whatever end date
-    // the catalogue gives. No end date otherwise: the end is not on record.
-    t1: k.continuing === "yes" ? lastT : (partialDate(k.end, true) ?? partialDate(k.start, true)),
-  })).filter((k) => k.t0 !== null);
-  const [pr, lr, fg, rw, ab, jc] = await Promise.all([
-    loadCSV(`${DB}passes/${id}.csv`, { optional: true }), loadCSV(`${DB}lowres/${id}.csv`, { optional: true }),
-    loadCSV(DB + "figures.csv", { optional: true }), loadCSV(DB + "records/ring_waves.csv", { optional: true }),
-    loadCSV(DB + "records/airborne_bands.csv", { optional: true }), loadCSV(DB + "jcg_observations.csv", { optional: true }),
+  R = areaRows.find((r) => r.area_id === id) || {};
+  feature = aoi ? aoi.features.find((f) => f.properties.id === id) : null;
+  const { rows: cw, zoneArea } = cross;
+  const mine = new Set(cw.filter((r) => r.source === "legacy" && r.area_id === id).map((r) => r.zone_id));
+  legacyVols = legVols.filter((v) => A.legacy.includes(v.volcano_id));
+  zones = legZones.filter((z) => mine.has(z.zone_id)).map((z) => ({ ...z, part: "legacy" }));
+  for (const z of A.live) {
+    const lz = LZ[z] || {};
+    zones.push({ zone_id: z, volcano_id: "", tier: "highres", name: areaName(A), kind: t("a.zone.polygon"), lat: A.lat, lon: A.lon,
+      radius_km: "", sensors: lz.sensors || "", part: "live" });
+    if (lz.lowres) zones.push({ zone_id: `W-${z}`, volcano_id: "", tier: "lowres", name: areaName(A), kind: "", lat: A.lat, lon: A.lon,
+      radius_km: "30", sensors: "lowres", part: "live" });
+  }
+  episodes = [
+    ...legEps.filter((e) => episodeArea(e, zoneArea) === id).map((e) => ({ ...e, part: "legacy" })),
+    ...liveEps.filter((e) => A.live.includes(e.volcano_id)).map((e) => ({ ...e, part: "live" })),
+  ].map((e) => ({ ...e, t0: ms(e.start), t1: ms(e.end) }));
+  const lastT = ms(last) + DAY;
+  periods = [...legKnown.filter((k) => A.legacy.includes(k.volcano_id)), ...liveKnown.filter((k) => A.live.includes(k.volcano_id))]
+    .map((k) => ({
+      ...k, t0: partialDate(k.start, false),
+      // Continuing when the catalogue was read: the band runs to the end of the record, whatever end date
+      // the catalogue gives. No end date otherwise: the end is not on record.
+      t1: k.continuing === "yes" ? lastT : (partialDate(k.end, true) ?? partialDate(k.start, true)),
+    })).filter((k) => k.t0 !== null);
+  // Passes and days of both parts; the archive's low-resolution days go with the volcano's main area.
+  const lowVols = A.legacy.filter((v) => zoneArea.get(`W-${v}`) === id);
+  const [legP, livP, legL, livL, fg, rw, ab, jc] = await Promise.all([
+    Promise.all(A.legacy.map((v) => loadCSV(`${LEGACY}passes/${v}.csv`, { optional: true }))),
+    Promise.all(A.live.map((z) => loadCSV(`${LIVE}passes/${z}.csv`, { optional: true }))),
+    Promise.all(lowVols.map((v) => loadCSV(`${LEGACY}lowres/${v}.csv`, { optional: true }))),
+    Promise.all(A.live.filter((z) => (LZ[z] || {}).lowres).map((z) => loadCSV(`${LIVE}lowres/${z}.csv`, { optional: true }))),
+    loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
+    loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
-  // A reported day can be a month or a range; the mark sits in the middle of it.
-  reports = jc.filter((r) => r.volcano_id === id).map((r) => {
-    const [a, b] = r.date.split("/");
-    return { ...r, t0: partialDate(a, false), t1: partialDate(b || a, true) };
-  }).filter((r) => r.t0 !== null && r.t1 !== null);
-  passes = pr.map((p) => ({
-    ...p, t: ms(p.time), dw: Number(p.dw_km2 || 0), alert: p.level === "L2" || p.level === "L3", img: p.img === "1",
-    site: siteOf(p.zone_id),
-  }));
+  const legRows = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)));
+  passes = [...legRows.map((p) => ({ ...p, part: "legacy" })), ...livP.flat().map((p) => ({ ...p, part: "live" }))]
+    .map((p) => ({ ...p, t: ms(p.time), dw: Number(p.dw_km2 || 0), alert: p.level === "L2" || p.level === "L3", img: p.img === "1",
+      site: siteOf(p.zone_id) }))
+    .sort((a, b) => a.t - b.t);
   passByKey = new Map(passes.map((p) => [obsId(p), p]));
-  lowres = lr.map((d) => ({ ...d, t: ms(d.date), dw: Number(d.dw_km2 || 0), alert: d.level === "L2" || d.level === "L3" }));
-  figures = fg.filter((f) => f.volcano_id === id);
-  const zoneIds = new Set(zones.map((z) => z.zone_id));
-  ring = rw.filter((r) => zoneIds.has(siteOf(r.zone_id)));
-  bands = ab.filter((r) => zoneIds.has(siteOf(r.zone_id)));
+  const seenDay = new Set();
+  lowres = [...legL.flat().map((d) => ({ ...d, part: "legacy" })), ...livL.flat().map((d) => ({ ...d, part: "live" }))]
+    .filter((d) => (seenDay.has(d.date) ? false : (seenDay.add(d.date), true)))
+    .map((d) => ({ ...d, t: ms(d.date), dw: Number(d.dw_km2 || 0), alert: d.level === "L2" || d.level === "L3" }))
+    .sort((a, b) => a.t - b.t);
+  figures = fg.filter((f) => A.legacy.includes(f.volcano_id) && (zoneArea.get(`${f.volcano_id}-A`) || id) === id);
+  ring = rw.filter((r) => mine.has(siteOf(r.zone_id)));
+  bands = ab.filter((r) => mine.has(siteOf(r.zone_id)));
+  // A reported day can be a month or a range; the mark sits in the middle of it. An observation counts
+  // for the zones its feature lies in; one outside every zone goes with the volcano's main area.
+  reports = jc.filter((r) => A.legacy.includes(r.volcano_id)
+    && (r.zones ? r.zones.split(" ").some((z) => mine.has(z)) : (zoneArea.get(`${r.volcano_id}-A`) || id) === id))
+    .map((r) => {
+      const [a, b] = r.date.split("/");
+      return { ...r, t0: partialDate(a, false), t1: partialDate(b || a, true) };
+    }).filter((r) => r.t0 !== null && r.t1 !== null);
 }
 
 // ------------------------------------------------------------------ head
 
+function topClass() {
+  const present = episodes.map((e) => RANK[e.class]).filter((r) => r !== undefined);
+  return present.length ? CLASSES[Math.min(...present)] : "";
+}
+
+function statusText() {
+  if (A.status === "monitored") return t("a.status.monitored", { tier: A.tier });
+  if (A.status === "excluded") return t("a.status.excluded");
+  if (A.status === "archive") return t("a.status.archive");
+  return t("a.status.not_monitored", { tier: A.tier });
+}
+
 function renderHead() {
-  document.title = `${volcanoName(V)} · ${t("site.title")}`;
-  const alt = volcanoAlt(V);
-  const gvp = V.gvp_number ? el("a", { href: `https://volcano.si.edu/volcano.cfm?vn=${V.gvp_number}`, target: "_blank", rel: "noopener", text: V.gvp_number }) : "–";
-  const sum = noteText(V, "summary");
-  const active = CLASSES.filter((c) => c !== "nonvolcanic").reduce((n, c) => n + Number(V[`n_${c}`] || 0), 0);
-  const total = CLASSES.reduce((n, c) => n + Number(V[`n_${c}`] || 0), 0);
+  document.title = `${areaName(A)} · ${t("site.title")}`;
+  const alt = areaAlt(A);
+  const gvps = (R.gvp_numbers || "").split(" ").filter(Boolean);
+  const gvp = gvps.length ? gvps.flatMap((g, i) => [i ? ", " : "", el("a", { href: `https://volcano.si.edu/volcano.cfm?vn=${g}`, target: "_blank", rel: "noopener", text: g })]) : ["–"];
+  const active = episodes.filter((e) => e.class !== "nonvolcanic").length;
+  const human = episodes.filter((e) => e.review_status === "human-reviewed").length;
+  const hi = passes.length, usable = passes.filter((p) => p.cls === "A" || p.cls === "B").length;
+  const lastAct = episodes.filter((e) => RANK[e.class] <= 2).reduce((d, e) => (e.end > d ? e.end : d), "");
+  const lz = A.liveZone || {};
+  const baseline = lz.baseline_class || (legacyVols[0] && legacyVols[0].baseline_class) || "";
+  const elev = R.top_elev_m !== undefined && R.top_elev_m !== "" ? `${fmtInt(R.top_elev_m)} m (${R.top_elev_src})` : "";
   const tile = (label, value, sub) => el("div", { class: "tile" }, el("div", { class: "label", text: label }),
     el("div", { class: "value" }, value), sub ? el("div", { class: "sub", text: sub }) : null);
+  const top = topClass();
+  const fact = (k, v) => (v === "" || v === null || v === undefined ? null : el("span", {}, `${t(k)}: `, el("b", {}, v)));
   add(clear($("head")),
-    el("div", { class: "vhead" }, el("h1", { text: volcanoName(V) }), alt ? el("span", { class: "alt", text: alt }) : null,
-      V.top_class ? classBadge(V.top_class) : null),
+    el("div", { class: "vhead" }, el("h1", { text: areaName(A) }), alt ? el("span", { class: "alt", text: alt }) : null,
+      top ? classBadge(top) : null),
     el("div", { class: "facts" },
-      el("span", {}, `${t("v.facts.country")}: `, el("b", { text: countryName(V.country) })),
-      el("span", {}, `${t("v.facts.position")}: `, el("b", { text: fmtLatLon(V.lat, V.lon) })),
-      el("span", {}, `${t("v.facts.gvp")}: `, el("b", {}, gvp)),
-      el("span", {}, `${t("v.facts.depth")}: `, el("b", { text: t("depth." + V.depth_class) })),
-      el("span", {}, `${t("v.facts.coverage")}: `, el("b", { text: t("coverage." + V.coverage) })),
-      el("span", {}, `${t("v.facts.baseline")}: `, el("b", { text: t("baseline." + V.baseline_class) }))),
-    sum.text ? el("p", { class: "summary", text: sum.text }) : null,
+      fact("a.facts.status", statusText()),
+      A.excluded ? fact("a.facts.excluded", A.excluded) : null,
+      fact("v.facts.position", fmtLatLon(A.lat, A.lon)),
+      fact("a.facts.elev", elev),
+      R.area_km2 ? fact("a.facts.size", `${fmtNum(R.area_km2, 1)} km²`) : null,
+      fact("v.facts.country", R.countries ? R.countries.split(" / ").map(countryName).join(" / ") : ""),
+      fact("v.facts.gvp", gvps.length ? el("span", {}, ...gvp) : ""),
+      fact("v.facts.coverage", lz.sensors ? t("coverage." + (lz.sensors === "s2" ? "s2" : lz.sensors.includes("s2") ? "s2+landsat" : lz.sensors === "landsat" ? "landsat" : "lowres_only")) : ""),
+      fact("v.facts.baseline", baseline ? t("baseline." + baseline) : "")),
+    R.tier_note ? el("p", { class: "summary" }, el("b", { text: t("a.note") + ": " }), R.tier_note) : null,
+    ...legacyVols.map((v) => {
+      const sum = noteText(v, "summary");
+      if (!sum.text) return null;
+      const label = legacyVols.length > 1 || v.name !== A.name ? `${LANG === "ja" && v.name_ja ? v.name_ja : v.name}: ` : "";
+      return el("p", { class: "summary", lang: sum.fallback ? (LANG === "ja" ? "en" : "ja") : null }, label ? el("b", { text: label }) : null, sum.text);
+    }),
     el("div", { class: "tiles" },
-      Number(V.n_passes) ? tile(t("v.tile.passes"), fmtInt(V.n_passes), t("v.tile.passes.sub", { usable: fmtInt(V.n_usable) })) : null,
-      Number(V.n_passes) ? tile(t("v.tile.period"), dateRange(V.first_pass.slice(0, 7), V.last_pass.slice(0, 7))) : null,
-      Number(V.lowres_days) ? tile(t("v.tile.lowres"), fmtInt(V.lowres_days), t("v.tile.lowres.sub")) : null,
-      tile(t("v.tile.episodes"), fmtInt(total), t("v.tile.episodes.sub", { n: fmtInt(active), h: fmtInt(V.n_human_reviewed || 0) })),
-      tile(t("v.tile.last"), V.last_activity || t("v.tile.none"), t("v.tile.last.sub"))));
+      hi ? tile(t("v.tile.passes"), fmtInt(hi), t("v.tile.passes.sub", { usable: fmtInt(usable) })) : null,
+      hi ? tile(t("v.tile.period"), dateRange(passes[0].time.slice(0, 7), passes[hi - 1].time.slice(0, 7))) : null,
+      lowres.length ? tile(t("v.tile.lowres"), fmtInt(lowres.length), t("v.tile.lowres.sub")) : null,
+      tile(t("v.tile.episodes"), fmtInt(episodes.length), t("v.tile.episodes.sub", { n: fmtInt(active), h: fmtInt(human) })),
+      tile(t("v.tile.last"), lastAct || t("v.tile.none"), t("v.tile.last.sub"))));
+}
+
+// ------------------------------------------------------------------ map of the area
+
+let areaMap = null;
+function renderMap() {
+  const box = $("areamap");
+  if (!box || !window.L) return;
+  const L = window.L;
+  if (areaMap) { areaMap.remove(); areaMap = null; }
+  $("map-section").hidden = false;
+  const ref = A.lon;
+  const near = (lon) => { while (lon - ref > 180) lon -= 360; while (lon - ref < -180) lon += 360; return lon; };
+  areaMap = L.map(box, { renderer: L.canvas(), zoomSnap: 0.25, attributionControl: true, scrollWheelZoom: false });
+  areaMap.attributionControl.setPrefix(false).addAttribution(t("map.attrib"));
+  let bounds = null;
+  const extend = (b) => { bounds = bounds ? bounds.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast()); };
+  loadJSON("assets/land.json").then((land) => {
+    const rings = land.map((poly) => poly.map((ring) => ring.map(([x, y]) => [y, near(x)])));
+    L.polygon(rings, { stroke: false, fillColor: cssVar("--land"), fillOpacity: 1, interactive: false }).addTo(areaMap).bringToBack();
+  }).catch(() => {});
+  if (feature) {
+    const rings = feature.geometry.coordinates.map((ring) => ring.map(([x, y]) => [y, near(x)]));
+    const poly = L.polygon(rings, { color: cssVar("--ink"), weight: 2, fillOpacity: 0.06 }).addTo(areaMap)
+      .bindTooltip(() => el("span", { text: `${areaName(A)} (${t("a.map.polygon")})` }));
+    extend(poly.getBounds());
+  }
+  for (const z of zones.filter((z) => z.part === "legacy" && z.tier === "highres")) {
+    const c = L.latLng(Number(z.lat), near(Number(z.lon))), r = Number(z.radius_km) * 1000;
+    L.circle(c, { radius: r, color: cssVar("--muted"), weight: 1.2, dashArray: "4 3", fill: false }).addTo(areaMap)
+      .bindTooltip(() => el("span", { text: `${z.zone_id} · ${z.name} (${t("a.map.legacy")})` }));
+    extend(c.toBounds(2 * r));
+  }
+  if (!bounds) {
+    const c = L.latLng(A.lat, near(A.lon));
+    L.circle(c, { radius: 5000, color: cssVar("--muted"), fill: false }).addTo(areaMap);
+    extend(c.toBounds(10000));
+  }
+  areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+  const circles = zones.some((z) => z.part === "legacy" && z.tier === "highres");
+  $("map-help").textContent = t(feature ? (circles ? "a.map.help" : "a.map.help.polygon") : "a.map.help.legacy");
 }
 
 // ------------------------------------------------------------------ timeline and viewer
@@ -114,7 +226,7 @@ function feedChart() {
     ...reports.flatMap((r) => [r.t0, r.t1])];
   // With a zone chosen, the reports of the features in it; a feature outside every zone shows with all zones only.
   const reps = S.zone ? reports.filter((r) => r.zones.split(" ").includes(siteOf(S.zone))) : reports;
-  const d0 = Math.min(...all), d1 = Math.max(...all, ms(meta.last_pass));
+  const d0 = Math.min(...all), d1 = Math.max(...all, ms(last));
   const pad = (d1 - d0) * 0.012 + 5 * DAY;
   chart.showDismissed = S.showDismissed;
   chart.setData({ passes: zp, lowres, episodes: eps, periods, reports: reps, domain: [d0 - pad, d1 + pad] });
@@ -170,7 +282,7 @@ function renderPass() {
   }
   const url = quicklookURL(meta.image_base, p);
   img.hidden = false;
-  img.alt = `${volcanoName(V)} ${p.time} UTC ${p.sat}`;
+  img.alt = `${areaName(A)} ${p.time} UTC ${p.sat}`;
   img.onerror = () => { img.hidden = true; info.prepend(el("p", { class: "error", text: t("v.image.missing") })); };
   img.src = url;
   open.hidden = false; open.href = url;
@@ -224,7 +336,7 @@ function setupTimeline() {
   const hi = zones.filter((z) => z.tier === "highres");
   const sel = $("zone");
   if (hi.length > 1) {
-    sel.append(el("option", { value: "", text: t("v.zone.all") }), ...hi.map((z) => el("option", { value: z.zone_id, text: `${z.zone_id} · ${z.name}` })));
+    sel.append(el("option", { value: "", text: t("v.zone.all") }), ...hi.map((z) => el("option", { value: z.zone_id, text: `${z.zone_id} · ${z.name} (${t("part." + z.part)})` })));
     sel.addEventListener("change", () => { S.zone = sel.value; feedChart(); renderStrip(); });
   } else $("zone-label").hidden = true;
   $("dismissed").addEventListener("change", (e) => { S.showDismissed = e.target.checked; feedChart(); renderLegend(); renderStrip(); });
@@ -249,7 +361,8 @@ function setupTimeline() {
   });
   feedChart();
   renderLegend();
-  $("own-history").hidden = V.baseline_class === "quiet" || !passes.length;
+  const own = [(A.liveZone || {}).baseline_class, ...legacyVols.map((v) => v.baseline_class)].some((b) => b && b !== "quiet");
+  $("own-history").hidden = !own || !passes.length;
   if (passes.some((p) => p.img)) $("viewer-section").hidden = false;
 
   // What to show first: the episode asked for, else the latest significant one.
@@ -301,6 +414,7 @@ function renderEpisodes() {
       el("div", { class: "top" },
         el("span", { class: "dates", text: dateRange(e.start, e.end) }), classBadge(e.class),
         el("span", { class: "tag", text: t("tier." + e.tier) }),
+        el("span", { class: "tag", text: t("part." + e.part) }),
         el("span", { class: `tag${e.review_status === "human-reviewed" ? " human" : ""}`,
           text: t("status." + e.review_status) + (e.reviewed_at ? ` ${e.reviewed_at}` : "") }),
         el("span", { class: "nums", text: [
@@ -372,9 +486,12 @@ function renderReports() {
 
 function renderZones() {
   $("zones-section").hidden = false;
-  simpleTable($("zones"), ["v.zones.id", "v.zones.name", "v.zones.kind", "v.zones.centre", "v.zones.radius", "v.zones.sensors"].map((k) => t(k)),
-    zones.map((z) => [z.zone_id, z.name, z.tier === "lowres" ? t("tier.lowres") : z.kind, fmtLatLon(z.lat, z.lon), `${z.radius_km} km`,
-      z.tier === "lowres" ? "OLCI, VIIRS" : z.sensors]));
+  $("zones-wrap").hidden = !zones.length;
+  $("zones-none").hidden = !!zones.length;
+  simpleTable($("zones"), ["v.zones.id", "v.zones.name", "a.zones.part", "v.zones.kind", "v.zones.centre", "v.zones.radius", "v.zones.sensors"].map((k) => t(k)),
+    zones.map((z) => [z.zone_id, z.name, t("part." + z.part), z.tier === "lowres" ? t("tier.lowres") : z.kind, fmtLatLon(z.lat, z.lon),
+      z.radius_km ? `${z.radius_km} km` : "–",
+      z.tier === "lowres" ? (z.part === "live" ? "VIIRS" : "OLCI, VIIRS") : (z.sensors ? t("coverage." + (z.sensors === "s2" ? "s2" : z.sensors.includes("s2") ? "s2+landsat" : z.sensors === "landsat" ? "landsat" : "lowres_only")) : "")]));
   const gvp = periods.filter((k) => k.source);
   $("known-title").hidden = $("known-wrap").hidden = !gvp.length;
   if (gvp.length) {
@@ -384,15 +501,23 @@ function renderZones() {
   }
   const links = clear($("data-links"));
   const link = (href, text) => { if (links.childNodes.length) links.append(" · "); links.append(el("a", { href, text })); };
-  if (passes.length) link(`${DB}passes/${id}.csv`, t("v.data.passes"));
-  if (lowres.length) link(`${DB}lowres/${id}.csv`, t("v.data.lowres"));
-  link(`${DB}episodes.csv`, t("v.data.episodes"));
-  if (V.gvp_number) link(`https://volcano.si.edu/volcano.cfm?vn=${V.gvp_number}`, t("v.data.gvp"));
+  for (const v of A.legacy) {
+    if (passes.some((p) => p.part === "legacy")) link(`${LEGACY}passes/${v}.csv`, t("a.data.legacyPasses", { v }));
+  }
+  if (lowres.some((d) => d.part === "legacy")) for (const v of A.legacy) link(`${LEGACY}lowres/${v}.csv`, t("a.data.legacyLowres", { v }));
+  for (const z of A.live) {
+    if (passes.some((p) => p.part === "live")) link(`${LIVE}passes/${z}.csv`, t("a.data.livePasses"));
+    if (lowres.some((d) => d.part === "live")) link(`${LIVE}lowres/${z}.csv`, t("a.data.liveLowres"));
+  }
+  link(`${LEGACY}episodes.csv`, t("a.data.legacyEpisodes"));
+  link(`${LIVE}episodes.csv`, t("a.data.liveEpisodes"));
+  for (const g of (R.gvp_numbers || "").split(" ").filter(Boolean)) link(`https://volcano.si.edu/volcano.cfm?vn=${g}`, `${t("v.data.gvp")} ${g}`);
 }
 
 function renderAll() {
   applyI18n(document);
   renderHead();
+  renderMap();
   renderEpisodes();
   renderFigures();
   renderRecords();
@@ -401,7 +526,8 @@ function renderAll() {
   if (chart) { renderLegend(); renderPass(); chart.draw(); const z = $("zone").options[0]; if (z) z.textContent = t("v.zone.all"); }
 }
 
-load().then(() => {
+load().then((ok) => {
+  if (ok === false) return;
   renderAll();
   setupTimeline();
   onLang(renderAll);

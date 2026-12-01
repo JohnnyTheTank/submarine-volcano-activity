@@ -1,0 +1,9 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+io-torishima-bank,2026-11-09T02:01,L8,C,0.02,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-10T01:55,L9,C,0,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-17T02:01,L9,C,0,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-21T02:09,S2B,C,0,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-24T02:19,S2B,C,0.22,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-26T01:55,L9,C,0,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-26T02:09,S2C,C,0,L0,,,,,,,,,,,0
+io-torishima-bank,2026-11-29T02:19,S2C,C,0,L0,,,,,,,,,,,0

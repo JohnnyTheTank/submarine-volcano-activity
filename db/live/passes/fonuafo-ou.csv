@@ -1,0 +1,4 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+fonuafo-ou,2026-11-12T21:42,L9,A,0.98,L1,,0,,,,0,,0,0,,0
+fonuafo-ou,2026-11-22T22:01,S2B,A,0.81,L1,,0,,,,0,,0,0,,0
+fonuafo-ou,2026-11-27T22:01,S2C,B,0.38,L1,,0,,,,0,,0,0,,0

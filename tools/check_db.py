@@ -7,6 +7,8 @@ Exits with status 1 when a check fails. The checks:
 - every table parses, has its columns, and uses only the documented vocabularies;
 - ids join: episodes and zones point to volcanoes, alert passes to episodes;
 - counts agree between meta.json, index.json and the tables;
+- the site's own tables (db/aoi.geojson, areas.csv, crosswalk.csv, index.json) agree with the archive
+  and with the live part (db/live/): every record zone is placed in an area that exists;
 - nothing that is to be committed holds a local path, a user name, or anything shaped like a key.
 
 Whether the image store answers is checked by tools/check_images.py.
@@ -28,7 +30,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vocab import BASES, CAUSES, CLASSES, PHENOMENA, REVIEW_STATUS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "db"
+SITE = ROOT / "db"
+DB = SITE / "legacy"
+LIVE = SITE / "live"
+STATUSES = {"monitored", "excluded", "not_monitored", "archive"}
+AREA_COLS = ["area_id", "kind", "name", "name_ja", "tier", "status", "excluded_reason", "tier_note", "name_source",
+             "top_elev_m", "top_elev_src", "origin", "lat", "lon", "area_km2", "legacy_volcanoes", "gvp_numbers",
+             "countries", "live_zones", "summary_en", "summary_ja"]
 LEAKS = [
     (re.compile(r"[A-Za-z]:\\Users\\", re.I), "Windows user folder"),
     (re.compile(r"/c/Users/|C:/Users/", re.I), "Windows user folder"),
@@ -63,7 +71,7 @@ def allowed_mail() -> set[str]:
 
 
 ALLOWED_MAIL = allowed_mail()
-TEXT = {".py", ".js", ".css", ".html", ".md", ".csv", ".json", ".cff", ".txt", ".svg", ".toml", ".yml", ".yaml", ""}
+TEXT = {".py", ".js", ".css", ".html", ".md", ".csv", ".json", ".geojson", ".cff", ".txt", ".svg", ".toml", ".yml", ".yaml", ""}
 
 errors: list[str] = []
 
@@ -227,6 +235,79 @@ def check_tables() -> None:
     print("episodes by class:", dict(by_class))
 
 
+def check_site() -> None:
+    """The areas, the crosswalk and the live part."""
+    aoi = json.loads((SITE / "aoi.geojson").read_text(encoding="utf-8"))
+    feats = aoi["features"]
+    ids = [f["properties"]["id"] for f in feats]
+    if len(ids) != len(set(ids)):
+        fail(f"aoi.geojson: {len(ids) - len(set(ids))} repeated area id(s)")
+    for f in feats:
+        pr = f["properties"]
+        if pr.get("tier") not in (1, 2, 3, 4):
+            fail(f"aoi.geojson: {pr['id']}: tier {pr.get('tier')!r}")
+        if f["geometry"]["type"] not in ("Polygon", "MultiPolygon"):
+            fail(f"aoi.geojson: {pr['id']}: geometry {f['geometry']['type']}")
+    areas = read(SITE / "areas.csv")
+    if areas and list(areas[0].keys()) != AREA_COLS:
+        fail("areas.csv: columns differ from the documented ones")
+    by_id = {r["area_id"]: r for r in areas}
+    if len(by_id) != len(areas):
+        fail("areas.csv: repeated area id")
+    if missing := set(ids) - set(by_id):
+        fail(f"areas.csv: {len(missing)} polygon(s) of the AOI without a row, e.g. {sorted(missing)[:3]}")
+    for r in areas:
+        if r["status"] not in STATUSES or r["kind"] not in ("aoi", "legacy"):
+            fail(f"areas.csv: {r['area_id']}: kind {r['kind']!r}, status {r['status']!r}")
+        if (r["kind"] == "legacy") != (r["status"] == "archive"):
+            fail(f"areas.csv: {r['area_id']}: an archive area must be a volcano of the archive and the reverse")
+    cross = read(SITE / "crosswalk.csv")
+    placed = {(r["source"], r["zone_id"]): r["area_id"] for r in cross}
+    for r in cross:
+        if r["area_id"] not in by_id:
+            fail(f"crosswalk.csv: {r['zone_id']} placed in unknown area {r['area_id']}")
+    for z in read(DB / "zones.csv"):
+        if ("legacy", z["zone_id"]) not in placed:
+            fail(f"crosswalk.csv: zone {z['zone_id']} of the archive is not placed")
+    live_zones = {}
+    if (LIVE / "zones.json").exists():
+        live_zones = json.loads((LIVE / "zones.json").read_text(encoding="utf-8"))["zones"]
+        for z in live_zones:
+            if ("live", z) not in placed:
+                fail(f"crosswalk.csv: live zone {z} is not placed (build the site again)")
+    index = json.loads((SITE / "index.json").read_text(encoding="utf-8"))
+    if len(index["areas"]) != len(areas):
+        fail(f"index.json: {len(index['areas'])} areas, areas.csv {len(areas)}")
+    n_legacy = len(read(DB / "episodes.csv"))
+    if (n := sum(len(a["episodes"]) for a in index["areas"])) != n_legacy:
+        fail(f"index.json: {n} archive episodes placed, the archive has {n_legacy}")
+    meta = json.loads((SITE / "meta.json").read_text(encoding="utf-8"))
+    if meta["areas"] != len(areas) or meta["aoi"]["areas"] != len(feats):
+        fail("meta.json: counts of areas differ from the tables")
+    n_live = 0
+    if (LIVE / "episodes.csv").exists():
+        live_eps = read(LIVE / "episodes.csv")
+        n_live = len(live_eps)
+        legacy_cols = list(read(DB / "episodes.csv")[0].keys())
+        if live_eps and list(live_eps[0].keys()) != legacy_cols:
+            fail("live/episodes.csv: columns differ from those of the archive")
+        for e in live_eps:
+            if e["class"] not in CLASSES:
+                fail(f"live/episodes.csv: {e['episode_id']}: class {e['class']!r}")
+            if e["review_status"] not in REVIEW_STATUS:
+                fail(f"live/episodes.csv: {e['episode_id']}: review status {e['review_status']!r}")
+            if e["volcano_id"] not in live_zones:
+                fail(f"live/episodes.csv: {e['episode_id']}: zone {e['volcano_id']} not in live/zones.json")
+        live_index = json.loads((LIVE / "index.json").read_text(encoding="utf-8"))
+        if (n := sum(len(z["episodes"]) for z in live_index["zones"].values())) != n_live:
+            fail(f"live/index.json: {n} episodes, live/episodes.csv {n_live}")
+        for path in sorted((LIVE / "passes").glob("*.csv")):
+            if path.stem not in live_zones:
+                fail(f"live/passes/{path.name}: zone not in live/zones.json")
+    print(f"site: {len(feats)} polygons, {len(areas)} areas {dict(Counter(r['status'] for r in areas))}, "
+          f"{len(cross)} placed zones, {n_live} live episodes")
+
+
 def tracked_files() -> list[Path]:
     """Files git would commit: tracked ones and untracked ones that are not ignored."""
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard"],
@@ -260,6 +341,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.parse_args()
     check_tables()
+    check_site()
     check_leaks()
     print("OK" if not errors else f"{len(errors)} check(s) failed")
     sys.exit(1 if errors else 0)

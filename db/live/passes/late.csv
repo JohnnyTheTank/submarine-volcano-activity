@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+late,2026-11-12T21:42,L9,A,0.87,L3,dw,9.465,white,1.26,,0,,0,0,late_20261112,0
+late,2026-11-13T21:36,L8,B,0.49,L1,,0,,,,0,,0,0,,0
+late,2026-11-21T21:36,L9,C,0.16,L0,,,,,,,,,,,0
+late,2026-11-22T22:00,S2B,C,0,L0,,,,,,,,,,,0
+late,2026-11-24T21:51,S2C,C,0,L0,,,,,,,,,,,0
+late,2026-11-27T22:00,S2C,A,0.8,L2,dw,0.186,none,3.02,,0,,0,0,late_20261112,0
+late,2026-11-29T21:51,S2B,C,0,L0,,,,,,,,,,,0

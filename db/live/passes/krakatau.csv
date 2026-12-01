@@ -1,0 +1,8 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+krakatau,2026-11-08T03:06,L8,A,0.87,L1,,2.98,white,3.08,,0.014,,0,0,,0
+krakatau,2026-11-16T03:06,L9,B,0.31,L1,,0.023,green,4.73,,0,,0,0,,0
+krakatau,2026-11-22T03:29,S2B,A,0.99,L1,,1.154,cyan,2.34,,0,,0,0,,0
+krakatau,2026-11-24T03:19,S2C,A,0.7,L1,,0.594,green,1.47,,0,,0,0,,0
+krakatau,2026-11-27T03:29,S2C,B,0.7,L1,,0.332,white,0.69,,0,,0,0,,0
+krakatau,2026-11-29T03:19,S2B,C,0.14,L0,,,,,,,,,,,0
+krakatau,2026-11-29T03:29,S2A,B,0.39,L1,,0,,,,0,,0,0,,0

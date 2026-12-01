@@ -126,8 +126,8 @@ def test_nothing_private_is_about_to_be_committed():
 
 
 def test_index_matches_the_episode_table():
-    index = json.loads((ROOT / "db" / "index.json").read_text(encoding="utf-8"))
-    with open(ROOT / "db" / "episodes.csv", encoding="utf-8", newline="") as f:
+    index = json.loads((ROOT / "db" / "legacy" / "index.json").read_text(encoding="utf-8"))
+    with open(ROOT / "db" / "legacy" / "episodes.csv", encoding="utf-8", newline="") as f:
         episodes = [e for e in csv.DictReader(f) if e["class"] != "nonvolcanic"]
     assert sum(len(v["episodes"]) for v in index["volcanoes"]) == len(episodes)
     assert index["classes"] == CLASSES

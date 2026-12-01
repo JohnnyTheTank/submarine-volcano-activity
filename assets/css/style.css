@@ -199,6 +199,7 @@ button.chip[aria-pressed="false"] { opacity: .45; }
 /* ------------------------------------------------------------------ map page */
 .map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: .8rem; align-items: start; }
 #map { height: min(72vh, 720px); min-height: 420px; background: var(--sea); border: 1px solid var(--border); border-radius: 8px; z-index: 0; }
+.areamap { height: 300px; background: var(--sea); border: 1px solid var(--border); border-radius: 8px; z-index: 0; margin: .4rem 0; }
 .leaflet-container { background: var(--sea); font: inherit; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
 .leaflet-popup-content { margin: .7rem .9rem; line-height: 1.45; }

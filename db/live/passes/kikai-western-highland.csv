@@ -1,0 +1,7 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+kikai-western-highland,2026-11-10T01:54,L9,C,0.22,L0,,,,,,,,,,,0
+kikai-western-highland,2026-11-11T01:48,L8,A,1,L1,,0,,,,0,,0,0,,0
+kikai-western-highland,2026-11-19T01:48,L9,C,0.17,L0,,,,,,,,,,,0
+kikai-western-highland,2026-11-21T02:08,S2B,A,0.72,L1,,0.031,white,3.57,,0,,0,0,,0
+kikai-western-highland,2026-11-26T01:54,L9,C,0,L0,,,,,,,,,,,0
+kikai-western-highland,2026-11-26T02:08,S2C,C,0,L0,,,,,,,,,,,0

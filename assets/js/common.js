@@ -124,8 +124,10 @@ export function renderChrome(active) {
     el("div", { dataset: { i18n: "footer.text" } }), el("div", { id: "footer-updated" }));
   document.body.append(footer);
   applyI18n(document);
-  loadJSON(DB + "meta.json").then((meta) => {
-    const show = () => { document.getElementById("footer-updated").textContent = t("footer.updated", { last: meta.last_pass, built: meta.generated.slice(0, 10) }); };
+  Promise.all([loadJSON(DB + "meta.json"), loadJSON(DB + "live/meta.json").catch(() => null)]).then(([meta, live]) => {
+    const lastL = (meta.legacy && meta.legacy.last_pass) || "", lastV = (live && live.last_pass) || "";
+    const built = [meta.generated, live && live.generated].filter(Boolean).sort().pop().slice(0, 10);
+    const show = () => { document.getElementById("footer-updated").textContent = t("footer.updated", { last: lastV > lastL ? lastV : lastL, built }); };
     show();
     onLang(show);
   }).catch(() => {});

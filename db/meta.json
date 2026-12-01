@@ -1,37 +1,41 @@
 {
- "generated": "2026-11-28T13:14Z",
- "monitor_commit": "a7e5514",
+ "generated": "2026-12-01T06:09Z",
  "image_base": "https://gis.ikgm.net/submvolc",
- "cut": "2025-11-12T00:00:00Z",
- "first_pass": "2013-04-01",
- "last_pass": "2026-11-28",
- "volcanoes": 204,
- "zones": 408,
- "passes": 244935,
- "quicklooks": 128133,
- "lowres_days": 194051,
- "episodes": 3934,
- "episodes_by_class": {
-  "known": 95,
-  "likely": 77,
-  "possible": 76,
-  "recurrent": 214,
-  "airborne": 22,
-  "undetermined": 161,
-  "nonvolcanic": 3189,
-  "unreviewed": 100
+ "aoi": {
+  "version": "v3",
+  "source_sha256": "8df2e6c83233",
+  "areas": 754,
+  "tiers": {
+   "1": 57,
+   "2": 62,
+   "3": 279,
+   "4": 356
+  }
  },
- "episodes_by_source": {
-  "hindcast2": 3435,
-  "monitor": 322,
-  "olci_survey": 177
+ "areas": 795,
+ "areas_by_status": {
+  "archive": 41,
+  "excluded": 5,
+  "monitored": 114,
+  "not_monitored": 635
  },
- "episodes_by_review_status": {
-  "ai-reviewed": 3454,
-  "automatic": 238,
-  "human-reviewed": 242
+ "legacy_only_areas": 41,
+ "legacy": {
+  "generated": "2026-11-28T13:14Z",
+  "first_pass": "2013-04-01",
+  "last_pass": "2026-11-28",
+  "volcanoes": 204,
+  "passes": 244935,
+  "episodes": 3934
  },
- "ring_wave_records": 4,
- "airborne_band_records": 24,
- "jcg_observations": 714
+ "crosswalk": {
+  "legacy:inside": 163,
+  "legacy:same_volcano": 5,
+  "legacy:zone_name": 9,
+  "legacy:legacy_area": 47,
+  "legacy:nearest": 7,
+  "legacy:volcano_name": 8,
+  "legacy:main_zone": 169,
+  "live:same_id": 114
+ }
 }

@@ -1,0 +1,5 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+home-reef,2026-11-12T21:42,L9,A,0.79,L1,,2.812,white,1.38,,0,,0,0,,0
+home-reef,2026-11-13T21:36,L8,C,0,L0,,,,,,,,,,,0
+home-reef,2026-11-22T22:00,S2B,C,0.16,L0,,,,,,,,,,,0
+home-reef,2026-11-27T22:00,S2C,A,0.82,L1,,0,,,,0,,0,0,,0

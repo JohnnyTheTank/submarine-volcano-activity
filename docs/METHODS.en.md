@@ -3,11 +3,12 @@
 ## This database
 
 This database records what public satellite imagery has shown at shallow submarine volcanoes around the world since 2013: discoloured water, floating matter such as pumice, new land, thermal anomalies and bands in the air.
-It covers 204 volcanoes. Every satellite pass is screened by the same rules; the passes that raise an alert are grouped into episodes, and the episodes are reviewed. A few are not reviewed yet and are marked so.
+Every satellite pass is screened by rules; the passes that raise an alert are grouped into episodes, and the episodes are reviewed. Some are not reviewed yet and are marked so.
 
-The record up to November 2025 comes from a hindcast through the image archives.
-Later records come from the monitoring system and are updated whenever the monitoring runs.
-The monitoring is built to run twice a week; as of November 2026 the routine runs have not yet begun.
+The record has two parts, shown together on every page.
+
+- The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.
+- The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).
 
 This is not a volcano warning and not official volcano information.
 The reviews were made with the help of AI (Claude, by Anthropic), and most records have not been checked by a person.
@@ -23,12 +24,25 @@ A high-resolution zone is a circle of 2 to 20 km radius around a summit, a vent 
 The low-resolution zone is one circle of 30 km radius per volcano.
 Sentinel-2 and Landsat do not image 35 of the volcanoes, which are watched in low-resolution imagery only.
 
+## Areas of interest
+
+The site is organised by the author's list of areas of interest: 754 polygons drawn round shallow summits, vents, islands and calderas, in four tiers.
+The current monitor watches the 119 areas of tiers 1 and 2, except five in harbours and bays beside towns, where ships and turbid coastal water raise candidates on most clear passes (Wakamiko, Shinjima, Rabaul, Campi Flegrei, Santorini).
+The areas of tiers 3 and 4 are shown with their shape and the height of their top, but they are not watched.
+The list will change; the records keep the zones they were made with, and the site places each zone in an area when it is built.
+
+A zone of the archive is shown in the area its centre lies in, else in an area of the same name or one within 5 km, else with the other zones of its volcano.
+41 volcanoes of the archive lie in no area; they are shown as places of the archive only.
+The rules are given with the table `crosswalk.csv` in `docs/DATA.md`.
+
 ## Imagery
 
 | Tier | Sensors | Pixel | Period in the database |
 |---|---|---|---|
 | High resolution | Sentinel-2 (L2A), Landsat 8 and 9 (Collection 2 Level-2) | screened at 20 to 80 m: most passes at 40 m, most Landsat passes at 60 m | from April 2013 |
 | Low resolution | Sentinel-3 OLCI; daily VIIRS images of NASA GIBS; MODIS is also used to check candidates | 300 m (OLCI); the VIIRS images are served on a 250 m grid | from November 2017 |
+
+The current monitor reads the same Sentinel-2 and Landsat products on Google Earth Engine, at 20 m (Sentinel-2; 40 m for large areas) and 30 m (Landsat), every Landsat pass included; its low-resolution lane uses the daily VIIRS images only.
 
 ## Screening
 
@@ -132,12 +146,15 @@ An aircraft sees a volcano for minutes, and the nearest satellite pass can be da
 - Landsat takes more sun glint than Sentinel-2, and a larger share of its alerts was dismissed. A part of the Landsat passes of 2022 could not be read.
 - The hindcast, which ends on 11 November 2025, read Landsat for every zone. The monitoring system reads Landsat only for the zones Sentinel-2 does not image, so from 12 November 2025 the zones of both sensors have Sentinel-2 passes only.
 - An AI review both overlooks and misreads. An area is the sum of the pixels the rules took as candidates, not a calibrated measurement.
+- The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts only, and an episode no one has looked at yet is marked "not reviewed". The parts overlap in November 2026, where the same scene can appear in both.
 
 ## Data
 
 The tables are in `db/` of the GitHub repository, as CSV (UTF-8) and JSON. All times are UTC.
+`db/aoi.geojson` holds the areas of interest, `db/areas.csv` one row per area and `db/crosswalk.csv` the area each zone is shown in.
+The archive is under `db/legacy/`, the current monitor's part under `db/live/`, with the same columns where the tables are alike.
 
-| File | Content |
+| File (in `db/legacy/`) | Content |
 |---|---|
 | `volcanoes.csv`, `zones.csv` | The volcanoes and their monitoring zones |
 | `episodes.csv` | Every episode with its class, basis and review note (Japanese and English) |
@@ -150,7 +167,7 @@ The tables are in `db/` of the GitHub repository, as CSV (UTF-8) and JSON. All t
 The fields are described in `docs/DATA.md` of the repository.
 
 For every pass with the sea visible there is a JPEG image of 640 by 320 pixels.
-The left half is true colour, the right half the short-wave infrared composite, and the circle is the monitoring zone.
+The left half is true colour, the right half the short-wave infrared composite, and the circle (in the current monitor's images, the polygon) is the monitoring zone.
 The address is `https://gis.ikgm.net/submvolc/ql/<zone>/<zone>_<time>_<satellite>.jpg`.
 
 ## Sources
@@ -161,6 +178,8 @@ The address is `https://gis.ikgm.net/submvolc/ql/<zone>/<zone>_<time>_<satellite
 - Eruption periods and volcano numbers: Volcanoes of the World, Global Volcanism Program, Smithsonian Institution (retrieved on 11 November 2026).
 - The positions of ten hydrothermal sites and the names of eleven targets without a GVP number: InterRidge Vents Database.
 - Observations by aircraft and ship at the volcanoes of Japan: made by editing the Japan Coast Guard's database of submarine volcanoes (海域火山データベース, https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm, used on 14 November 2026). The author of this database extracted the records since 2013, sorted them and summarised them in English.
+- The current monitor: Sentinel-2 (contains modified Copernicus Sentinel data 2026) and Landsat 8 and 9 (USGS) read on Google Earth Engine, with Google's Cloud Score+ for cloud; ESA WorldCover and the Copernicus DEM (GLO-30) for the coast.
+- The areas of interest are the author's. The height of their top is read from the GEBCO 2025 Grid (GEBCO Compilation Group 2025) or from the author's compilation of ship-track bathymetry (CSTB).
 - The land on the map is from Natural Earth; the map is drawn with Leaflet.
 
 ## Terms of use and citation

@@ -1,0 +1,7 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+nishinoshima,2026-11-10T01:06,L8,C,0,L0,,,,,,,,,,,0
+nishinoshima,2026-11-18T01:05,L9,B,0.43,L1,,0.05,green,1.24,,0,,0,0,,0
+nishinoshima,2026-11-21T01:19,S2C,B,0.31,L1,,0,,,,0,,0,0,,0
+nishinoshima,2026-11-24T01:29,S2C,A,0.84,L1,,0.411,cyan,1.39,,0.016,,0,0,,0
+nishinoshima,2026-11-26T01:19,S2B,B,0.52,L1,,0,,,,0,,0,0,,0
+nishinoshima,2026-11-29T01:29,S2B,B,0.57,L1,,0,,,,0,,0,0,,0

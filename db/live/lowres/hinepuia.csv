@@ -1,0 +1,7 @@
+date,src,n_passes,cls,level,dw_km2,bright_km2,dw_two_pass_km2
+2026-11-24,viirs,2,A,L1,0,0,0
+2026-11-25,viirs,2,B,L1,0,0,0
+2026-11-26,viirs,2,A,L1,0,0,0
+2026-11-28,viirs,2,B,L1,1.06,0,0
+2026-11-29,viirs,2,B,L1,0,0,0
+2026-11-30,viirs,2,A,L1,0,0,0

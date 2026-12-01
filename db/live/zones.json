@@ -1,0 +1,1038 @@
+{
+ "excluded": {
+  "campi-flegrei": "Bay of Pozzuoli in the Naples conurbation: turbid coastal water (4 of 5 clear passes failed the colour gate) and harbour traffic; INGV watches it",
+  "rabaul-caldera": "Rabaul town and harbour: candidates on all 4 clear passes; RVO watches it",
+  "santorini": "Caldera with ferries and tourism: 5 candidates in 11 clear passes",
+  "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
+  "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
+ },
+ "updated": "2026-12-01",
+ "zones": {
+  "adventure-caldera": {
+   "baseline_class": "quiet",
+   "lat": -59.7062,
+   "lon": -27.8599,
+   "lowres": false,
+   "name": "Adventure Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "agrigan": {
+   "baseline_class": "quiet",
+   "lat": 18.7697,
+   "lon": 145.667,
+   "lowres": false,
+   "name": "Agrigan",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "ahyi": {
+   "baseline_class": "frequent",
+   "lat": 20.4323,
+   "lon": 145.025,
+   "lowres": false,
+   "name": "Ahyi",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "akazawa-knoll": {
+   "baseline_class": "quiet",
+   "lat": 34.8072,
+   "lon": 139.1894,
+   "lowres": false,
+   "name": "Akazawa Knoll",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "almagan": {
+   "baseline_class": "quiet",
+   "lat": 17.5977,
+   "lon": 145.8291,
+   "lowres": false,
+   "name": "Almagan",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "anatahan": {
+   "baseline_class": "quiet",
+   "lat": 16.3524,
+   "lon": 145.6782,
+   "lowres": false,
+   "name": "Anatahan",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "asuncion": {
+   "baseline_class": "quiet",
+   "lat": 19.6844,
+   "lon": 145.3981,
+   "lowres": false,
+   "name": "Asuncion",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "banda-besar-caldera": {
+   "baseline_class": "quiet",
+   "lat": -4.5153,
+   "lon": 129.9006,
+   "lowres": false,
+   "name": "Banda Besar Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "banua-wuhu": {
+   "baseline_class": "quiet",
+   "lat": 3.1465,
+   "lon": 125.4452,
+   "lowres": false,
+   "name": "Banua Wuhu",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "bayonnaise-rocks": {
+   "baseline_class": "quiet",
+   "lat": 31.8882,
+   "lon": 139.9155,
+   "lowres": false,
+   "name": "Bayonnaise Rocks",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "bogoslof": {
+   "baseline_class": "persistent",
+   "lat": 53.9336,
+   "lon": -168.0379,
+   "lowres": false,
+   "name": "Bogoslof",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "calypso-vent-field": {
+   "baseline_class": "quiet",
+   "lat": -37.6812,
+   "lon": 177.1253,
+   "lowres": false,
+   "name": "Calypso Vent Field",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "chirinkotan": {
+   "baseline_class": "quiet",
+   "lat": 48.9849,
+   "lon": 153.4854,
+   "lowres": false,
+   "name": "Chirinkotan",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "curacoa": {
+   "baseline_class": "quiet",
+   "lat": -15.6201,
+   "lon": -173.6298,
+   "lowres": false,
+   "name": "Curacoa",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "curacoa-caldera": {
+   "baseline_class": "quiet",
+   "lat": -15.5441,
+   "lon": -173.6976,
+   "lowres": false,
+   "name": "Curacoa Caldera",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "curtis": {
+   "baseline_class": "persistent",
+   "lat": -30.5471,
+   "lon": -178.5557,
+   "lowres": false,
+   "name": "Curtis",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "daiichi-amami-knoll": {
+   "baseline_class": "quiet",
+   "lat": 28.4663,
+   "lon": 128.7705,
+   "lowres": false,
+   "name": "Daiichi-Amami Knoll",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "daikoku": {
+   "baseline_class": "quiet",
+   "lat": 21.324,
+   "lon": 144.1815,
+   "lowres": true,
+   "name": "Daikoku",
+   "sensors": "",
+   "tier": 2
+  },
+  "dakataua": {
+   "baseline_class": "quiet",
+   "lat": -5.0508,
+   "lon": 150.0977,
+   "lowres": false,
+   "name": "Dakataua",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "deception-island": {
+   "baseline_class": "quiet",
+   "lat": -62.9585,
+   "lon": -60.6356,
+   "lowres": false,
+   "name": "Deception Island",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "denham-caldera": {
+   "baseline_class": "persistent",
+   "lat": -29.2708,
+   "lon": -177.964,
+   "lowres": false,
+   "name": "Denham Caldera",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "didicas": {
+   "baseline_class": "quiet",
+   "lat": 19.0785,
+   "lon": 122.2085,
+   "lowres": false,
+   "name": "Didicas",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "don-joao-de-castro-bank": {
+   "baseline_class": "quiet",
+   "lat": 38.2237,
+   "lon": -26.5918,
+   "lowres": false,
+   "name": "Don Joao de Castro Bank",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "douglas-strait-caldera": {
+   "baseline_class": "quiet",
+   "lat": -59.4346,
+   "lon": -27.2888,
+   "lowres": false,
+   "name": "Douglas Strait Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "doyo-seamount": {
+   "baseline_class": "quiet",
+   "lat": 27.686,
+   "lon": 140.8117,
+   "lowres": false,
+   "name": "Doyo Seamount",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "east-diamante": {
+   "baseline_class": "quiet",
+   "lat": 15.9326,
+   "lon": 145.6749,
+   "lowres": false,
+   "name": "East Diamante",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "epi-caldera": {
+   "baseline_class": "quiet",
+   "lat": -16.7411,
+   "lon": 168.3751,
+   "lowres": false,
+   "name": "Epi Caldera",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "esmeralda-bank": {
+   "baseline_class": "quiet",
+   "lat": 14.9628,
+   "lon": 145.2333,
+   "lowres": false,
+   "name": "Esmeralda Bank",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "farallon-de-pajaros": {
+   "baseline_class": "quiet",
+   "lat": 20.5451,
+   "lon": 144.8949,
+   "lowres": false,
+   "name": "Farallon de Pajaros",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "fonuafo-ou": {
+   "baseline_class": "quiet",
+   "lat": -20.3175,
+   "lon": -175.4134,
+   "lowres": false,
+   "name": "Fonuafo'ou",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "fonualei": {
+   "baseline_class": "quiet",
+   "lat": -18.02,
+   "lon": -174.3157,
+   "lowres": false,
+   "name": "Fonualei",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "fukujin": {
+   "baseline_class": "quiet",
+   "lat": 21.9388,
+   "lon": 143.467,
+   "lowres": true,
+   "name": "Fukujin",
+   "sensors": "",
+   "tier": 1
+  },
+  "fukutoku-volcanic-complex": {
+   "baseline_class": "persistent",
+   "lat": 24.316,
+   "lon": 141.4731,
+   "lowres": false,
+   "name": "Fukutoku Volcanic Complex",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "gemini-oscostar": {
+   "baseline_class": "quiet",
+   "lat": -20.9762,
+   "lon": 170.3054,
+   "lowres": false,
+   "name": "Gemini-Oscostar",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "giggenbach": {
+   "baseline_class": "quiet",
+   "lat": -30.0333,
+   "lon": -178.708,
+   "lowres": false,
+   "name": "Giggenbach",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "gorshkov-caldera": {
+   "baseline_class": "quiet",
+   "lat": 46.4907,
+   "lon": 150.8802,
+   "lowres": false,
+   "name": "Gorshkov Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "guguan": {
+   "baseline_class": "quiet",
+   "lat": 17.3029,
+   "lon": 145.8401,
+   "lowres": false,
+   "name": "Guguan",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "havre": {
+   "baseline_class": "quiet",
+   "lat": -31.1083,
+   "lon": -179.0353,
+   "lowres": false,
+   "name": "Havre",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "higashi-aogashima-caldera": {
+   "baseline_class": "quiet",
+   "lat": 32.4612,
+   "lon": 139.9011,
+   "lowres": false,
+   "name": "Higashi-Aogashima Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "higashi-kaitoku-ba": {
+   "baseline_class": "quiet",
+   "lat": 26.1244,
+   "lon": 141.1105,
+   "lowres": false,
+   "name": "Higashi Kaitoku-Ba",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "hinepuia": {
+   "baseline_class": "quiet",
+   "lat": -26.3804,
+   "lon": -177.282,
+   "lowres": true,
+   "name": "Hinepuia",
+   "sensors": "",
+   "tier": 2
+  },
+  "hinetapeka-caldera": {
+   "baseline_class": "quiet",
+   "lat": -28.6273,
+   "lon": -177.8003,
+   "lowres": true,
+   "name": "Hinetapeka Caldera",
+   "sensors": "landsat",
+   "tier": 2
+  },
+  "home-reef": {
+   "baseline_class": "frequent",
+   "lat": -18.9837,
+   "lon": -174.7853,
+   "lowres": false,
+   "name": "Home Reef",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "hunga-tonga-hunga-ha-apai": {
+   "baseline_class": "persistent",
+   "lat": -20.5596,
+   "lon": -175.3855,
+   "lowres": false,
+   "name": "Hunga Tonga-Hunga Ha'apai",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "hunter-island": {
+   "baseline_class": "quiet",
+   "lat": -22.3931,
+   "lon": 172.0922,
+   "lowres": false,
+   "name": "Hunter Island",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "io-torishima": {
+   "baseline_class": "quiet",
+   "lat": 27.8812,
+   "lon": 128.225,
+   "lowres": false,
+   "name": "Io-Torishima",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "io-torishima-bank": {
+   "baseline_class": "quiet",
+   "lat": 27.8685,
+   "lon": 127.9649,
+   "lowres": false,
+   "name": "Io-Torishima Bank",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "ioto": {
+   "baseline_class": "persistent",
+   "lat": 24.781,
+   "lon": 141.3191,
+   "lowres": false,
+   "name": "Ioto",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kaikata-seamount-east-peak": {
+   "baseline_class": "quiet",
+   "lat": 26.6965,
+   "lon": 141.054,
+   "lowres": false,
+   "name": "Kaikata Seamount East Peak",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kaikata-seamount-west-peak": {
+   "baseline_class": "quiet",
+   "lat": 26.6684,
+   "lon": 140.9309,
+   "lowres": false,
+   "name": "Kaikata Seamount West Peak",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kama-ehuakanaloa": {
+   "baseline_class": "quiet",
+   "lat": 18.9197,
+   "lon": -155.2503,
+   "lowres": false,
+   "name": "Kama'ehuakanaloa",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kao": {
+   "baseline_class": "quiet",
+   "lat": -19.6703,
+   "lon": -175.0166,
+   "lowres": false,
+   "name": "Kao",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kasuga-1": {
+   "baseline_class": "quiet",
+   "lat": 21.777,
+   "lon": 143.7062,
+   "lowres": true,
+   "name": "Kasuga 1",
+   "sensors": "",
+   "tier": 1
+  },
+  "kasuga-2": {
+   "baseline_class": "quiet",
+   "lat": 21.6054,
+   "lon": 143.644,
+   "lowres": true,
+   "name": "Kasuga 2",
+   "sensors": "",
+   "tier": 2
+  },
+  "kavachi": {
+   "baseline_class": "frequent",
+   "lat": -8.999,
+   "lon": 157.9739,
+   "lowres": false,
+   "name": "Kavachi",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kermadec-arc-24-8s": {
+   "baseline_class": "quiet",
+   "lat": -24.8038,
+   "lon": -177.0059,
+   "lowres": true,
+   "name": "Kermadec Arc 24.8S",
+   "sensors": "",
+   "tier": 2
+  },
+  "kick-em-jenny": {
+   "baseline_class": "quiet",
+   "lat": 12.3016,
+   "lon": -61.6349,
+   "lowres": false,
+   "name": "Kick 'em Jenny",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kikai-central-rise": {
+   "baseline_class": "quiet",
+   "lat": 30.7506,
+   "lon": 130.3886,
+   "lowres": false,
+   "name": "Kikai Central Rise",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kikai-western-highland": {
+   "baseline_class": "quiet",
+   "lat": 30.7091,
+   "lon": 130.2896,
+   "lowres": false,
+   "name": "Kikai Western Highland",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kita-fukutoku-tai": {
+   "baseline_class": "persistent",
+   "lat": 24.433,
+   "lon": 141.422,
+   "lowres": false,
+   "name": "Kita Fukutoku-tai",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kita-ioto": {
+   "baseline_class": "persistent",
+   "lat": 25.4442,
+   "lon": 141.2383,
+   "lowres": false,
+   "name": "Kita Ioto",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kodakarajima": {
+   "baseline_class": "quiet",
+   "lat": 29.2246,
+   "lon": 129.3256,
+   "lowres": false,
+   "name": "Kodakarajima",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "krakatau": {
+   "baseline_class": "quiet",
+   "lat": -6.1161,
+   "lon": 105.4099,
+   "lowres": false,
+   "name": "Krakatau",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "kurose-hole": {
+   "baseline_class": "quiet",
+   "lat": 33.3983,
+   "lon": 139.6832,
+   "lowres": false,
+   "name": "Kurose Hole",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "kuwae": {
+   "baseline_class": "persistent",
+   "lat": -16.8295,
+   "lon": 168.5229,
+   "lowres": false,
+   "name": "Kuwae",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "late": {
+   "baseline_class": "quiet",
+   "lat": -18.8042,
+   "lon": -174.648,
+   "lowres": false,
+   "name": "Late",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "lateiki": {
+   "baseline_class": "quiet",
+   "lat": -19.1694,
+   "lon": -174.8533,
+   "lowres": false,
+   "name": "Lateiki",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "macauley": {
+   "baseline_class": "quiet",
+   "lat": -30.2073,
+   "lon": -178.4782,
+   "lowres": false,
+   "name": "Macauley",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "matthew-island": {
+   "baseline_class": "quiet",
+   "lat": -22.3368,
+   "lon": 171.3519,
+   "lowres": false,
+   "name": "Matthew Island",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "maug-islands": {
+   "baseline_class": "persistent",
+   "lat": 20.0224,
+   "lon": 145.2216,
+   "lowres": false,
+   "name": "Maug Islands",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "minami-hiyoshi": {
+   "baseline_class": "quiet",
+   "lat": 23.4967,
+   "lon": 141.9379,
+   "lowres": true,
+   "name": "Minami Hiyoshi",
+   "sensors": "",
+   "tier": 1
+  },
+  "minami-ioto": {
+   "baseline_class": "quiet",
+   "lat": 24.2294,
+   "lon": 141.4634,
+   "lowres": false,
+   "name": "Minami Ioto",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "monowai": {
+   "baseline_class": "quiet",
+   "lat": -25.824,
+   "lon": -177.1841,
+   "lowres": true,
+   "name": "Monowai",
+   "sensors": "",
+   "tier": 1
+  },
+  "myojin-knoll-caldera": {
+   "baseline_class": "quiet",
+   "lat": 32.1067,
+   "lon": 139.8482,
+   "lowres": false,
+   "name": "Myojin Knoll Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "myojin-sho-caldera": {
+   "baseline_class": "quiet",
+   "lat": 31.8891,
+   "lon": 139.9871,
+   "lowres": false,
+   "name": "Myojin-sho Caldera",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "naira-caldera": {
+   "baseline_class": "quiet",
+   "lat": -4.518,
+   "lon": 129.8853,
+   "lowres": false,
+   "name": "Naira Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "nikko-seamount": {
+   "baseline_class": "quiet",
+   "lat": 23.0799,
+   "lon": 142.3381,
+   "lowres": true,
+   "name": "Nikko Seamount",
+   "sensors": "",
+   "tier": 1
+  },
+  "nishi-chigasaki-knoll": {
+   "baseline_class": "quiet",
+   "lat": 34.8441,
+   "lon": 139.2649,
+   "lowres": false,
+   "name": "Nishi-Chigasaki Knoll",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "nishi-kaitoku-ba": {
+   "baseline_class": "quiet",
+   "lat": 26.0684,
+   "lon": 140.9343,
+   "lowres": false,
+   "name": "Nishi Kaitoku-Ba",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "nishinoshima": {
+   "baseline_class": "quiet",
+   "lat": 27.2453,
+   "lon": 140.8804,
+   "lowres": false,
+   "name": "Nishinoshima",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "niuafo-ou": {
+   "baseline_class": "quiet",
+   "lat": -15.6067,
+   "lon": -175.6395,
+   "lowres": false,
+   "name": "Niuafo'ou",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "nw-rota-1": {
+   "baseline_class": "quiet",
+   "lat": 14.6028,
+   "lon": 144.776,
+   "lowres": true,
+   "name": "NW Rota-1",
+   "sensors": "landsat",
+   "tier": 1
+  },
+  "omurodashi": {
+   "baseline_class": "quiet",
+   "lat": 34.5435,
+   "lon": 139.4409,
+   "lowres": false,
+   "name": "Omurodashi",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "oshima-oshima": {
+   "baseline_class": "quiet",
+   "lat": 41.5096,
+   "lon": 139.3579,
+   "lowres": false,
+   "name": "Oshima Oshima",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "protector-shoal": {
+   "baseline_class": "quiet",
+   "lat": -55.941,
+   "lon": -28.1065,
+   "lowres": false,
+   "name": "Protector Shoal",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "resolution-caldera": {
+   "baseline_class": "quiet",
+   "lat": -59.4294,
+   "lon": -27.0631,
+   "lowres": false,
+   "name": "Resolution Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "ritter-island": {
+   "baseline_class": "quiet",
+   "lat": -5.5215,
+   "lon": 148.1143,
+   "lowres": false,
+   "name": "Ritter Island",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "ruby": {
+   "baseline_class": "quiet",
+   "lat": 15.6061,
+   "lon": 145.5746,
+   "lowres": false,
+   "name": "Ruby",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "rumble-iii": {
+   "baseline_class": "quiet",
+   "lat": -35.7419,
+   "lon": 178.4999,
+   "lowres": true,
+   "name": "Rumble III",
+   "sensors": "",
+   "tier": 1
+  },
+  "rumble-v": {
+   "baseline_class": "quiet",
+   "lat": -36.1385,
+   "lon": 178.1998,
+   "lowres": true,
+   "name": "Rumble V",
+   "sensors": "",
+   "tier": 2
+  },
+  "showa-ioto-kikai": {
+   "baseline_class": "quiet",
+   "lat": 30.7987,
+   "lon": 130.3422,
+   "lowres": false,
+   "name": "Showa Ioto (Kikai)",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "soufugan": {
+   "baseline_class": "quiet",
+   "lat": 29.7865,
+   "lon": 140.3419,
+   "lowres": false,
+   "name": "Soufugan",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "south-sarigan": {
+   "baseline_class": "quiet",
+   "lat": 16.5942,
+   "lon": 145.7819,
+   "lowres": false,
+   "name": "South Sarigan",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "sumisu": {
+   "baseline_class": "frequent",
+   "lat": 31.471,
+   "lon": 140.0481,
+   "lowres": false,
+   "name": "Sumisu",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "supply-reef": {
+   "baseline_class": "quiet",
+   "lat": 20.1448,
+   "lon": 145.0976,
+   "lowres": false,
+   "name": "Supply Reef",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "tavui": {
+   "baseline_class": "quiet",
+   "lat": -4.1173,
+   "lon": 152.212,
+   "lowres": false,
+   "name": "Tavui",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "titan-ridge": {
+   "baseline_class": "quiet",
+   "lat": -3.0301,
+   "lon": 147.7807,
+   "lowres": false,
+   "name": "Titan Ridge",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "tofua": {
+   "baseline_class": "quiet",
+   "lat": -19.7539,
+   "lon": -175.0664,
+   "lowres": false,
+   "name": "Tofua",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "tofua-arc-at-21-3s": {
+   "baseline_class": "quiet",
+   "lat": -21.34,
+   "lon": -175.6514,
+   "lowres": false,
+   "name": "Tofua Arc at 21.3 deg S",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "tonga-arc-21-30s": {
+   "baseline_class": "quiet",
+   "lat": -21.2927,
+   "lon": -175.6968,
+   "lowres": false,
+   "name": "Tonga Arc 21.30S",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "torishima": {
+   "baseline_class": "quiet",
+   "lat": 30.5372,
+   "lon": 140.2893,
+   "lowres": false,
+   "name": "Torishima",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "toshima-hole": {
+   "baseline_class": "quiet",
+   "lat": 34.566,
+   "lon": 139.2487,
+   "lowres": false,
+   "name": "Toshima Hole",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "uratman-caldera": {
+   "baseline_class": "quiet",
+   "lat": 47.1293,
+   "lon": 152.2342,
+   "lowres": false,
+   "name": "Uratman Caldera",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "vailulu-u": {
+   "baseline_class": "quiet",
+   "lat": -14.2183,
+   "lon": -169.0644,
+   "lowres": false,
+   "name": "Vailulu'u",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "volcano-1": {
+   "baseline_class": "quiet",
+   "lat": -21.1445,
+   "lon": -175.7397,
+   "lowres": false,
+   "name": "Volcano 1",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "volcano-18": {
+   "baseline_class": "quiet",
+   "lat": -24.5817,
+   "lon": -176.9229,
+   "lowres": true,
+   "name": "Volcano 18",
+   "sensors": "",
+   "tier": 2
+  },
+  "volcano-8-pelorus-reef": {
+   "baseline_class": "quiet",
+   "lat": -22.839,
+   "lon": -176.4182,
+   "lowres": true,
+   "name": "Volcano 8 (Pelorus Reef)",
+   "sensors": "landsat",
+   "tier": 1
+  },
+  "volcano-a": {
+   "baseline_class": "quiet",
+   "lat": -20.8557,
+   "lon": -175.549,
+   "lowres": false,
+   "name": "Volcano A",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "volcano-f": {
+   "baseline_class": "quiet",
+   "lat": -18.344,
+   "lon": -174.3873,
+   "lowres": false,
+   "name": "Volcano F",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "vulkanolog": {
+   "baseline_class": "quiet",
+   "lat": -30.6297,
+   "lon": -178.5124,
+   "lowres": false,
+   "name": "Vulkanolog",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "west-mata": {
+   "baseline_class": "quiet",
+   "lat": -15.0953,
+   "lon": -173.7485,
+   "lowres": false,
+   "name": "West Mata",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "whakaari-white-island": {
+   "baseline_class": "quiet",
+   "lat": -37.5183,
+   "lon": 177.1828,
+   "lowres": false,
+   "name": "Whakaari (White Island)",
+   "sensors": "s2+landsat",
+   "tier": 1
+  },
+  "yokoatejima": {
+   "baseline_class": "quiet",
+   "lat": 28.8134,
+   "lon": 129.0017,
+   "lowres": false,
+   "name": "Yokoatejima",
+   "sensors": "s2+landsat",
+   "tier": 2
+  },
+  "zealandia-bank": {
+   "baseline_class": "quiet",
+   "lat": 16.879,
+   "lon": 145.8381,
+   "lowres": false,
+   "name": "Zealandia Bank",
+   "sensors": "s2+landsat",
+   "tier": 2
+  }
+ }
+}

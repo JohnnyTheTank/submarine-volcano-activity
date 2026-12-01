@@ -1,8 +1,22 @@
 # Data dictionary
 
-All tables are under `db/`. CSV files are UTF-8 without a byte-order mark, comma separated, with
-a header row and RFC 4180 quoting. Dates are `YYYY-MM-DD`, times are UTC as `YYYY-MM-DDTHH:MM`.
-An empty cell means "not measured" or "does not apply"; a measured zero is written `0`.
+All tables are under `db/`, in three parts:
+
+- `db/aoi.geojson`, `db/areas.csv`, `db/crosswalk.csv`, `db/index.json`, `db/meta.json`: the
+  author's areas of interest and the index of the site, which ties both records to them
+  (see [The areas](#the-areas)). Built by `tools/import_aoi.py` and `tools/build_site.py`.
+- `db/legacy/`: the archive of the first monitoring system, 2013-04 to 2026-11, frozen. Its tables
+  are described in the sections from `volcanoes.csv` to `legacy/index.json`; paths there are
+  relative to `db/legacy/`.
+- `db/live/`: the record of the current monitoring system, which runs on Google Earth Engine and
+  rewrites this folder after each scheduled run (twice a week). See [The live part](#the-live-part).
+
+The records keep the zone ids they were made with. Where a zone is shown is said by
+`crosswalk.csv` only, so a new version of the areas changes that table and nothing else.
+
+CSV files are UTF-8 without a byte-order mark, comma separated, with a header row and RFC 4180
+quoting. Dates are `YYYY-MM-DD`, times are UTC as `YYYY-MM-DDTHH:MM`. An empty cell means "not
+measured" or "does not apply"; a measured zero is written `0`.
 
 Identifiers
 
@@ -18,6 +32,10 @@ Identifiers
   does not image.
 - `episode_id`: `<zone_id>_<YYYYMMDD of the first alert>`. An episode id can change when the
   screening rules change and the alerts of a zone are grouped anew.
+- `area_id`: an area of the site. For a polygon of the areas of interest, its name in lower case
+  with every run of other characters replaced by `-` (`hunga-tonga-hunga-ha-apai`), or `fid-<n>`
+  for a polygon without a name; the live monitor names its zones the same way. For a volcano of
+  the archive that lies in no polygon, its `volcano_id`.
 
 ## volcanoes.csv
 
@@ -222,8 +240,88 @@ status `human-reviewed`. A row whose episode is no longer in the tables is kept 
 copy of it survives (the review file, the storage of a browser); the episode goes back to the class
 it had without the review. A review entered after the withdrawal counts again.
 
-## index.json, meta.json
+## legacy/index.json, legacy/meta.json
 
-`index.json` is what the map page reads: the volcanoes with their episodes that are not dismissed,
+`index.json` is what the map page of the first site read: the volcanoes with their episodes that are not dismissed,
 as `[start, end, class index, tier index, phenomena, human-reviewed (1 or 0)]`. `meta.json` holds the build time, the commit
 of the monitoring system the tables were built from, the image base and the counts.
+
+## The areas
+
+### aoi.geojson
+
+The author's areas of interest (version and source checksum in the collection's properties), one
+polygon each, WGS 84. Properties: `id` (the `area_id`), `fid` (feature number in the author's
+file), `name`, `tier` (1 to 4; the live monitor watches tiers 1 and 2), `name_source`, `tier_note`
+(the author's note of the area, in English), `top_elev_m` and `top_elev_src` (height of the top of
+the edifice in metres, negative below sea level, and the grid it was read from), `origin` (version
+of the areas the polygon was first drawn in), `lat`, `lon` (a point inside the polygon), `area_km2`.
+
+### areas.csv
+
+One row per area: every polygon, and every volcano of the archive that lies in no polygon.
+
+| Column | Meaning |
+|---|---|
+| `area_id` | See above |
+| `kind` | `aoi` (a polygon) or `legacy` (a volcano of the archive outside every polygon) |
+| `name`, `name_ja` | Name of the polygon (empty for an unnamed one) and the Japanese name, from the archive's volcano of the same name or from `curation/area_names.csv` |
+| `tier` | As in `aoi.geojson`; empty for `legacy` |
+| `status` | `monitored` (a zone of the live monitor), `excluded` (left out of the live monitor, see `excluded_reason`), `not_monitored`, `archive` (a volcano of the archive outside every polygon) |
+| `excluded_reason` | Why the live monitor leaves the area out (busy harbour, turbid coastal water) |
+| `tier_note`, `name_source`, `top_elev_m`, `top_elev_src`, `origin`, `lat`, `lon`, `area_km2` | As in `aoi.geojson` |
+| `legacy_volcanoes` | Volcanoes of the archive with a zone in the area, separated by spaces |
+| `gvp_numbers`, `countries` | Of those volcanoes; for an area the archive does not cover, the country from `curation/area_names.csv` |
+| `live_zones` | Zones of the live monitor shown in the area |
+| `summary_en`, `summary_ja` | The archive's summary of the volcano, where the area holds the main zone of exactly one |
+
+### crosswalk.csv
+
+Where each zone of the two records is shown: `source` (`legacy` or `live`), `zone_id`,
+`volcano_id` (of the archive), `area_id`, `rule`, `distance_km`. For a zone of the archive the
+rule is the first of: `override` (`curation/crosswalk_overrides.csv`), `inside` (the centre of the
+circle lies in the polygon; the smallest one if several), `zone_name` (the zone's name names an
+area within 30 km), `volcano_name` (a polygon named like the volcano within 15 km), `nearest` (the
+nearest polygon within 5 km; not for the zones on earthquake swarms), `same_volcano` (the area of
+the volcano's main zone), `legacy_area` (none of these: the volcano is an area of its own). The
+low-resolution zone `W-<volcano_id>` goes with the main zone (`main_zone`), or by the volcano's
+position when it has no high-resolution zone. A live zone goes to the area of the same id
+(`same_id`), else to the polygon its centre lies in.
+
+### index.json, meta.json
+
+`index.json` is what the map page reads: the areas with their id, kind, names, tier, status,
+position, country, GVP numbers, the volcanoes of the archive and the live zones in them, and the
+archive's episodes as `[start, end, class index]`. The live part adds its own episodes when the page
+loads, so it can change without a rebuild of the index. `meta.json` holds the build time, the image
+base, the version of the areas, the counts by status and by crosswalk rule, and the span of the
+archive.
+
+## The live part
+
+`db/live/` is written by the current monitoring system after each scheduled run: the tables below,
+for the zones it watches (the areas of tiers 1 and 2 that are not left out). Its high-resolution
+passes are Sentinel-2 and Landsat 8 and 9 scenes read on Google Earth Engine; its low-resolution
+days are VIIRS images of NASA's GIBS, read for the zones that the archive's survey also covered.
+
+| File | Content |
+|---|---|
+| `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`) and the areas left out with the reason (`excluded`) |
+| `passes/<zone_id>.csv` | Every pass, with the columns of `legacy/passes/`. `img` is `1` once the quicklook is in the image store |
+| `lowres/<zone_id>.csv` | Days of the low-resolution lane: `date`, `src` (`viirs`), `n_passes`, `cls`, `level`, `dw_km2`, `bright_km2` (bright patches, which answer to cloud), `dw_two_pass_km2` (discoloured water seen on two passes of the day) |
+| `episodes.csv` | Episodes, with the columns of `legacy/episodes.csv`. `volcano_id` and `zone_id` are the live zone; the low-resolution episodes are `W-<zone>_<YYYYMMDD>` |
+| `known_periods.csv` | The eruption periods of the monitor's own list (`source` `own`); `continuing` is `yes` for a period without an end |
+| `runs.csv` | One row per run: `run`, `time`, `n_obs`, `n_alerts`, `n_gated`, `n_lowres_alerts` |
+| `index.json`, `meta.json` | Per zone: passes, usable passes, first and last pass, low-resolution days and episodes as `[start, end, class index]`; and the counts of the whole part |
+
+Episodes of the live part are grouped as in the archive (alert passes no more than 21 days apart).
+The class comes from the author's verdict on the episode's passes where there is one (basis
+`owner`); an episode that falls in a period of the monitor's own list and is not dismissed is
+`known`; the rest is `unreviewed`. When the author dismissed some passes of an episode and later
+alerts joined it, the episode goes back to `unreviewed` until those are looked at. The live
+quicklooks are drawn like those of the archive, with the
+area's polygon as the outline and a scale bar under each panel.
+
+The live record begins on 2026-11-06, as far back as the first run searched (24 days for Landsat). It overlaps the end of
+the archive (to 2026-11-28); the same scene can appear in both, under different zone ids, each
+with its own review.

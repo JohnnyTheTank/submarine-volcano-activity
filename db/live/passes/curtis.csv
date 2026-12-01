@@ -1,0 +1,4 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+curtis,2026-11-12T21:45,L9,C,0,L0,,,,,,,,,,,0
+curtis,2026-11-22T22:04,S2B,A,0.8,L1,,0,,,,0,,0,0,,0
+curtis,2026-11-27T22:04,S2C,B,0.65,L1,,0,,,,0,,0,0,,0

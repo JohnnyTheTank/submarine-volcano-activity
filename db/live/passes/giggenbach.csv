@@ -1,0 +1,4 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+giggenbach,2026-11-12T21:45,L9,C,0,L0,,,,,,,,,,,0
+giggenbach,2026-11-22T22:04,S2B,A,1,L1,,0,,,,0,,0,0,,0
+giggenbach,2026-11-27T22:04,S2C,C,0.01,L0,,,,,,,,,,,0

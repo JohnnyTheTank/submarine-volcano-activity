@@ -1,6 +1,6 @@
 """Keep the English translations of the review notes (curation/notes_en.csv).
 
-    python tools/notes.py pending [--all] [--out FILE]   notes of db/episodes.csv without English text
+    python tools/notes.py pending [--all] [--out FILE]   notes of db/legacy/episodes.csv without English text
     python tools/notes.py merge FILE [FILE ...]          add translated rows (columns: key, note_en)
 
 Notes are written in Japanese by the reviewers. A translation is stored once per text, keyed by
@@ -42,9 +42,9 @@ def save_store(store: dict[str, dict]) -> None:
 
 
 def notes_in_db(all_notes: bool) -> dict[str, dict]:
-    volcano = {r["volcano_id"]: r["name"] for r in read(ROOT / "db" / "volcanoes.csv")}
+    volcano = {r["volcano_id"]: r["name"] for r in read(ROOT / "db" / "legacy" / "volcanoes.csv")}
     out = {}
-    for e in read(ROOT / "db" / "episodes.csv"):
+    for e in read(ROOT / "db" / "legacy" / "episodes.csv"):
         for col in ("note_ja", "owner_ja"):
             text = e[col].strip()
             if col == "note_ja" and e["class"] == "nonvolcanic" and not all_notes:

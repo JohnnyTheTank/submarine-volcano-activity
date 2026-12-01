@@ -18,7 +18,7 @@ the English summary it has in the present curation/jcg_observations.csv, so an u
 summaries only for new texts: `--pending <file>` writes those texts (text_ja, summary_en empty)
 and changes nothing else. Fill in the second column, save the file as jcg_summaries.csv in the
 source folder and run the import again.
-tools/build_db.py publishes that table as db/jcg_observations.csv and compares it with the
+tools/build_db.py publishes that table as db/legacy/jcg_observations.csv and compares it with the
 episodes (`prior_reports`).
 
 A few rows of the source sum up the visits of a year ("2013年3月25日，7月1日 ... 特異事象なし").

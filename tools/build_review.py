@@ -53,7 +53,7 @@ from safeio import copy, write_text  # noqa: E402
 from vocab import CAUSES, CLASSES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / "db"
+DB = ROOT / "db" / "legacy"
 OUT = ROOT / "review"
 FORM = Path(__file__).resolve().parent / "review_form"
 SITE = "https://geoign.github.io/submarine-volcano-activity/"
