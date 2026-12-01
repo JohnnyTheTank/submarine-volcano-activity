@@ -1,7 +1,7 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 ritter-island,2026-11-11T00:19,L8,C,0,L0,,,,,,,,,,,0
 ritter-island,2026-11-12T00:13,L9,C,0,L0,,,,,,,,,,,0
-ritter-island,2026-11-19T00:19,L9,A,0.9,L1,,0.366,white,0.31,,0,,0,0,,0
+ritter-island,2026-11-19T00:19,L9,A,0.9,L1,,0.366,white,0.31,,0,,0,0,,1
 ritter-island,2026-11-21T00:38,S2B,C,0,L0,,,,,,,,,,,0
-ritter-island,2026-11-26T00:38,S2C,A,0.86,L1,,0.003,cyan,0.67,,0,,0,0,,0
-ritter-island,2026-11-28T00:38,S2A,A,0.96,L1,,0,,,,0,,0,0,,0
+ritter-island,2026-11-26T00:38,S2C,A,0.86,L1,,0.003,cyan,0.67,,0,,0,0,,1
+ritter-island,2026-11-28T00:38,S2A,A,0.96,L1,,0,,,,0,,0,0,,1

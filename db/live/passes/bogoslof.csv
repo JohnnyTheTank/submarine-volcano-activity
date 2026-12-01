@@ -1,8 +1,8 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 bogoslof,2026-11-12T22:11,L8,Q,0.52,LQ,,,,,,,,,,,0
 bogoslof,2026-11-13T22:05,L9,C,0.15,L0,,,,,,,,,,,0
-bogoslof,2026-11-20T22:11,L9,B,0.67,L1,,0.043,white,0.79,,0,,0,0,,0
-bogoslof,2026-11-22T22:30,S2C,B,0.66,L1,,0.559,white,1.25,,0,,0,0,,0
+bogoslof,2026-11-20T22:11,L9,B,0.67,L1,,0.043,white,0.79,,0,,0,0,,1
+bogoslof,2026-11-22T22:30,S2C,B,0.66,L1,,0.559,white,1.25,,0,,0,0,,1
 bogoslof,2026-11-24T22:20,S2B,Q,0.51,LQ,,,,,,,,,,,0
 bogoslof,2026-11-27T22:30,S2B,Q,0,LQ,,,,,,,,,,,0
 bogoslof,2026-11-29T22:20,S2C,Q,0.24,LQ,,,,,,,,,,,0

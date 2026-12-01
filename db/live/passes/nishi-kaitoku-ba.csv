@@ -1,5 +1,5 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-nishi-kaitoku-ba,2026-11-10T01:06,L8,A,0.71,L1,,0,,,,0,,0,0,,0
-nishi-kaitoku-ba,2026-11-18T01:06,L9,B,0.41,L1,,0,,,,0,,0,0,,0
+nishi-kaitoku-ba,2026-11-10T01:06,L8,A,0.71,L1,,0,,,,0,,0,0,,1
+nishi-kaitoku-ba,2026-11-18T01:06,L9,B,0.41,L1,,0,,,,0,,0,0,,1
 nishi-kaitoku-ba,2026-11-21T01:20,S2C,C,0.2,L0,,,,,,,,,,,0
-nishi-kaitoku-ba,2026-11-26T01:20,S2B,A,0.94,L1,,0,,,,0,,0,0,,0
+nishi-kaitoku-ba,2026-11-26T01:20,S2B,A,0.94,L1,,0,,,,0,,0,0,,1

@@ -1,8 +1,8 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-kurose-hole,2026-11-08T01:16,L8,B,0.68,L1,,0,,,,0,,0,0,,0
-kurose-hole,2026-11-16T01:16,L9,A,0.89,L1,,0,,,,0,,0,0,,0
-kurose-hole,2026-11-22T01:37,S2B,B,0.64,L1,,0,,,,0,,0,0,,0
+kurose-hole,2026-11-08T01:16,L8,B,0.68,L1,,0,,,,0,,0,0,,1
+kurose-hole,2026-11-16T01:16,L9,A,0.89,L1,,0,,,,0,,0,0,,1
+kurose-hole,2026-11-22T01:37,S2B,B,0.64,L1,,0,,,,0,,0,0,,1
 kurose-hole,2026-11-24T01:27,S2C,C,0.02,L0,,,,,,,,,,,0
 kurose-hole,2026-11-26T01:27,S2A,C,0.23,L0,,,,,,,,,,,0
 kurose-hole,2026-11-27T01:37,S2C,C,0.07,L0,,,,,,,,,,,0
-kurose-hole,2026-11-29T01:27,S2B,A,0.76,L1,,0,,,,0,,0,0,,0
+kurose-hole,2026-11-29T01:27,S2B,A,0.76,L1,,0,,,,0,,0,0,,1

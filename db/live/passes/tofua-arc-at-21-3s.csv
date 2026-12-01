@@ -1,4 +1,4 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 tofua-arc-at-21-3s,2026-11-12T21:43,L9,C,0,L0,,,,,,,,,,,0
 tofua-arc-at-21-3s,2026-11-22T22:01,S2B,C,0,L0,,,,,,,,,,,0
-tofua-arc-at-21-3s,2026-11-27T22:01,S2C,A,1,L1,,0,,,,0,,0,0,,0
+tofua-arc-at-21-3s,2026-11-27T22:01,S2C,A,1,L1,,0,,,,0,,0,0,,1

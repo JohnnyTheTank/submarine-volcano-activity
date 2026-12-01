@@ -1,6 +1,6 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 gorshkov-caldera,2026-11-12T00:48,L8,Q,0,LQ,,,,,,,,,,,0
-gorshkov-caldera,2026-11-13T00:42,L9,B,0.35,L1,,0,,,,0,,0,0,,0
+gorshkov-caldera,2026-11-13T00:42,L9,B,0.35,L1,,0,,,,0,,0,0,,1
 gorshkov-caldera,2026-11-20T00:48,L9,Q,0.57,LQ,,,,,,,,,,,0
 gorshkov-caldera,2026-11-20T01:04,S2A,Q,0.45,LQ,,,,,,,,,,,0
 gorshkov-caldera,2026-11-23T01:04,S2B,C,0,L0,,,,,,,,,,,0

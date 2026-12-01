@@ -1,6 +1,6 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 vailulu-u,2026-11-07T21:22,L9,C,0.21,L0,,,,,,,,,,,0
-vailulu-u,2026-11-15T21:22,L8,A,0.87,L1,,0,,,,0,,0,0,,0
-vailulu-u,2026-11-21T21:39,S2C,A,0.92,L1,,0,,,,0,,0,0,,0
+vailulu-u,2026-11-15T21:22,L8,A,0.87,L1,,0,,,,0,,0,0,,1
+vailulu-u,2026-11-21T21:39,S2C,A,0.92,L1,,0,,,,0,,0,0,,1
 vailulu-u,2026-11-23T21:22,L9,C,0,L0,,,,,,,,,,,0
 vailulu-u,2026-11-26T21:39,S2B,C,0,L0,,,,,,,,,,,0

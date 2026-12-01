@@ -1,8 +1,8 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 toshima-hole,2026-11-07T01:22,L9,C,0,L0,,,,,,,,,,,0
-toshima-hole,2026-11-08T01:16,L8,A,1,L1,,0,,,,0,,0,0,,0
+toshima-hole,2026-11-08T01:16,L8,A,1,L1,,0,,,,0,,0,0,,1
 toshima-hole,2026-11-15T01:22,L8,C,0,L0,,,,,,,,,,,0
-toshima-hole,2026-11-16T01:16,L9,A,1,L1,,0,,,,0,,0,0,,0
-toshima-hole,2026-11-22T01:37,S2B,A,1,L1,,0,,,,0,,0,0,,0
+toshima-hole,2026-11-16T01:16,L9,A,1,L1,,0,,,,0,,0,0,,1
+toshima-hole,2026-11-22T01:37,S2B,A,1,L1,,0,,,,0,,0,0,,1
 toshima-hole,2026-11-23T01:22,L9,C,0,L0,,,,,,,,,,,0
-toshima-hole,2026-11-27T01:37,S2C,A,1,L1,,0,,,,0,,0,0,,0
+toshima-hole,2026-11-27T01:37,S2C,A,1,L1,,0,,,,0,,0,0,,1

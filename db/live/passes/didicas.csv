@@ -1,6 +1,6 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-didicas,2026-11-07T02:16,L8,B,0.41,L1,,0.066,white,1.32,,0,,0,0,,0
-didicas,2026-11-15T02:16,L9,A,0.79,L1,,0,,,,0,,0,0,,0
+didicas,2026-11-07T02:16,L8,B,0.41,L1,,0.066,white,1.32,,0,,0,0,,1
+didicas,2026-11-15T02:16,L9,A,0.79,L1,,0,,,,0,,0,0,,1
 didicas,2026-11-22T02:32,S2C,C,0,L0,,,,,,,,,,,0
-didicas,2026-11-24T02:32,S2A,A,0.75,L1,,0,,,,0,,0,0,,0
-didicas,2026-11-27T02:32,S2B,A,0.87,L2,dw,0.475,cyan,0.59,,0,,0,0,didicas_20261127,0
+didicas,2026-11-24T02:32,S2A,A,0.75,L1,,0,,,,0,,0,0,,1
+didicas,2026-11-27T02:32,S2B,A,0.87,L2,dw,0.475,cyan,0.59,,0,,0,0,didicas_20261127,1

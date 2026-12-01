@@ -1,5 +1,5 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-matthew-island,2026-11-12T22:32,L8,B,0.6,L1,,0.081,green,0.66,,0,,0,0,,0
-matthew-island,2026-11-20T22:32,L9,B,0.63,L1,,0.029,white,0.91,,0,,0,0,,0
-matthew-island,2026-11-22T22:52,S2C,A,0.94,L2,dw,0.305,green,0.35,,0,,0,0,matthew-island_20261122,0
+matthew-island,2026-11-12T22:32,L8,B,0.6,L1,,0.081,green,0.66,,0,,0,0,,1
+matthew-island,2026-11-20T22:32,L9,B,0.63,L1,,0.029,white,0.91,,0,,0,0,,1
+matthew-island,2026-11-22T22:52,S2C,A,0.94,L2,dw,0.305,green,0.35,,0,,0,0,matthew-island_20261122,1
 matthew-island,2026-11-27T22:52,S2B,C,0,L0,,,,,,,,,,,0

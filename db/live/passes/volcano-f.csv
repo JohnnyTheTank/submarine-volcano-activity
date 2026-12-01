@@ -1,8 +1,8 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-volcano-f,2026-11-12T21:42,L9,B,0.39,L1,,0.103,white,4.32,,0,,0,0,,0
-volcano-f,2026-11-13T21:36,L8,A,0.9,L1,,0,,,,0,,0,0,,0
-volcano-f,2026-11-21T21:36,L9,A,0.78,L1,,0,,,,0,,0,0,,0
+volcano-f,2026-11-12T21:42,L9,B,0.39,L1,,0.103,white,4.32,,0,,0,0,,1
+volcano-f,2026-11-13T21:36,L8,A,0.9,L1,,0,,,,0,,0,0,,1
+volcano-f,2026-11-21T21:36,L9,A,0.78,L1,,0,,,,0,,0,0,,1
 volcano-f,2026-11-22T22:00,S2B,C,0.01,L0,,,,,,,,,,,0
 volcano-f,2026-11-24T21:51,S2C,C,0.12,L0,,,,,,,,,,,0
-volcano-f,2026-11-27T22:00,S2C,B,0.52,L1,,0,,,,0,,0,0,,0
+volcano-f,2026-11-27T22:00,S2C,B,0.52,L1,,0,,,,0,,0,0,,1
 volcano-f,2026-11-29T21:51,S2B,C,0,L0,,,,,,,,,,,0

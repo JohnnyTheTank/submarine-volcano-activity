@@ -1,5 +1,5 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-niuafo-ou,2026-11-11T21:47,L8,B,0.37,L1,,0,,,,0.009,,0,0,,0
-niuafo-ou,2026-11-19T21:47,L9,A,0.74,L2,fl,1.726,white,1.38,,0.477,,0,0,niuafo-ou_20261119,0
-niuafo-ou,2026-11-22T22:00,S2B,B,0.51,L1,,0.422,green,1.68,,0,,0,0,,0
+niuafo-ou,2026-11-11T21:47,L8,B,0.37,L1,,0,,,,0.009,,0,0,,1
+niuafo-ou,2026-11-19T21:47,L9,A,0.74,L2,fl,1.726,white,1.38,,0.477,,0,0,niuafo-ou_20261119,1
+niuafo-ou,2026-11-22T22:00,S2B,B,0.51,L1,,0.422,green,1.68,,0,,0,0,,1
 niuafo-ou,2026-11-27T22:00,S2C,C,0.26,L0,,,,,,,,,,,0

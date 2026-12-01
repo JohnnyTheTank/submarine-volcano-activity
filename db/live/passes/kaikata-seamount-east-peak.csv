@@ -1,5 +1,5 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
 kaikata-seamount-east-peak,2026-11-10T01:06,L8,C,0.27,L0,,,,,,,,,,,0
-kaikata-seamount-east-peak,2026-11-18T01:05,L9,A,0.95,L1,,0.207,white,0.85,,0,,0,0,,0
+kaikata-seamount-east-peak,2026-11-18T01:05,L9,A,0.95,L1,,0.207,white,0.85,,0,,0,0,,1
 kaikata-seamount-east-peak,2026-11-21T01:19,S2C,C,0,L0,,,,,,,,,,,0
-kaikata-seamount-east-peak,2026-11-26T01:19,S2B,A,0.99,L1,,0,,,,0,,0,0,,0
+kaikata-seamount-east-peak,2026-11-26T01:19,S2B,A,0.99,L1,,0,,,,0,,0,0,,1

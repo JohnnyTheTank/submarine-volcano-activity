@@ -1,8 +1,8 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-fonualei,2026-11-12T21:42,L9,A,0.78,L3,dw,1.851,none,2.38,,0.004,,0,0,fonualei_20261112,0
-fonualei,2026-11-13T21:35,L8,A,0.92,L1,,0.275,green,1.04,,0.004,,0,0,,0
-fonualei,2026-11-21T21:35,L9,A,0.9,L2,dw,0.695,green,1.25,,0,,0,0,fonualei_20261112,0
+fonualei,2026-11-12T21:42,L9,A,0.78,L3,dw,1.851,none,2.38,,0.004,,0,0,fonualei_20261112,1
+fonualei,2026-11-13T21:35,L8,A,0.92,L1,,0.275,green,1.04,,0.004,,0,0,,1
+fonualei,2026-11-21T21:35,L9,A,0.9,L2,dw,0.695,green,1.25,,0,,0,0,fonualei_20261112,1
 fonualei,2026-11-22T22:00,S2B,C,0,L0,,,,,,,,,,,0
-fonualei,2026-11-24T21:50,S2C,A,0.74,L1,,0,,,,0,,0,0,,0
-fonualei,2026-11-27T22:00,S2C,B,0.68,L1,,0,,,,0,,0,0,,0
+fonualei,2026-11-24T21:50,S2C,A,0.74,L1,,0,,,,0,,0,0,,1
+fonualei,2026-11-27T22:00,S2C,B,0.68,L1,,0,,,,0,,0,0,,1
 fonualei,2026-11-29T21:50,S2B,C,0,L0,,,,,,,,,,,0

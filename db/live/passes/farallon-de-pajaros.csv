@@ -1,7 +1,7 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-farallon-de-pajaros,2026-11-06T00:43,L9,B,0.7,L1,,0,,,,0,,0,0,,0
+farallon-de-pajaros,2026-11-06T00:43,L9,B,0.7,L1,,0,,,,0,,0,0,,1
 farallon-de-pajaros,2026-11-14T00:43,L8,C,0.28,L0,,,,,,,,,,,0
-farallon-de-pajaros,2026-11-20T01:01,S2B,A,0.78,L1,,0,,,,0,,0,0,,0
-farallon-de-pajaros,2026-11-22T00:43,L9,A,0.71,L1,,0,,,,0,,0,0,,0
-farallon-de-pajaros,2026-11-25T01:01,S2C,A,0.76,L1,,0,,,,0,,0,0,,0
-farallon-de-pajaros,2026-11-30T01:01,S2B,A,0.72,L1,,0,,,,0,,0,0,,0
+farallon-de-pajaros,2026-11-20T01:01,S2B,A,0.78,L1,,0,,,,0,,0,0,,1
+farallon-de-pajaros,2026-11-22T00:43,L9,A,0.71,L1,,0,,,,0,,0,0,,1
+farallon-de-pajaros,2026-11-25T01:01,S2C,A,0.76,L1,,0,,,,0,,0,0,,1
+farallon-de-pajaros,2026-11-30T01:01,S2B,A,0.72,L1,,0,,,,0,,0,0,,1

@@ -1,6 +1,6 @@
 zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
-daiichi-amami-knoll,2026-11-10T01:55,L9,B,0.31,L1,,0,,,,0,,0,0,,0
-daiichi-amami-knoll,2026-11-21T02:09,S2B,B,0.45,L1,,0,,,,0,,0,0,,0
+daiichi-amami-knoll,2026-11-10T01:55,L9,B,0.31,L1,,0,,,,0,,0,0,,1
+daiichi-amami-knoll,2026-11-21T02:09,S2B,B,0.45,L1,,0,,,,0,,0,0,,1
 daiichi-amami-knoll,2026-11-24T02:19,S2B,C,0,L0,,,,,,,,,,,0
 daiichi-amami-knoll,2026-11-26T01:55,L9,C,0,L0,,,,,,,,,,,0
 daiichi-amami-knoll,2026-11-26T02:09,S2C,C,0.04,L0,,,,,,,,,,,0
