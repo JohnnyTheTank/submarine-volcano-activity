@@ -94,7 +94,7 @@
 <li>Landsat takes more sun glint than Sentinel-2, and a larger share of its alerts was dismissed. A part of the Landsat passes of 2022 could not be read.</li>
 <li>The hindcast, which ends on 11 November 2025, read Landsat for every zone. The monitoring system reads Landsat only for the zones Sentinel-2 does not image, so from 12 November 2025 the zones of both sensors have Sentinel-2 passes only.</li>
 <li>An AI review both overlooks and misreads. An area is the sum of the pixels the rules took as candidates, not a calibrated measurement.</li>
-<li>The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts only, and an episode no one has looked at yet is marked "not reviewed". The parts overlap in November 2026, where the same scene can appear in both.</li>
+<li>The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts where there are any, else from the AI review (Google Gemini), and an episode no one has looked at yet is marked "not reviewed". Its search of the image archives sets each zone's thresholds from the zone's whole record, so where discoloured water lasted for years the thresholds are high and the water of quieter years stays below them. Where the two parts repeat the same scene, the pages show the current part (see "This database").</li>
 </ul>
 <h2>Data</h2>
 <p>The tables are in <code>db/</code> of the GitHub repository, as CSV (UTF-8) and JSON. All times are UTC. <code>db/aoi.geojson</code> holds the areas of interest, <code>db/areas.csv</code> one row per area and <code>db/crosswalk.csv</code> the area each zone is shown in. The archive is under <code>db/legacy/</code>, the current monitor's part under <code>db/live/</code>, with the same columns where the tables are alike.</p>
@@ -210,7 +210,7 @@
 <li>Landsat は Sentinel-2 よりサングリントを強く受け、棄却の割合が高くなっています。2022 年の Landsat の一部は読み出せませんでした。</li>
 <li>2025 年 11 月 11 日までの遡及調査では、すべての区域で Landsat を読みました。監視システムが Landsat を読むのは Sentinel-2 が撮影しない区域だけなので、2025 年 11 月 12 日以降は、両方のセンサーが撮る区域の通過が Sentinel-2 だけになります。</li>
 <li>AI の判定は見落としと見誤りのどちらも起こします。面積は規則が候補とした画素の合計で、較正した測定値ではありません。</li>
-<li>2 つの部分は 1 つの系列ではありません。現行の監視は円ではなくポリゴンを別の格子で読み、画質の確認 (海氷、大気補正の失敗、開けた海面の不足) に通らない画像を外します。そのエピソードの区分は作者の判定だけから決まり、まだ誰も見ていないものは未判定と表示します。2026 年 11 月は 2 つの部分が重なり、同じ画像が両方に出ることがあります。</li>
+<li>2 つの部分は 1 つの系列ではありません。現行の監視は円ではなくポリゴンを別の格子で読み、画質の確認 (海氷、大気補正の失敗、開けた海面の不足) に通らない画像を外します。そのエピソードの区分は、作者の判定があればそれで、なければ AI (Google の Gemini) の判定で決まり、まだ誰も見ていないものは未判定と表示します。画像の保管庫をさかのぼった調査では、区域ごとのしきい値をその区域の記録全体から決めます。そのため、変色水が何年も続いた火山ではしきい値が高くなり、比較的静かな年の変色水はしきい値に届きません。2 つの部分が同じ画像を含むところでは、現行の部分を表示します (「このデータベース」の節)。</li>
 </ul>
 <h2>データ</h2>
 <p>データの表は GitHub のリポジトリの <code>db/</code> にあり、CSV (UTF-8) と JSON です。時刻はすべて UTC です。<code>db/aoi.geojson</code> が監視の区域、<code>db/areas.csv</code> が区域ごとの 1 行、<code>db/crosswalk.csv</code> が各監視区域を表示する区域です。旧版の記録は <code>db/legacy/</code>、現行の監視の記録は <code>db/live/</code> にあり、同じ種類の表は列も同じです。</p>

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T16:34Z",
+ "generated": "2026-12-01T20:12Z",
  "image_base": "https://gis.ikgm.net/submvolc",
  "aoi": {
   "version": "v3",
@@ -38,5 +38,5 @@
   "legacy:main_zone": 169,
   "live:same_id": 114
  },
- "legacy_hidden_episodes": 24
+ "legacy_hidden_episodes": 304
 }
