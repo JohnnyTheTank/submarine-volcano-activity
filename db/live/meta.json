@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T20:06Z",
+ "generated": "2026-12-01T20:10Z",
  "last_run": "20261201_0830",
  "first_pass": "2013-04-03",
  "last_pass": "2026-12-01",
@@ -10,10 +10,10 @@
  "episodes_by_class": {
   "airborne": 1,
   "known": 15,
-  "likely": 434,
-  "nonvolcanic": 1237,
-  "possible": 121,
-  "undetermined": 4
+  "likely": 438,
+  "nonvolcanic": 1234,
+  "possible": 119,
+  "undetermined": 5
  },
  "runs": 1,
  "image_base": "https://gis.ikgm.net/submvolc"
