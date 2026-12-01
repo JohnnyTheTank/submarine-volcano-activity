@@ -171,6 +171,8 @@ function renderHead() {
 // ------------------------------------------------------------------ map of the area
 
 let areaMap = null;
+let mapFit = null, mapFitted = false, mapObserver = null;
+
 function renderMap() {
   const box = $("areamap");
   if (!box || !window.L) return;
@@ -204,7 +206,19 @@ function renderMap() {
     L.circle(c, { radius: 5000, color: cssVar("--muted"), fill: false }).addTo(areaMap);
     extend(c.toBounds(10000));
   }
-  areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+  // Fit once the box has a size: a page loaded in a hidden tab or pane lays the map out at zero size.
+  mapFit = () => {
+    areaMap.invalidateSize();
+    const size = areaMap.getSize();
+    if (!size.x || !size.y) return false;
+    areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+    return true;
+  };
+  mapFitted = mapFit();
+  if (!mapObserver) {
+    mapObserver = new ResizeObserver(() => { if (areaMap && !mapFitted) mapFitted = mapFit(); });
+    mapObserver.observe(box);
+  }
   const circles = zones.some((z) => z.part === "legacy" && z.tier === "highres");
   $("map-help").textContent = t(feature ? (circles ? "a.map.help" : "a.map.help.polygon") : "a.map.help.legacy");
 }
