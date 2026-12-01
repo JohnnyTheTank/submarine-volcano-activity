@@ -58,10 +58,12 @@ export function legacyEpisodeShown(all, e) {
 }
 
 /** A test for the archive's passes of an area: false for a pass of a zone inside the area that the
- *  area's live passes repeat (the same satellite on the same day). */
-export function legacyPassTest(a, livePasses) {
+ *  area's live passes repeat (the same satellite on the same day), unless it belongs to an archive
+ *  episode that is still shown. */
+export function legacyPassTest(all, a, livePasses) {
   const keys = new Set(livePasses.map((p) => `${p.time.slice(0, 10)}|${p.sat}`));
   return (p) => {
+    if (p.episode_id && !all.hidden.has(p.episode_id)) return true;
     const z = p.zone_id.endsWith("-LS") ? p.zone_id.slice(0, -3) : p.zone_id;
     return !(a.repeatZones.has(z) && keys.has(`${p.time.slice(0, 10)}|${p.sat}`));
   };

@@ -87,7 +87,7 @@ async function load() {
     loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
     loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
-  const shown = legacyPassTest(A, livP.flat());
+  const shown = legacyPassTest(all, A, livP.flat());
   const legRows = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)) && shown(p));
   nRepeated = legP.flat().filter((p) => mine.has(siteOf(p.zone_id)) && !shown(p)).length;
   passes = [...legRows.map((p) => ({ ...p, part: "legacy" })), ...livP.flat().map((p) => ({ ...p, part: "live" }))]

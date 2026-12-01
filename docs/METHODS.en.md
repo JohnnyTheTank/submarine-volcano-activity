@@ -11,7 +11,8 @@ The record has two parts, shown together on every page.
 - The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).
 
 The current monitor also searches the image archives back in time (from April 2013 for the areas of tiers 1 and 2).
-Where its record repeats the archive's (the same satellite on the same day, at an archive zone whose centre lies in the area), the archive's pass is not shown on the pages, nor an archive episode whose alert passes are all repeated; they remain in the data files.
+Where its record repeats the archive's (the same satellite on the same day, at an archive zone whose centre lies in the area), the archive's pass is not shown on the pages, nor an archive episode whose alert passes are all alerts of the current record too; they remain in the data files.
+Where the current record measures the same water below its threshold, the archive's episode, the author's verdict on it and its passes stay.
 The archive's other passes stay, among them most Sentinel-2 passes of 2015 to 2018, which Earth Engine holds only in part.
 
 This is not a volcano warning and not official volcano information.

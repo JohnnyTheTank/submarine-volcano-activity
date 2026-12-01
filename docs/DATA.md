@@ -300,10 +300,11 @@ archive.
 ### legacy_hidden.json
 
 The archive's records that the live record repeats (the author, 2026-12-01): `episodes` lists the
-archive episodes whose alert passes all have a live pass of the same satellite on the same day in
-the same area (low-resolution episodes: a live low-resolution day on each alert day); `zones` lists
-per area the archive zones whose centre lies in it (crosswalk rule `inside`), whose passes the pages
-leave out where the live record has the same satellite on the same day. `index.json` leaves the
+archive episodes whose alert passes are all alerts of the live record too (the same satellite on the
+same day in the same area; low-resolution episodes: a live low-resolution alert on each alert day);
+`zones` lists per area the archive zones whose centre lies in it (crosswalk rule `inside`), whose
+passes the pages leave out where the live record has the same satellite on the same day, except the
+passes of an archive episode that is still shown. `index.json` leaves the
 listed episodes out; the tables of `db/legacy/` keep everything. Made by `tools/build_site.py`.
 
 ## The live part

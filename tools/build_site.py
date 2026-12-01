@@ -34,8 +34,10 @@ centroid lies in.
 Where the current monitor's record repeats the archive's, the archive's is not shown (the author,
 2026-12-01): a pass of an archive zone whose centre lies in the area (rule "inside") is repeated
 when the live record of the area has a pass of the same satellite on the same day; an archive
-episode is repeated when every one of its alert passes is; a low-resolution day when the area's
-live low-resolution record has the same day. The pages hide the repeated passes and days
+episode is repeated when every one of its alert passes is an alert of the live record too (where
+the live record measures the same water below its threshold, the archive's episode and the author's
+verdict on it stay, with their passes); a low-resolution day when the area's live low-resolution
+record has the same day. The pages hide the repeated passes and days
 themselves (assets/js/data.js); the repeated episodes are listed in db/legacy_hidden.json and left
 out of db/index.json. The archive's passes that the live record lacks stay (Sentinel-2 of 2015 to
 2018, which Earth Engine holds only in part). Run this again after a hindcast is published.
@@ -207,14 +209,16 @@ def repeated(cross: list[dict], episodes: list[dict]) -> tuple[set[str], dict[st
     for c in cross:
         if c["source"] == "live":
             live_of[c["area_id"]].append(c["zone_id"])
+    # The live record's alerts (an archive episode is repeated only where the live record alerts on
+    # the same passes too: where it does not, the archive's episode and the author's verdict on it stay).
     seen: dict[str, set[tuple[str, str]]] = {}
     low: dict[str, set[str]] = {}
     for aid, zs in live_of.items():
         keys: set[tuple[str, str]] = set()
         days: set[str] = set()
         for z in zs:
-            keys |= {(r["time"][:10], r["sat"]) for r in read(LIVE / "passes" / f"{z}.csv")}
-            days |= {r["date"] for r in read(LIVE / "lowres" / f"{z}.csv")}
+            keys |= {(r["time"][:10], r["sat"]) for r in read(LIVE / "passes" / f"{z}.csv") if r["level"] in ("L2", "L3")}
+            days |= {r["date"] for r in read(LIVE / "lowres" / f"{z}.csv") if r["level"] in ("L2", "L3")}
         if keys:
             seen[aid] = keys
         if days:
