@@ -316,7 +316,7 @@ function renderPass() {
     ...row(t("v.pass.cls"), `${p.cls} · ${t("v.pass.cls." + p.cls)}`),
     ...row(t("v.pass.level"), p.level + (p.reasons ? ` · ${phenomena(p.reasons)}` : "")),
     ...row(t("v.pass.dw"), `${fmtNum(p.dw, 2)} km²` + (p.colour && p.colour !== "none" && has(p.dw) ? ` (${t("colour." + p.colour)})` : "")),
-    ...(has(p.dw) && p.dist_km !== "" ? row(t("v.pass.pos"), t("v.pass.pos.fmt", { d: p.dist_km, b: p.bearing })) : []),
+    ...(has(p.dw) && p.dist_km !== "" ? row(t("v.pass.pos"), t(p.bearing !== "" && p.bearing !== undefined ? "v.pass.pos.fmt" : "v.pass.pos.dist", { d: p.dist_km, b: p.bearing })) : []),
     ...(has(p.fl_km2) ? row(t("v.pass.fl"), `${fmtNum(p.fl_km2, 2)} km²`) : []),
     ...(has(p.nl_km2) ? row(t("v.pass.nl"), `${fmtNum(p.nl_km2, 2)} km²`) : []),
     ...(has(p.th_px) ? row(t("v.pass.th"), p.th_px) : []),
