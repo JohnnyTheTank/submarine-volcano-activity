@@ -171,56 +171,62 @@ function renderHead() {
 // ------------------------------------------------------------------ map of the area
 
 let areaMap = null;
-let mapFit = null, mapFitted = false, mapObserver = null;
+let mapPending = false, mapObserver = null;
 
+// The map is made when its box has a size: a page loaded in a hidden tab or pane lays the box out at
+// zero size, and Leaflet keeps the size it first read until the map has a view.
 function renderMap() {
   const box = $("areamap");
   if (!box || !window.L) return;
-  const L = window.L;
   if (areaMap) { areaMap.remove(); areaMap = null; }
   $("map-section").hidden = false;
+  const circles = zones.some((z) => z.part === "legacy" && z.tier === "highres");
+  $("map-help").textContent = t(feature ? (circles ? "a.map.help" : "a.map.help.polygon") : "a.map.help.legacy");
+  if (!mapObserver) {
+    mapObserver = new ResizeObserver(() => {
+      if (!box.clientWidth || !box.clientHeight) return;
+      if (mapPending) { mapPending = false; drawMap(box); } else if (areaMap) areaMap.invalidateSize();
+    });
+    mapObserver.observe(box);
+  }
+  if (box.clientWidth && box.clientHeight) drawMap(box);
+  else mapPending = true;
+}
+
+function drawMap(box) {
+  const L = window.L;
   const ref = A.lon;
   const near = (lon) => { while (lon - ref > 180) lon -= 360; while (lon - ref < -180) lon += 360; return lon; };
   areaMap = L.map(box, { renderer: L.canvas(), zoomSnap: 0.25, attributionControl: true, scrollWheelZoom: false });
   areaMap.attributionControl.setPrefix(false).addAttribution(t("map.attrib"));
   let bounds = null;
   const extend = (b) => { bounds = bounds ? bounds.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast()); };
+  if (feature) {
+    const rings = feature.geometry.coordinates.map((ring) => ring.map(([x, y]) => [y, near(x)]));
+    extend(L.polygon(rings).getBounds());
+  }
+  const legacy = zones.filter((z) => z.part === "legacy" && z.tier === "highres")
+    .map((z) => ({ z, c: L.latLng(Number(z.lat), near(Number(z.lon))), r: Number(z.radius_km) * 1000 }));
+  for (const { c, r } of legacy) extend(c.toBounds(2 * r));
+  const here = L.latLng(A.lat, near(A.lon));
+  if (!bounds) extend(here.toBounds(10000));
+  areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+  const map = areaMap;
   loadJSON("assets/land.json").then((land) => {
+    if (map !== areaMap) return;
     const rings = land.map((poly) => poly.map((ring) => ring.map(([x, y]) => [y, near(x)])));
-    L.polygon(rings, { stroke: false, fillColor: cssVar("--land"), fillOpacity: 1, interactive: false }).addTo(areaMap).bringToBack();
+    L.polygon(rings, { stroke: false, fillColor: cssVar("--land"), fillOpacity: 1, interactive: false }).addTo(map).bringToBack();
   }).catch(() => {});
   if (feature) {
     const rings = feature.geometry.coordinates.map((ring) => ring.map(([x, y]) => [y, near(x)]));
-    const poly = L.polygon(rings, { color: cssVar("--ink"), weight: 2, fillOpacity: 0.06 }).addTo(areaMap)
+    L.polygon(rings, { color: cssVar("--ink"), weight: 2, fillOpacity: 0.06 }).addTo(map)
       .bindTooltip(() => el("span", { text: `${areaName(A)} (${t("a.map.polygon")})` }));
-    extend(poly.getBounds());
   }
-  for (const z of zones.filter((z) => z.part === "legacy" && z.tier === "highres")) {
-    const c = L.latLng(Number(z.lat), near(Number(z.lon))), r = Number(z.radius_km) * 1000;
-    L.circle(c, { radius: r, color: cssVar("--muted"), weight: 1.2, dashArray: "4 3", fill: false }).addTo(areaMap)
+  for (const { z, c, r } of legacy) {
+    L.circle(c, { radius: r, color: cssVar("--muted"), weight: 1.2, dashArray: "4 3", fill: false }).addTo(map)
       .bindTooltip(() => el("span", { text: `${z.zone_id} · ${z.name} (${t("a.map.legacy")})` }));
-    extend(c.toBounds(2 * r));
   }
-  if (!bounds) {
-    const c = L.latLng(A.lat, near(A.lon));
-    L.circle(c, { radius: 5000, color: cssVar("--muted"), fill: false }).addTo(areaMap);
-    extend(c.toBounds(10000));
-  }
-  // Fit once the box has a size: a page loaded in a hidden tab or pane lays the map out at zero size.
-  mapFit = () => {
-    areaMap.invalidateSize();
-    const size = areaMap.getSize();
-    if (!size.x || !size.y) return false;
-    areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
-    return true;
-  };
-  mapFitted = mapFit();
-  if (!mapObserver) {
-    mapObserver = new ResizeObserver(() => { if (areaMap && !mapFitted) mapFitted = mapFit(); });
-    mapObserver.observe(box);
-  }
-  const circles = zones.some((z) => z.part === "legacy" && z.tier === "highres");
-  $("map-help").textContent = t(feature ? (circles ? "a.map.help" : "a.map.help.polygon") : "a.map.help.legacy");
+  if (!feature && !legacy.length) L.circle(here, { radius: 5000, color: cssVar("--muted"), fill: false }).addTo(map);
 }
 
 // ------------------------------------------------------------------ timeline and viewer
