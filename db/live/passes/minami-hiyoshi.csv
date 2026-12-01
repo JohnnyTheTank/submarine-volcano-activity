@@ -1,0 +1,3 @@
+zone_id,time,sat,cls,clear,level,reasons,dw_km2,colour,dist_km,bearing,fl_km2,nl_km2,th_px,ap_km2,episode_id,img
+minami-hiyoshi,2021-11-14T00:57,L9,A,1,L1,,0,,,,0,,0,0,,1
+minami-hiyoshi,2021-11-19T01:00,L9,C,0,L0,,,,,,,,,,,0

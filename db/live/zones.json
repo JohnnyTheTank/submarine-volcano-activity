@@ -293,7 +293,7 @@
    "lon": 143.467,
    "lowres": true,
    "name": "Fukujin",
-   "sensors": "",
+   "sensors": "landsat",
    "tier": 1
   },
   "fukutoku-volcanic-complex": {
@@ -374,7 +374,7 @@
    "lon": -177.282,
    "lowres": true,
    "name": "Hinepuia",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 2
   },
   "hinetapeka-caldera": {
@@ -383,7 +383,7 @@
    "lon": -177.8003,
    "lowres": true,
    "name": "Hinetapeka Caldera",
-   "sensors": "landsat",
+   "sensors": "s2+landsat",
    "tier": 2
   },
   "home-reef": {
@@ -509,7 +509,7 @@
    "lon": -177.0059,
    "lowres": true,
    "name": "Kermadec Arc 24.8S",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 2
   },
   "kick-em-jenny": {
@@ -644,7 +644,7 @@
    "lon": 141.9379,
    "lowres": true,
    "name": "Minami Hiyoshi",
-   "sensors": "",
+   "sensors": "landsat",
    "tier": 1
   },
   "minami-ioto": {
@@ -662,7 +662,7 @@
    "lon": -177.1841,
    "lowres": true,
    "name": "Monowai",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 1
   },
   "myojin-knoll-caldera": {
@@ -698,7 +698,7 @@
    "lon": 142.3381,
    "lowres": true,
    "name": "Nikko Seamount",
-   "sensors": "",
+   "sensors": "landsat",
    "tier": 1
   },
   "nishi-chigasaki-knoll": {
@@ -806,7 +806,7 @@
    "lon": 178.4999,
    "lowres": true,
    "name": "Rumble III",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 1
   },
   "rumble-v": {
@@ -815,7 +815,7 @@
    "lon": 178.1998,
    "lowres": true,
    "name": "Rumble V",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 2
   },
   "showa-ioto-kikai": {
@@ -959,7 +959,7 @@
    "lon": -176.9229,
    "lowres": true,
    "name": "Volcano 18",
-   "sensors": "",
+   "sensors": "s2",
    "tier": 2
   },
   "volcano-8-pelorus-reef": {
