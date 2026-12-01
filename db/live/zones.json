@@ -968,7 +968,7 @@
    "lon": -176.4182,
    "lowres": true,
    "name": "Volcano 8 (Pelorus Reef)",
-   "sensors": "landsat",
+   "sensors": "s2+landsat",
    "tier": 1
   },
   "volcano-a": {
