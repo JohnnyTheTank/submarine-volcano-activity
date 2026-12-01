@@ -249,11 +249,16 @@ export function noteText(row, base) {
   return { text: en || ja || "", fallback: !en && !!ja };
 }
 
+/** Drawing of the live part's quicklooks: the objects keep their keys when they are drawn again,
+ *  so the query string makes caches fetch the new drawing (2: outlines in place, 2026-12-02). */
+export const LIVE_DRAWING = 2;
+
 /** URL of the quicklook of a high-resolution pass. */
 export function quicklookURL(base, p) {
   const tt = p.time;
   const stamp = tt.slice(0, 4) + tt.slice(5, 7) + tt.slice(8, 10) + "T" + tt.slice(11, 13) + tt.slice(14, 16);
-  return `${base}/ql/${p.zone_id}/${p.zone_id}_${stamp}_${p.sat}.jpg`;
+  const v = p.part === "live" ? `?d=${LIVE_DRAWING}` : "";
+  return `${base}/ql/${p.zone_id}/${p.zone_id}_${stamp}_${p.sat}.jpg${v}`;
 }
 
 export function showError(container, err) {
