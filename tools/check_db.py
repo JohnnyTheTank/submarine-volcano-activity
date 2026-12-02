@@ -36,7 +36,7 @@ LIVE = SITE / "live"
 STATUSES = {"monitored", "excluded", "not_monitored", "archive"}
 AREA_COLS = ["area_id", "kind", "name", "name_ja", "tier", "status", "excluded_reason", "tier_note", "name_source",
              "top_elev_m", "top_elev_src", "origin", "lat", "lon", "area_km2", "legacy_volcanoes", "gvp_numbers",
-             "countries", "live_zones", "summary_en", "summary_ja"]
+             "countries", "live_zones", "summary_en", "summary_ja", "neighbour_volcanoes"]
 LEAKS = [
     (re.compile(r"[A-Za-z]:\\Users\\", re.I), "Windows user folder"),
     (re.compile(r"/c/Users/|C:/Users/", re.I), "Windows user folder"),
@@ -261,6 +261,13 @@ def check_site() -> None:
             fail(f"areas.csv: {r['area_id']}: kind {r['kind']!r}, status {r['status']!r}")
         if (r["kind"] == "legacy") != (r["status"] == "archive"):
             fail(f"areas.csv: {r['area_id']}: an archive area must be a volcano of the archive and the reverse")
+        if not set(r["neighbour_volcanoes"].split()) <= set(r["legacy_volcanoes"].split()):
+            fail(f"areas.csv: {r['area_id']}: a neighbouring volcano without a zone in the area")
+    for r in read(ROOT / "curation" / "area_neighbours.csv"):
+        if r["area_id"] not in by_id or r["volcano_id"] not in by_id[r["area_id"]]["neighbour_volcanoes"].split():
+            fail(f"curation/area_neighbours.csv: {r['area_id']} {r['volcano_id']}: no zone of the volcano in the area")
+        if not r["reason"].strip():
+            fail(f"curation/area_neighbours.csv: {r['area_id']} {r['volcano_id']}: no reason")
     cross = read(SITE / "crosswalk.csv")
     placed = {(r["source"], r["zone_id"]): r["area_id"] for r in cross}
     for r in cross:

@@ -274,6 +274,7 @@ One row per area: every polygon, and every volcano of the archive that lies in n
 | `gvp_numbers`, `countries` | Of those volcanoes; for an area the archive does not cover, the country from `curation/area_names.csv` |
 | `live_zones` | Zones of the live monitor shown in the area |
 | `summary_en`, `summary_ja` | The archive's summary of the volcano, where the area holds the main zone of exactly one |
+| `neighbour_volcanoes` | Volcanoes of the archive with a zone in the area that are another volcano (`curation/area_neighbours.csv`, with the reason): their records are shown in the area, their GVP number, summary and eruptions are not the area's |
 
 ### crosswalk.csv
 
@@ -316,7 +317,7 @@ days are VIIRS images of NASA's GIBS, read for the zones that the archive's surv
 
 | File | Content |
 |---|---|
-| `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`) and the areas left out with the reason (`excluded`) |
+| `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`, and the author's note on the zone in `note_en` and `note_ja` where there is one, shown on the area page) and the areas left out with the reason (`excluded`) |
 | `passes/<zone_id>.csv` | Every pass, with the columns of `legacy/passes/`. `img` is `1` once the quicklook is in the image store |
 | `lowres/<zone_id>.csv` | Days of the low-resolution lane: `date`, `src` (`viirs`), `n_passes`, `cls`, `level`, `dw_km2`, `bright_km2` (bright patches, which answer to cloud), `dw_two_pass_km2` (discoloured water seen on two passes of the day) |
 | `episodes.csv` | Episodes, with the columns of `legacy/episodes.csv`. `volcano_id` and `zone_id` are the live zone; the low-resolution episodes are `W-<zone>_<YYYYMMDD>` |

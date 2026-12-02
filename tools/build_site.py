@@ -67,7 +67,7 @@ CLASSES = ["known", "likely", "possible", "recurrent", "airborne", "undetermined
 NAME_KM, VOLCANO_NAME_KM, NEAR_KM = 30.0, 15.0, 5.0
 AREA_COLS = ["area_id", "kind", "name", "name_ja", "tier", "status", "excluded_reason", "tier_note", "name_source",
              "top_elev_m", "top_elev_src", "origin", "lat", "lon", "area_km2", "legacy_volcanoes", "gvp_numbers",
-             "countries", "live_zones", "summary_en", "summary_ja"]
+             "countries", "live_zones", "summary_en", "summary_ja", "neighbour_volcanoes"]
 CROSS_COLS = ["source", "zone_id", "volcano_id", "area_id", "rule", "distance_km"]
 
 
@@ -340,9 +340,14 @@ def main() -> None:
             continue
         aid = zone_area.get(e["zone_id"]) or zone_area.get(f"{e['volcano_id']}-A") or e["volcano_id"]
         eps_by_area[aid].append([e["start"], e["end"], CLASSES.index(e["class"])])
+    # An archive volcano whose zone lies in an area that is another volcano's (curation/area_neighbours.csv):
+    # its records stay in the area, its GVP number, summary and eruptions are not the area's.
+    neighbours: dict[str, set[str]] = defaultdict(set)
+    for r in read(ROOT / "curation" / "area_neighbours.csv"):
+        neighbours[r["area_id"]].add(r["volcano_id"])
     for p in areas.props:
         vids = by_area_vol.get(p["id"], [])
-        vs = [volcanoes[v] for v in vids]
+        vs = [volcanoes[v] for v in vids if v not in neighbours[p["id"]]]
         main = [v for v in vids if zone_area.get(f"{v}-A") == p["id"]]
         name_ja = next((volcanoes[v]["name_ja"] for v in main if volcanoes[v]["name_ja"]
                         and slug(volcanoes[v]["name"]) == p["id"]), "")
@@ -359,14 +364,15 @@ def main() -> None:
             gvp_numbers=" ".join(dict.fromkeys(v["gvp_number"] for v in vs if v["gvp_number"])),
             countries=countries,
             live_zones=" ".join(by_area_live.get(p["id"], [])),
-            summary_en=summ[0]["summary_en"] if summ else "", summary_ja=summ[0]["summary_ja"] if summ else ""))
+            summary_en=summ[0]["summary_en"] if summ else "", summary_ja=summ[0]["summary_ja"] if summ else "",
+            neighbour_volcanoes=" ".join(v for v in vids if v in neighbours[p["id"]])))
     for vid, v in sorted(legacy_areas.items()):
         s = summaries.get(vid, {})
         rows.append(dict(area_id=vid, kind="legacy", name=v["name"], name_ja=v["name_ja"], tier="", status="archive",
                          excluded_reason="", tier_note="", name_source="", top_elev_m="", top_elev_src="", origin="",
                          lat=v["lat"], lon=v["lon"], area_km2="", legacy_volcanoes=vid, gvp_numbers=v["gvp_number"],
                          countries=v["country"], live_zones="", summary_en=s.get("summary_en", ""),
-                         summary_ja=s.get("summary_ja", "")))
+                         summary_ja=s.get("summary_ja", ""), neighbour_volcanoes=""))
     write(DB / "areas.csv", rows, AREA_COLS)
     for r in rows:
         index_areas.append(dict(

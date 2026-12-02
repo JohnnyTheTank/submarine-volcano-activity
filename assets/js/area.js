@@ -56,7 +56,10 @@ async function load() {
   feature = aoi ? aoi.features.find((f) => f.properties.id === id) : null;
   const { rows: cw, zoneArea } = cross;
   const mine = new Set(cw.filter((r) => r.source === "legacy" && r.area_id === id).map((r) => r.zone_id));
-  legacyVols = legVols.filter((v) => A.legacy.includes(v.volcano_id));
+  // An archive volcano of a zone in this area that is another volcano (curation/area_neighbours.csv):
+  // its records stay here, its summary and eruptions are not this area's.
+  const neighbours = new Set((R.neighbour_volcanoes || "").split(" ").filter(Boolean));
+  legacyVols = legVols.filter((v) => A.legacy.includes(v.volcano_id) && !neighbours.has(v.volcano_id));
   zones = legZones.filter((z) => mine.has(z.zone_id)).map((z) => ({ ...z, part: "legacy" }));
   for (const z of A.live) {
     const lz = LZ[z] || {};
@@ -70,7 +73,8 @@ async function load() {
     ...liveEps.filter((e) => A.live.includes(e.volcano_id)).map((e) => ({ ...e, part: "live" })),
   ].map((e) => ({ ...e, t0: ms(e.start), t1: ms(e.end) }));
   const lastT = ms(last) + DAY;
-  periods = [...legKnown.filter((k) => A.legacy.includes(k.volcano_id)), ...liveKnown.filter((k) => A.live.includes(k.volcano_id))]
+  periods = [...legKnown.filter((k) => A.legacy.includes(k.volcano_id) && !neighbours.has(k.volcano_id)),
+    ...liveKnown.filter((k) => A.live.includes(k.volcano_id))]
     .map((k) => ({
       ...k, t0: partialDate(k.start, false),
       // Continuing when the catalogue was read: the band runs to the end of the record, whatever end date
@@ -158,6 +162,8 @@ function renderHead() {
       fact("v.facts.coverage", lz.sensors ? t("coverage." + (lz.sensors === "s2" ? "s2" : lz.sensors.includes("s2") ? "s2+landsat" : lz.sensors === "landsat" ? "landsat" : "lowres_only")) : ""),
       fact("v.facts.baseline", baseline ? t("baseline." + baseline) : "")),
     R.tier_note ? el("p", { class: "summary" }, el("b", { text: t("a.note") + ": " }), R.tier_note) : null,
+    lz.note_en || lz.note_ja ? el("p", { class: "summary" }, el("b", { text: t("a.ownerNote") + ": " }),
+      LANG === "ja" ? lz.note_ja || lz.note_en : lz.note_en || lz.note_ja) : null,
     A.liveFrom && nRepeated ? el("p", { class: "notice", text: t("a.repeated", { d: A.liveFrom, n: nRepeated.toLocaleString() }) }) : null,
     ...legacyVols.map((v) => {
       const sum = noteText(v, "summary");
