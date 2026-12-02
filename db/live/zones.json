@@ -5717,6 +5717,8 @@
    "lon": -179.1941,
    "lowres": false,
    "name": "",
+   "note_en": "The spindle-shaped blue area that appears here again and again keeps its shape: it is most likely a shoal. The gridded depth of the top is probably too coarse to show it (the author, 2026-12-02).",
+   "note_ja": "ここに繰り返し現れる紡錘形の青い領域は形が変わらないので、浅瀬と考えられます。格子の水深では頂部が深く出ますが、データが粗いためと思われます (作者、2026-12-02)。",
    "period_end": "2026-11-30",
    "period_start": "2025-12-01",
    "review": "claude-sonnet-5-5",

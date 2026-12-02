@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T10:03Z",
+ "generated": "2026-12-02T10:12Z",
  "last_run": "20261201_0830",
  "first_pass": "2013-04-03",
  "last_pass": "2026-12-02",
@@ -11,8 +11,8 @@
   "airborne": 2,
   "known": 14,
   "likely": 438,
-  "nonvolcanic": 1636,
-  "possible": 143,
+  "nonvolcanic": 1640,
+  "possible": 139,
   "undetermined": 12
  },
  "runs": 1,
