@@ -320,8 +320,8 @@ legacy,W-GVP284175,GVP284175,sw-pagan,main_zone,
 legacy,CAL506-A,CAL506,takara-jima-caldera,inside,0
 legacy,W-CAL506,CAL506,takara-jima-caldera,main_zone,
 legacy,W-GVP241102,GVP241102,tangaroa,inside,0
-legacy,GVP250030-A,GVP250030,titan-ridge,zone_name,14.6
-legacy,GVP250030-S,GVP250030,titan-ridge,zone_name,8.5
+legacy,GVP250030-A,GVP250030,titan-ridge,inside,0
+legacy,GVP250030-S,GVP250030,titan-ridge,zone_name,19.6
 legacy,W-GVP250030,GVP250030,titan-ridge,main_zone,
 legacy,GVP243105-A,GVP243105,tofua-arc-at-16-7s,inside,0
 legacy,W-GVP243105,GVP243105,tofua-arc-at-16-7s,main_zone,

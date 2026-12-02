@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-02T10:13Z",
+ "generated": "2026-12-02T11:12Z",
  "image_base": "https://gis.ikgm.net/submvolc",
  "aoi": {
   "version": "v3",
-  "source_sha256": "8df2e6c83233",
+  "source_sha256": "beea7572f227",
   "areas": 754,
   "tiers": {
    "1": 57,
@@ -29,9 +29,9 @@
   "episodes": 3934
  },
  "crosswalk": {
-  "legacy:inside": 163,
+  "legacy:inside": 164,
   "legacy:same_volcano": 5,
-  "legacy:zone_name": 9,
+  "legacy:zone_name": 8,
   "legacy:legacy_area": 47,
   "legacy:nearest": 7,
   "legacy:volcano_name": 8,

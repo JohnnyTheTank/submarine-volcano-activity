@@ -250,8 +250,9 @@ export function noteText(row, base) {
 }
 
 /** Drawing of the live part's quicklooks: the objects keep their keys when they are drawn again,
- *  so the query string makes caches fetch the new drawing (2: outlines in place, 2026-12-02). */
-export const LIVE_DRAWING = 2;
+ *  so the query string makes caches fetch the new drawing (2: outlines in place, 2026-12-02;
+ *  3: Titan Ridge drawn again on its polygon moved to the vents of 2026, 2026-12-02). */
+export const LIVE_DRAWING = 3;
 
 /** URL of the quicklook of a high-resolution pass. */
 export function quicklookURL(base, p) {
