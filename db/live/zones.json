@@ -4984,6 +4984,8 @@
    "lon": 147.1544,
    "lowres": false,
    "name": "",
+   "note_en": "The floating pumice seen here in May and June 2026 came from the Titan Ridge eruption, about 70 km to the east; it is not this edifice's activity (the author, 2026-12-02).",
+   "note_ja": "2026 年 5〜6 月にここで見えた浮遊軽石は、東へ約 70 km の Titan Ridge の噴火によるもので、この山体の活動ではありません (作者、2026-12-02)。",
    "period_end": "2026-11-30",
    "period_start": "2025-12-01",
    "review": "claude-sonnet-5-5",
