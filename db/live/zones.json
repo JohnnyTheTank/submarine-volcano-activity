@@ -4382,25 +4382,6 @@
    "sensors": "s2+landsat",
    "tier": 4
   },
-  "fid-523": {
-   "baseline_class": "quiet",
-   "check": "screening",
-   "images": [
-    "earth-search",
-    "earth-engine"
-   ],
-   "lat": -15.8321,
-   "lon": -176.6682,
-   "lowres": false,
-   "name": "",
-   "note_en": "The blue area here keeps its shape: it is a shoal, a spindle-shaped atoll whose eastern end is where the polygon was placed (the author, 2026-12-02).",
-   "note_ja": "形が変わらない青い領域は浅瀬です。浅瀬は紡錘形の環礁で、その東端にポリゴンが置かれています (作者、2026-12-02)。",
-   "period_end": "2026-11-30",
-   "period_start": "2025-12-01",
-   "review": "claude-sonnet-5-5",
-   "sensors": "s2+landsat",
-   "tier": 3
-  },
   "fid-524": {
    "baseline_class": "quiet",
    "check": "screening",
@@ -11959,12 +11940,12 @@
     "earth-search",
     "earth-engine"
    ],
-   "lat": -15.8609,
-   "lon": -176.7175,
+   "lat": -15.8515,
+   "lon": -176.7016,
    "lowres": false,
    "name": "Zephyr Shoal",
-   "note_en": "The blue area that appears here again and again keeps its shape, so it is considered a shoal: a ring stretching from near the centre to the east-north-east, its eastern end slightly cut off (the author, 2026-12-02).",
-   "note_ja": "ここに繰り返し現れる青い領域は形が変わらないので浅瀬と考えられます。中央付近から東北東に伸びた環状で、東端は少し見切れています (作者、2026-12-02)。",
+   "note_en": "The blue area that appears here again and again keeps its shape, so it is considered a shoal: a spindle-shaped ring stretching from near the centre to the east-north-east (the author, 2026-12-02). The zone fid-523, which covered its eastern end, was merged into this one on the same day.",
+   "note_ja": "ここに繰り返し現れる青い領域は形が変わらないので浅瀬と考えられます。中央付近から東北東に伸びた紡錘形の環状の浅瀬です (作者、2026-12-02)。その東端を見ていた区域 fid-523 は、同じ日にこの区域にまとめました。",
    "period_end": "2026-11-30",
    "period_start": "2025-12-01",
    "review": "claude-sonnet-5-5",

@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-02T11:42Z",
+ "generated": "2026-12-02T12:57Z",
  "last_run": "20261201_0830",
  "first_pass": "2013-04-03",
  "last_pass": "2026-12-02",
- "zones": 675,
- "passes": 205056,
- "quicklooks": 94608,
- "episodes": 2258,
+ "zones": 674,
+ "passes": 204981,
+ "quicklooks": 94523,
+ "episodes": 2252,
  "episodes_by_class": {
   "airborne": 1,
   "known": 15,
   "likely": 438,
-  "nonvolcanic": 1669,
+  "nonvolcanic": 1663,
   "possible": 123,
   "undetermined": 12
  },
