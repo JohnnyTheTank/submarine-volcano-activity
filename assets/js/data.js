@@ -3,7 +3,7 @@
 // system writes after each scheduled run (db/live/). The live part is joined here, so that it can
 // change twice a week without a rebuild of the index.
 
-import { DB, LANG, loadJSON, loadCSV } from "./common.js";
+import { DB, LANG, loadJSON, loadCSV, t } from "./common.js";
 
 export const LIVE = DB + "live/";
 export const LEGACY = DB + "legacy/";
@@ -41,12 +41,14 @@ export async function loadAreas() {
   for (const [z, info] of Object.entries(liveZones.zones || {})) {
     const a = byId.get(placed.get(z) || z);
     if (!a) continue;
-    a.status = "monitored";
-    a.liveZone = info;
+    // A zone looked at once over a past year (Tier 3-4) does not make the area monitored.
+    const st = info.check === "screening" ? "screened" : "monitored";
+    if (a.status !== "monitored") a.status = st;
+    if (!a.liveZone || st === "monitored") a.liveZone = info;
   }
   for (const [z, reason] of Object.entries(liveZones.excluded || {})) {
     const a = byId.get(z);
-    if (a && a.status !== "monitored") { a.status = "excluded"; a.excluded = reason; }
+    if (a && a.status !== "monitored" && a.status !== "screened") { a.status = "excluded"; a.excluded = reason; }
   }
   const areas = [...byId.values()];
   return { areas, byId, meta, liveMeta, liveZones, hidden };
@@ -102,4 +104,24 @@ export function episodeArea(e, zoneArea) {
   if (zoneArea.has(site)) return zoneArea.get(site);
   if (e.source === "cloud") return zoneArea.get(e.volcano_id) || e.volcano_id;
   return zoneArea.get(`${e.volcano_id}-A`) || zoneArea.get(`W-${e.volcano_id}`) || e.volcano_id;
+}
+
+// The reviewers named on the area pages (zones.json "review").
+const MODELS = { "claude-sonnet-5-5": "Claude Sonnet 5.5" };
+
+/** Status line of an area whose zones were looked at once over a past year (Tier 3-4). */
+export function screenedText(a) {
+  const z = a.liveZone || {};
+  return t("a.status.screened", { tier: a.tier, from: z.period_start || "", to: z.period_end || "" });
+}
+
+/** How the live part of an area was made: weekly, or once over a period, with the image sources and the reviewer. */
+export function methodText(z) {
+  if (!z || !z.check) return "";
+  if (z.check !== "screening") return t("method.scheduled");
+  const images = (z.images || []).join("+");
+  return t("method.screening", {
+    from: z.period_start || "", to: z.period_end || "",
+    images: t("images." + (images || "unknown")), model: MODELS[z.review] || z.review || "",
+  });
 }

@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "db"
 DB = SITE / "legacy"
 LIVE = SITE / "live"
-STATUSES = {"monitored", "excluded", "not_monitored", "archive"}
+STATUSES = {"monitored", "screened", "excluded", "not_monitored", "archive"}
 AREA_COLS = ["area_id", "kind", "name", "name_ja", "tier", "status", "excluded_reason", "tier_note", "name_source",
              "top_elev_m", "top_elev_src", "origin", "lat", "lon", "area_km2", "legacy_volcanoes", "gvp_numbers",
              "countries", "live_zones", "summary_en", "summary_ja", "neighbour_volcanoes"]

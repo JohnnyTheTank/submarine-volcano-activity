@@ -4,7 +4,7 @@
 import {
   CLASSES, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
 } from "./common.js";
-import { loadAreas, areaName, areaAlt, lastDay } from "./data.js";
+import { loadAreas, areaName, areaAlt, lastDay, screenedText } from "./data.js";
 
 renderChrome("map");
 
@@ -13,10 +13,10 @@ const L = window.L;
 const WEST = -35;
 const RADIUS = [7.5, 7, 6.5, 5.5, 5.5, 4.5, 4, 4.5];
 const MAP_CLASSES = CLASSES.filter((c) => c !== "nonvolcanic");
-const STATUSES = ["monitored", "not_monitored", "archive"];
+const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
 const state = {
   period: "all", search: "", shown: new Set(MAP_CLASSES.filter((c) => c !== "unreviewed")),
-  status: new Set(["monitored", "not_monitored", "archive"]),
+  status: new Set(["monitored", "screened", "not_monitored", "archive"]),
 };
 let data, map, markers = [], landLayers = [], polyLayer = null, aoi = null, last = "";
 
@@ -53,6 +53,7 @@ function matches(a) {
 
 function statusText(a) {
   if (a.status === "monitored") return t("a.status.monitored", { tier: a.tier });
+  if (a.status === "screened") return screenedText(a);
   if (a.status === "excluded") return t("a.status.excluded");
   if (a.status === "archive") return t("a.status.archive");
   return t("a.status.not_monitored", { tier: a.tier });
@@ -113,8 +114,9 @@ function drawMarkers() {
   markers = [];
   const surface = cssVar("--surface");
   const rows = data.areas.filter((a) => state.status.has(statusOf(a))).map((a) => ({ a, s: summarise(a) }))
-    // An area that was never watched and has no record would only clutter the map: its polygon is enough.
-    .filter(({ a, s }) => s.n || a.status === "monitored" || a.status === "archive" || a.episodes.length);
+    // An area that was never looked at and has no record would only clutter the map: its polygon is enough.
+    // A screened area (Tier 3-4, looked at once over a year) keeps its point: nothing found is a result.
+    .filter(({ a, s }) => s.n || a.status === "monitored" || a.status === "screened" || a.status === "archive" || a.episodes.length);
   rows.sort((x, y) => (y.s.top < 0 ? 99 : y.s.top) - (x.s.top < 0 ? 99 : x.s.top));
   for (const { a, s } of rows) {
     const hit = matches(a);

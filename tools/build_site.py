@@ -321,10 +321,16 @@ def main() -> None:
         if c["source"] == "live":
             by_area_live[c["area_id"]].append(c["zone_id"])
     excluded = live_zones.get("excluded") or {}
-    monitored = set((live_zones.get("zones") or {}).keys())
+    live_info = live_zones.get("zones") or {}
+    monitored = set(live_info.keys())
 
     def status(aid: str, tier) -> str:
-        if aid in monitored or by_area_live.get(aid):
+        zs = by_area_live.get(aid) or ([aid] if aid in monitored else [])
+        if zs:
+            # Zones looked at once over a past year (Tier 3-4, zones.json check "screening") are not
+            # monitored: the area is "screened" unless one of its zones is checked every week.
+            if all((live_info.get(z) or {}).get("check") == "screening" for z in zs):
+                return "screened"
             return "monitored"
         if aid in excluded:
             return "excluded"

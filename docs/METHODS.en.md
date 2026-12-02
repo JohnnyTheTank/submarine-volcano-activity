@@ -8,7 +8,7 @@ Every satellite pass is screened by rules; the passes that raise an alert are gr
 The record has two parts, shown together on every page.
 
 - The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.
-- The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below).
+- The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below); the areas of tiers 3 and 4 it looked at once, over the year from 1 December 2025 to 30 November 2026.
 
 The current monitor also searches the image archives back in time (from April 2013 for the areas of tiers 1 and 2).
 Where its record repeats the archive's (the same satellite on the same day, at an archive zone whose centre lies in the area), the archive's pass is not shown on the pages, nor an archive episode whose alert passes are all alerts of the current record too; they remain in the data files.
@@ -33,7 +33,7 @@ Sentinel-2 and Landsat do not image 35 of the volcanoes, which are watched in lo
 
 The site is organised by the author's list of areas of interest: 754 polygons drawn round shallow summits, vents, islands and calderas, in four tiers.
 The current monitor watches the 119 areas of tiers 1 and 2, except five in harbours and bays beside towns, where ships and turbid coastal water raise candidates on most clear passes (Wakamiko, Shinjima, Rabaul, Campi Flegrei, Santorini).
-The areas of tiers 3 and 4 are shown with their shape and the height of their top, but they are not watched.
+The areas of tiers 3 and 4 are not watched. In December 2026 they were looked at once, over the year from 1 December 2025 to 30 November 2026, with the same screening: Sentinel-2 was read through Element 84's Earth Search and Landsat through Google Earth Engine, and the candidates were reviewed by an AI model of Anthropic (Claude Sonnet 5.5). Outside that year the current system has no record of them.
 The list will change; the records keep the zones they were made with, and the site places each zone in an area when it is built.
 
 A zone of the archive is shown in the area its centre lies in, else in an area of the same name or one within 5 km, else with the other zones of its volcano.
@@ -101,6 +101,7 @@ The status carries the day of the author's review; passes added to an episode af
 
 The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after.
 Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away.
+The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.
 
 The archives were searched twice in November 2026; the notes call the two runs the first and the second hindcast and refer to their reports.
 The second run kept the review of the first for every episode that overlaps an episode reviewed there.
@@ -154,7 +155,7 @@ An aircraft sees a volcano for minutes, and the nearest satellite pass can be da
 - Landsat takes more sun glint than Sentinel-2, and a larger share of its alerts was dismissed. A part of the Landsat passes of 2022 could not be read.
 - The hindcast, which ends on 11 November 2025, read Landsat for every zone. The monitoring system reads Landsat only for the zones Sentinel-2 does not image, so from 12 November 2025 the zones of both sensors have Sentinel-2 passes only.
 - An AI review both overlooks and misreads. An area is the sum of the pixels the rules took as candidates, not a calibrated measurement.
-- The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts where there are any, else from the AI review (Google Gemini), and an episode no one has looked at yet is marked "not reviewed". Its search of the image archives sets each zone's thresholds from the zone's whole record, so where discoloured water lasted for years the thresholds are high and the water of quieter years stays below them. Where the two parts repeat the same scene, the pages show the current part (see "This database").
+- The two parts are not one series. The current monitor reads a polygon instead of a circle, on another grid, and sets aside scenes that fail its image-quality checks (sea ice, a failed atmospheric correction, too little open water). The class of its episodes comes from the author's verdicts where there are any, else from the AI review (Google Gemini; Claude Sonnet 5.5 for the areas of tiers 3 and 4), and an episode no one has looked at yet is marked "not reviewed". Its search of the image archives sets each zone's thresholds from the zone's whole record, so where discoloured water lasted for years the thresholds are high and the water of quieter years stays below them. Where the two parts repeat the same scene, the pages show the current part (see "This database").
 
 ## Data
 
@@ -187,6 +188,7 @@ The address is `https://gis.ikgm.net/submvolc/ql/<zone>/<zone>_<time>_<satellite
 - The positions of ten hydrothermal sites and the names of eleven targets without a GVP number: InterRidge Vents Database.
 - Observations by aircraft and ship at the volcanoes of Japan: made by editing the Japan Coast Guard's database of submarine volcanoes (海域火山データベース, https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm, used on 14 November 2026). The author of this database extracted the records since 2013, sorted them and summarised them in English.
 - The current monitor: Sentinel-2 (contains modified Copernicus Sentinel data 2026) and Landsat 8 and 9 (USGS) read on Google Earth Engine, with Google's Cloud Score+ for cloud; ESA WorldCover and the Copernicus DEM (GLO-30) for the coast.
+- The one-year look at the areas of tiers 3 and 4: Sentinel-2 (contains modified Copernicus Sentinel data 2025–2026) read from Element 84's Earth Search with the products' own cloud masks, and Landsat 8 and 9 (USGS) read on Google Earth Engine.
 - The areas of interest are the author's. The height of their top is read from the GEBCO 2025 Grid (GEBCO Compilation Group 2025) or from the author's compilation of ship-track bathymetry (CSTB).
 - The land on the map is from Natural Earth; the map is drawn with Leaflet.
 

@@ -9,7 +9,7 @@ import {
   quicklookURL, showError,
 } from "./common.js";
 import { Timeline, ms, DAY } from "./timeline.js";
-import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY } from "./data.js";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText } from "./data.js";
 
 renderChrome("");
 
@@ -127,6 +127,7 @@ function topClass() {
 
 function statusText() {
   if (A.status === "monitored") return t("a.status.monitored", { tier: A.tier });
+  if (A.status === "screened") return screenedText(A);
   if (A.status === "excluded") return t("a.status.excluded");
   if (A.status === "archive") return t("a.status.archive");
   return t("a.status.not_monitored", { tier: A.tier });
@@ -154,6 +155,7 @@ function renderHead() {
     el("div", { class: "facts" },
       fact("a.facts.status", statusText()),
       A.excluded ? fact("a.facts.excluded", A.excluded) : null,
+      fact("a.facts.method", methodText(A.liveZone)),
       fact("v.facts.position", fmtLatLon(A.lat, A.lon)),
       fact("a.facts.elev", elev),
       R.area_km2 ? fact("a.facts.size", `${fmtNum(R.area_km2, 1)} km²`) : null,

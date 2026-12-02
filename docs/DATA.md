@@ -267,7 +267,7 @@ One row per area: every polygon, and every volcano of the archive that lies in n
 | `kind` | `aoi` (a polygon) or `legacy` (a volcano of the archive outside every polygon) |
 | `name`, `name_ja` | Name of the polygon (empty for an unnamed one) and the Japanese name, from the archive's volcano of the same name or from `curation/area_names.csv` |
 | `tier` | As in `aoi.geojson`; empty for `legacy` |
-| `status` | `monitored` (a zone of the live monitor), `excluded` (left out of the live monitor, see `excluded_reason`), `not_monitored`, `archive` (a volcano of the archive outside every polygon) |
+| `status` | `monitored` (a zone of the live monitor, checked on every scheduled run), `screened` (looked at once over a past year by the current system, Tier 3–4; see `zones.json`), `excluded` (left out of the live monitor, see `excluded_reason`), `not_monitored`, `archive` (a volcano of the archive outside every polygon) |
 | `excluded_reason` | Why the live monitor leaves the area out (busy harbour, turbid coastal water) |
 | `tier_note`, `name_source`, `top_elev_m`, `top_elev_src`, `origin`, `lat`, `lon`, `area_km2` | As in `aoi.geojson` |
 | `legacy_volcanoes` | Volcanoes of the archive with a zone in the area, separated by spaces |
@@ -317,7 +317,7 @@ days are VIIRS images of NASA's GIBS, read for the zones that the archive's surv
 
 | File | Content |
 |---|---|
-| `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`, and the author's note on the zone in `note_en` and `note_ja` where there is one, shown on the area page) and the areas left out with the reason (`excluded`) |
+| `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`, `check`, and the author's note on the zone in `note_en` and `note_ja` where there is one, shown on the area page) and the areas left out with the reason (`excluded`). `check` is `scheduled` for a zone of the scheduled monitor (Tier 1–2) and `screening` for a zone looked at once over a past year (Tier 3–4), which also has `period_start` and `period_end` (the first and last day), `images` (where the images were read: `earth-search` for Sentinel-2 through Element 84 Earth Search, `earth-engine` for Landsat through Google Earth Engine) and `review` (the model that reviewed the candidates) |
 | `passes/<zone_id>.csv` | Every pass, with the columns of `legacy/passes/`. `img` is `1` once the quicklook is in the image store |
 | `lowres/<zone_id>.csv` | Days of the low-resolution lane: `date`, `src` (`viirs`), `n_passes`, `cls`, `level`, `dw_km2`, `bright_km2` (bright patches, which answer to cloud), `dw_two_pass_km2` (discoloured water seen on two passes of the day) |
 | `episodes.csv` | Episodes, with the columns of `legacy/episodes.csv`. `volcano_id` and `zone_id` are the live zone; the low-resolution episodes are `W-<zone>_<YYYYMMDD>` |
