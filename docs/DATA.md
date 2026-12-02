@@ -9,7 +9,7 @@ All tables are under `db/`, in three parts:
   are described in the sections from `volcanoes.csv` to `legacy/index.json`; paths there are
   relative to `db/legacy/`.
 - `db/live/`: the record of the current monitoring system, which runs on Google Earth Engine and
-  rewrites this folder after each scheduled run (twice a week). See [The live part](#the-live-part).
+  rewrites this folder after each scheduled run (daily from 2026-12-03; twice a week before). See [The live part](#the-live-part).
 
 The records keep the zone ids they were made with. Where a zone is shown is said by
 `crosswalk.csv` only, so a new version of the areas changes that table and nothing else.

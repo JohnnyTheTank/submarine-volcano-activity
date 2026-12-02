@@ -8,7 +8,7 @@ Every satellite pass is screened by rules; the passes that raise an alert are gr
 The record has two parts, shown together on every page.
 
 - The archive (2013 to November 2026) of the first monitoring system: 204 volcanoes, each with circular zones. The record up to November 2025 comes from a hindcast through the image archives; the rest from that system's runs. This part no longer changes.
-- The current monitor, which runs on Google Earth Engine twice a week from November 2026 and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below); the areas of tiers 3 and 4 it looked at once, over the year from 1 December 2025 to 30 November 2026.
+- The current monitor, which runs on Google Earth Engine from November 2026 (twice a week, daily from 3 December 2026) and updates its part after each run. It watches the areas of tiers 1 and 2 of the author's list of areas (below); the areas of tiers 3 and 4 it looked at once, over the year from 1 December 2025 to 30 November 2026.
 
 The current monitor also searches the image archives back in time (from April 2013 for the areas of tiers 1 and 2).
 Where its record repeats the archive's (the same satellite on the same day, at an archive zone whose centre lies in the area), the archive's pass is not shown on the pages, nor an archive episode whose alert passes are all alerts of the current record too; they remain in the data files.
