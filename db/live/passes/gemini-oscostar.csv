@@ -776,8 +776,8 @@ gemini-oscostar,2024-11-29T22:38,L8,C,0.29,L0,,,,,,,,,,,0
 gemini-oscostar,2024-12-02T22:52,S2A,A,1,L1,,0,,,,0,,0,0,,1
 gemini-oscostar,2024-12-07T22:38,L9,A,1,L1,,0,,,,0,,0,0,,1
 gemini-oscostar,2024-12-07T22:52,S2B,A,1,L1,,0,,,,0,,0,0,,1
-gemini-oscostar,2024-12-12T22:52,S2C,A,0.77,L1,,0,,,,0.073,,0,0,,1
 gemini-oscostar,2024-12-12T22:52,S2A,A,0.83,L2,fl,0,,,,0.088,,0,0,gemini-oscostar_20241212,1
+gemini-oscostar,2024-12-12T22:52,S2C,A,0.77,L1,,0,,,,0.073,,0,0,,1
 gemini-oscostar,2024-12-15T22:38,L8,A,1,L1,,0,,,,0,,0,0,,1
 gemini-oscostar,2024-12-17T22:52,S2B,A,0.85,L1,,0,,,,0,,0,0,,1
 gemini-oscostar,2024-12-22T22:52,S2A,A,0.76,L1,,0,,,,0,,0,0,,1
@@ -992,5 +992,7 @@ gemini-oscostar,2026-10-28T22:52,S2B,A,1,L1,,0,,,,0,,0,0,,1
 gemini-oscostar,2026-11-02T22:52,S2C,C,0.27,L0,,,,,,,,,,,0
 gemini-oscostar,2026-11-03T22:38,L8,C,0,L0,,,,,,,,,,,0
 gemini-oscostar,2026-11-11T22:38,L9,A,0.98,L1,,0,,,,0,,0,0,,1
+gemini-oscostar,2026-11-19T22:38,L8,C,0,L0,,,,,,,,,,,0
 gemini-oscostar,2026-11-22T22:52,S2C,C,0.22,L0,,,,,,,,,,,0
+gemini-oscostar,2026-11-27T22:38,L9,C,0,L0,,,,,,,,,,,0
 gemini-oscostar,2026-11-27T22:52,S2B,C,0,L0,,,,,,,,,,,0

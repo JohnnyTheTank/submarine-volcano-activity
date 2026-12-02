@@ -544,7 +544,7 @@
    "lon": 144.1815,
    "lowres": true,
    "name": "Daikoku",
-   "sensors": "",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "daini-genbun-knoll": {
@@ -7065,7 +7065,7 @@
    "lon": 143.467,
    "lowres": true,
    "name": "Fukujin",
-   "sensors": "landsat",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "fukutoku-seamount": {
@@ -7529,7 +7529,7 @@
    "lon": -177.282,
    "lowres": true,
    "name": "Hinepuia",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "hinetapeka": {
@@ -7556,7 +7556,7 @@
    "lon": -177.8003,
    "lowres": true,
    "name": "Hinetapeka Caldera",
-   "sensors": "s2+landsat",
+   "sensors": "landsat",
    "tier": 2
   },
   "hirase": {
@@ -8365,7 +8365,7 @@
    "lon": 143.7062,
    "lowres": true,
    "name": "Kasuga 1",
-   "sensors": "",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "kasuga-2": {
@@ -8375,7 +8375,7 @@
    "lon": 143.644,
    "lowres": true,
    "name": "Kasuga 2",
-   "sensors": "",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "kavachi": {
@@ -8497,7 +8497,7 @@
    "lon": -177.0059,
    "lowres": true,
    "name": "Kermadec Arc 24.8S",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "kermadec-arc-29-16s": {
@@ -9214,7 +9214,7 @@
    "lon": 141.9379,
    "lowres": true,
    "name": "Minami Hiyoshi",
-   "sensors": "landsat",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "minami-ioto": {
@@ -9319,7 +9319,7 @@
    "lon": -177.1841,
    "lowres": true,
    "name": "Monowai",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "moutohora-island": {
@@ -9567,7 +9567,7 @@
    "lon": 142.3381,
    "lowres": true,
    "name": "Nikko Seamount",
-   "sensors": "landsat",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "nishi-chigasaki-knoll": {
@@ -10231,7 +10231,7 @@
    "lon": 178.4999,
    "lowres": true,
    "name": "Rumble III",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 1
   },
   "rumble-iv": {
@@ -10258,7 +10258,7 @@
    "lon": 178.1998,
    "lowres": true,
    "name": "Rumble V",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "rungapapa-knoll": {
@@ -11491,7 +11491,7 @@
    "lon": -176.9229,
    "lowres": true,
    "name": "Volcano 18",
-   "sensors": "s2",
+   "sensors": "lowres_only",
    "tier": 2
   },
   "volcano-4": {
@@ -11518,7 +11518,7 @@
    "lon": -176.4182,
    "lowres": true,
    "name": "Volcano 8 (Pelorus Reef)",
-   "sensors": "s2+landsat",
+   "sensors": "landsat",
    "tier": 1
   },
   "volcano-a": {
