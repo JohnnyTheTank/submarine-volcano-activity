@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T20:10Z",
+ "generated": "2026-12-02T02:44Z",
  "last_run": "20261201_0830",
  "first_pass": "2013-04-03",
  "last_pass": "2026-12-01",
@@ -9,8 +9,8 @@
  "episodes": 1812,
  "episodes_by_class": {
   "airborne": 1,
-  "known": 15,
-  "likely": 438,
+  "known": 14,
+  "likely": 439,
   "nonvolcanic": 1234,
   "possible": 119,
   "undetermined": 5

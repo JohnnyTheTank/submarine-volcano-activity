@@ -6,7 +6,7 @@
   "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
   "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
  },
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "zones": {
   "adventure-caldera": {
    "baseline_class": "quiet",
@@ -527,6 +527,8 @@
    "lon": 130.3886,
    "lowres": false,
    "name": "Kikai Central Rise",
+   "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
+   "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -536,6 +538,8 @@
    "lon": 130.2896,
    "lowres": false,
    "name": "Kikai Western Highland",
+   "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
+   "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -545,6 +549,8 @@
    "lon": 141.422,
    "lowres": false,
    "name": "Kita Fukutoku-tai",
+   "note_en": "Kita-Fukutoku-tai is a seamount of its own, about 15 km north-north-west of Fukutoku-Oka-no-Ba. The eruption of 2021 was Fukutoku-Oka-no-Ba's, not Kita-Fukutoku-tai's (the author, 2026-12-02).",
+   "note_ja": "北福徳堆は福徳岡ノ場の北北西約 15 km にある別の海山です。2021 年の噴火は福徳岡ノ場のもので、北福徳堆のものではありません (作者、2026-12-02)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -824,6 +830,8 @@
    "lon": 130.3422,
    "lowres": false,
    "name": "Showa Ioto (Kikai)",
+   "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
+   "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
