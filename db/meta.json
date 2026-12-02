@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-02T11:43Z",
+ "generated": "2026-12-02T12:23Z",
  "image_base": "https://gis.ikgm.net/submvolc",
  "aoi": {
   "version": "v3",
-  "source_sha256": "beea7572f227",
-  "areas": 754,
+  "source_sha256": "a7c97b31df2d",
+  "areas": 753,
   "tiers": {
    "1": 57,
    "2": 62,
-   "3": 279,
+   "3": 278,
    "4": 356
   }
  },
- "areas": 795,
+ "areas": 794,
  "areas_by_status": {
   "archive": 41,
   "excluded": 5,
   "monitored": 114,
-  "screened": 635
+  "screened": 634
  },
  "legacy_only_areas": 41,
  "legacy": {
@@ -36,7 +36,8 @@
   "legacy:nearest": 7,
   "legacy:volcano_name": 8,
   "legacy:main_zone": 169,
-  "live:same_id": 749
+  "live:same_id": 748,
+  "live:inside": 1
  },
  "legacy_hidden_episodes": 324
 }
