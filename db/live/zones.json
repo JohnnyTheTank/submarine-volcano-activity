@@ -6,7 +6,7 @@
   "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
   "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
  },
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "zones": {
   "94s01": {
    "baseline_class": "quiet",
@@ -449,10 +449,12 @@
   "curacoa": {
    "baseline_class": "quiet",
    "check": "scheduled",
-   "lat": -15.6201,
-   "lon": -173.6298,
+   "lat": -15.6195,
+   "lon": -173.6231,
    "lowres": false,
    "name": "Curacoa",
+   "note_en": "The nearly circular blue area that is always visible here is a shoal. It lay on the east side of the old polygon, partly outside it; on 2026-12-05 the polygon was moved so that the shoal lies at its centre. The passes rated 'likely' from 2019 on all picked up the blue of this shoal; nothing unusual was seen (the author, 2026-12-05).",
+   "note_ja": "ここにいつも見えるほぼ円形の青い領域は浅瀬です。旧ポリゴンの東 (右) 側にあって一部がはみ出していたので、2026-12-05 に浅瀬が中心になるようにポリゴンを移しました。2019 年以降に「可能性が高い」とされた通過は、どれもこの浅瀬の青色を拾ったもので、異常は見られません (作者、2026-12-05)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
