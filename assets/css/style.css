@@ -208,7 +208,10 @@ button.chip[aria-pressed="false"] { opacity: .45; }
 .leaflet-bar a, .leaflet-control-attribution { background: var(--surface) !important; color: var(--ink-2) !important; }
 .leaflet-control-attribution a { color: var(--link) !important; }
 .vlist { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; max-height: min(72vh, 720px); overflow: auto; }
-.vlist-head { position: sticky; top: 0; background: var(--surface); padding: .55rem .8rem; border-bottom: 1px solid var(--border); font-size: .86rem; color: var(--ink-2); z-index: 1; }
+.vlist-head { position: sticky; top: 0; background: var(--surface); padding: .55rem .8rem; border-bottom: 1px solid var(--border); font-size: .86rem; color: var(--ink-2); z-index: 1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .6rem; }
+.vlist-head label { display: inline-flex; align-items: center; gap: .35rem; }
+.vlist-head select { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: .18rem .4rem; min-height: 1.8rem; }
 .vlist a.row { display: grid; grid-template-columns: 14px 1fr auto; gap: .5rem; align-items: baseline; padding: .42rem .8rem; border-bottom: 1px solid var(--grid); text-decoration: none; color: inherit; }
 .vlist a.row:hover, .vlist a.row:focus-visible { background: var(--surface-2); }
 .vlist .name { font-weight: 600; }

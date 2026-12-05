@@ -2,7 +2,7 @@
 // significant class of its episodes (archive and live) in the chosen period; a list beside it.
 
 import {
-  CLASSES, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
+  CLASSES, LANG, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
 } from "./common.js";
 import { loadAreas, areaName, areaAlt, lastDay, screenedText } from "./data.js";
 
@@ -14,9 +14,23 @@ const WEST = -35;
 const RADIUS = [7.5, 7, 6.5, 5.5, 5.5, 4.5, 4, 4.5];
 const MAP_CLASSES = CLASSES.filter((c) => c !== "nonvolcanic");
 const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
+
+// Orders of the list. "recent" puts first the areas whose latest episode of the shown classes ended
+// last, so that what the monitor found in its latest runs comes to the top.
+const rankOf = (r) => (r.s.top < 0 ? 99 : r.s.top);
+const byLast = (x, y) => (y.s.last > x.s.last ? 1 : y.s.last < x.s.last ? -1 : 0);
+const byName = (x, y) => areaName(x.a).localeCompare(areaName(y.a), LANG);
+const SORTS = {
+  class: (x, y) => rankOf(x) - rankOf(y) || byLast(x, y) || byName(x, y),
+  recent: (x, y) => byLast(x, y) || rankOf(x) - rankOf(y) || byName(x, y),
+  name: (x, y) => byName(x, y) || x.a.id.localeCompare(y.a.id),
+};
+const askedSort = new URLSearchParams(location.search).get("sort");
+
 const state = {
   period: "all", search: "", shown: new Set(MAP_CLASSES.filter((c) => c !== "unreviewed")),
   status: new Set(["monitored", "screened", "not_monitored", "archive"]),
+  sort: Object.hasOwn(SORTS, askedSort) ? askedSort : "class",
 };
 let data, map, markers = [], landLayers = [], polyLayer = null, aoi = null, last = "";
 
@@ -140,10 +154,11 @@ function drawList() {
   let rows = data.areas.filter((a) => state.status.has(statusOf(a))).map((a) => ({ a, s: summarise(a) })).filter(({ a }) => matches(a));
   const withEpisodes = rows.filter((r) => r.s.n);
   if (!q) rows = withEpisodes;
-  rows.sort((x, y) => (x.s.top < 0 ? 99 : x.s.top) - (y.s.top < 0 ? 99 : y.s.top) || (y.s.last > x.s.last ? 1 : y.s.last < x.s.last ? -1 : 0)
-    || areaName(x.a).localeCompare(areaName(y.a)));
-  box.append(el("div", { class: "vlist-head", text: t("map.list.head", { n: withEpisodes.length, total: data.areas.length }) }));
+  rows.sort(SORTS[state.sort]);
+  document.getElementById("list-count").textContent = t("map.list.head", { n: withEpisodes.length, total: data.areas.length });
   if (!rows.length) box.append(el("p", { class: "notice", style: "padding:.6rem .8rem", text: t("map.list.empty") }));
+  // Sorted by date, the day of the latest episode decides the order, so it is shown in full.
+  const when = (day) => (state.sort === "recent" ? day : day.slice(0, 7));
   for (const { a, s } of rows.slice(0, 400)) {
     const cls = s.top >= 0 ? CLASSES[s.top] : null;
     const alt = areaAlt(a);
@@ -153,7 +168,7 @@ function drawList() {
         el("span", { class: "name", text: areaName(a) }), alt ? el("span", { class: "meta", text: " " + alt }) : null,
         el("div", { class: "meta", text: [statusText(a), a.country ? countryName(a.country) : "",
           s.n ? `${classLabel(cls, true)} · ${s.n === 1 ? t("map.count.episode1") : t("map.count.episodes", { n: s.n })}` : ""].filter(Boolean).join(" · ") })),
-      el("span", { class: "when", text: s.last ? s.last.slice(0, 7) : "" })));
+      el("span", { class: "when", text: s.last ? when(s.last) : "" })));
   }
 }
 
@@ -202,6 +217,17 @@ async function main() {
     redraw();
   });
   document.getElementById("search").addEventListener("input", (e) => { state.search = e.target.value; drawMarkers(); drawList(); });
+  const sort = document.getElementById("sort");
+  sort.value = state.sort;
+  sort.addEventListener("change", () => {
+    state.sort = sort.value;
+    // Kept in the address, so that a bookmark opens the list in the same order.
+    const params = new URLSearchParams(location.search);
+    if (state.sort === "class") params.delete("sort"); else params.set("sort", state.sort);
+    const qs = params.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    drawList();
+  });
   onLang(redraw);
   onTheme(() => { drawLand(land); drawPolygons(); drawMarkers(); });
 }
