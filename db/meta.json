@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-02T13:08Z",
+ "generated": "2026-12-05T01:44Z",
  "image_base": "https://gis.ikgm.net/submvolc",
  "aoi": {
   "version": "v3",
-  "source_sha256": "31df098eb1c8",
+  "source_sha256": "2b83b4167ae3",
   "areas": 753,
   "tiers": {
    "1": 57,
