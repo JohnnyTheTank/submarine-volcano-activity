@@ -1352,6 +1352,8 @@
    "lon": 143.2176,
    "lowres": false,
    "name": "",
+   "note_en": "The nearly round blue area that fills this zone is a shoal; it had been taken for discoloured water (the author, 2026-12-05). On the same day the polygon was enlarged 1.3 times about its centre to take in the whole shoal.",
+   "note_ja": "区域をほぼ埋める丸い青い領域は浅瀬で、変色水と判定されていました (作者、2026-12-05)。同じ日に、浅瀬全体が入るよう区域を中心から 1.3 倍に広げました。",
    "period_end": "2026-11-30",
    "period_start": "2025-12-01",
    "review": "claude-sonnet-5-5",
