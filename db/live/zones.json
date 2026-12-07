@@ -6,7 +6,7 @@
   "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
   "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
  },
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "zones": {
   "94s01": {
    "baseline_class": "quiet",
@@ -72,6 +72,8 @@
    "lon": 145.8291,
    "lowres": false,
    "name": "Almagan",
+   "note_en": "From the pass of 2024-10-03 00:52 UTC (Sentinel-2) on, discoloured water seems to come out at various places along the coast. This may reflect a long-term rise in volcanic activity (the author, 2026-12-07).",
+   "note_ja": "2024-10-03 00:52 (UTC、Sentinel-2) の通過から、海岸線のさまざまな箇所から変色海水が出るようになったようです。長期的な火山活動の高まりを反映したものかもしれません (作者、2026-12-07)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -10946,6 +10948,8 @@
    "lon": 147.8895,
    "lowres": false,
    "name": "Titan Ridge",
+   "note_en": "The last discoloured water that the detection picked up correctly is on the pass of 2026-09-17 00:37 UTC (Sentinel-2). On the next pass, 2026-09-24 00:18 (Landsat 8), the detection missed it, but by eye a faint band of discoloured water can be seen stretching south-west from the upper left of the zone's yellow outline. No discoloured water can be seen on the images after that, as of 2026-12-07 (the author, 2026-12-07).",
+   "note_ja": "正常に検知された最後の変色水は 2026-09-17 00:37 (UTC、Sentinel-2) の通過です。次の 2026-09-24 00:18 (Landsat 8) の通過では検知に失敗していますが、目視では区域の黄色い輪郭の左上から南西へ薄く変色水が伸びているのが確認できます。現時点 (2026-12-07) で、それ以降の画像には変色水は見えません (作者、2026-12-07)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
