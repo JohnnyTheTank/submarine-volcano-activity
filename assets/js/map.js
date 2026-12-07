@@ -15,8 +15,8 @@ const RADIUS = [7.5, 7, 6.5, 5.5, 5.5, 4.5, 4, 4.5];
 const MAP_CLASSES = CLASSES.filter((c) => c !== "nonvolcanic");
 const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
 
-// Orders of the list. "recent" puts first the areas whose latest episode of the shown classes ended
-// last, so that what the monitor found in its latest runs comes to the top.
+// Orders of the list. "recent" (the default) puts first the areas whose latest episode of the shown
+// classes ended last, so that what the monitor found in its latest runs comes to the top.
 const rankOf = (r) => (r.s.top < 0 ? 99 : r.s.top);
 const byLast = (x, y) => (y.s.last > x.s.last ? 1 : y.s.last < x.s.last ? -1 : 0);
 const byName = (x, y) => areaName(x.a).localeCompare(areaName(y.a), LANG);
@@ -25,12 +25,13 @@ const SORTS = {
   recent: (x, y) => byLast(x, y) || rankOf(x) - rankOf(y) || byName(x, y),
   name: (x, y) => byName(x, y) || x.a.id.localeCompare(y.a.id),
 };
+const DEFAULT_SORT = "recent";
 const askedSort = new URLSearchParams(location.search).get("sort");
 
 const state = {
   period: "all", search: "", shown: new Set(MAP_CLASSES.filter((c) => c !== "unreviewed")),
   status: new Set(["monitored", "screened", "not_monitored", "archive"]),
-  sort: Object.hasOwn(SORTS, askedSort) ? askedSort : "class",
+  sort: Object.hasOwn(SORTS, askedSort) ? askedSort : DEFAULT_SORT,
 };
 let data, map, markers = [], landLayers = [], polyLayer = null, aoi = null, last = "";
 
@@ -223,7 +224,7 @@ async function main() {
     state.sort = sort.value;
     // Kept in the address, so that a bookmark opens the list in the same order.
     const params = new URLSearchParams(location.search);
-    if (state.sort === "class") params.delete("sort"); else params.set("sort", state.sort);
+    if (state.sort === DEFAULT_SORT) params.delete("sort"); else params.set("sort", state.sort);
     const qs = params.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
     drawList();
