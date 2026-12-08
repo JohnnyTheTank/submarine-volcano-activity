@@ -6,7 +6,7 @@
   "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
   "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "zones": {
   "94s01": {
    "baseline_class": "quiet",
@@ -11524,9 +11524,9 @@
    "check": "scheduled",
    "lat": -22.839,
    "lon": -176.4182,
-   "lowres": true,
+   "lowres": false,
    "name": "Volcano 8 (Pelorus Reef)",
-   "sensors": "landsat",
+   "sensors": "s2+landsat",
    "tier": 1
   },
   "volcano-a": {
