@@ -107,6 +107,7 @@ The status carries the day of the author's review; passes added to an episode af
 The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after.
 From 10 December 2026 the same model also judges the days of the low-resolution lane that the screening ranks L2 or L3, from all passes of the day, geostationary images of the same day and earlier clear passes.
 The days of that lane from 11 August to 9 December 2026 were judged afterwards by Claude Sonnet 5.5 (Anthropic) with the same instructions and the same pictures; on the 89 of those days that both models judged, they agreed on 87 about whether a volcanic phenomenon was present.
+A low-resolution verdict concerns the volcano at the centre of the zone: a plume, ash, pumice or discoloured water that comes from another volcano is recorded as not volcanic, with the cause "activity of a neighbouring volcano" (the author's decision of 9 December 2026). The past days judged volcanic were judged again under this rule, and the 16 that it changed were replaced.
 Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away.
 The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.
 
