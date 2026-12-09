@@ -66,6 +66,7 @@ export const STRINGS = {
     "cause.ship_wake": "ship wake",
     "cause.sensor_artifact": "artefact of the sensor or product",
     "cause.neighbour_eruption": "eruption of a neighbouring volcano",
+    "cause.neighbour_volcano": "activity of a neighbouring volcano",
     "cause.persistent": "usual feature of the place",
     "cause.other": "other",
 
@@ -393,6 +394,7 @@ export const STRINGS = {
     "cause.ship_wake": "航跡",
     "cause.sensor_artifact": "センサーや製品による見かけ",
     "cause.neighbour_eruption": "隣の火山の噴火",
+    "cause.neighbour_volcano": "隣の火山の活動",
     "cause.persistent": "その場所のいつもの姿",
     "cause.other": "その他",
 

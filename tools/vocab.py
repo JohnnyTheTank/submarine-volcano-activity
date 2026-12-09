@@ -17,7 +17,7 @@ PHENOMENA = {
 
 CAUSES = [
     "cloud", "cloud_shadow", "sun_glint", "reef_or_shoal", "land_or_surf", "land_or_ice", "bloom",
-    "sediment_plume", "ship_wake", "sensor_artifact", "neighbour_eruption", "persistent", "other",
+    "sediment_plume", "ship_wake", "sensor_artifact", "neighbour_eruption", "neighbour_volcano", "persistent", "other",
 ]
 
 DEPTH_CLASS = {
