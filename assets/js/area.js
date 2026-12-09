@@ -524,7 +524,7 @@ function renderZones() {
   simpleTable($("zones"), ["v.zones.id", "v.zones.name", "a.zones.part", "v.zones.kind", "v.zones.centre", "v.zones.radius", "v.zones.sensors"].map((k) => t(k)),
     zones.map((z) => [z.zone_id, z.name, t("part." + z.part), z.tier === "lowres" ? t("tier.lowres") : z.kind, fmtLatLon(z.lat, z.lon),
       z.radius_km ? `${z.radius_km} km` : "–",
-      z.tier === "lowres" ? (z.part === "live" ? "VIIRS" : "OLCI, VIIRS") : (z.sensors ? t("coverage." + (z.sensors === "s2" ? "s2" : z.sensors.includes("s2") ? "s2+landsat" : z.sensors === "landsat" ? "landsat" : "lowres_only")) : "")]));
+      z.tier === "lowres" ? "OLCI, VIIRS" : (z.sensors ? t("coverage." + (z.sensors === "s2" ? "s2" : z.sensors.includes("s2") ? "s2+landsat" : z.sensors === "landsat" ? "landsat" : "lowres_only")) : "")]));
   const gvp = periods.filter((k) => k.source);
   $("known-title").hidden = $("known-wrap").hidden = !gvp.length;
   if (gvp.length) {

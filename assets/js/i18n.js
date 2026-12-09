@@ -12,6 +12,8 @@ export const STRINGS = {
     "nav.theme": "Theme",
     "footer.text": "Satellite record of shallow submarine volcanoes, screened by rule and reviewed with AI assistance. Not an official volcano warning.",
     "footer.updated": "Data to {last}; built {built}.",
+    "site.beta": "Beta",
+    "footer.beta": "This site is a beta and changes often: its pages, data files and classes may change without notice.",
     "loading": "Loading…",
     "error.load": "The data could not be loaded.",
 
@@ -337,6 +339,8 @@ export const STRINGS = {
     "nav.theme": "配色",
     "footer.text": "浅い海底火山の衛星画像による記録です。規則でふるい分け、AI の助けを借りて判定しています。公的な火山情報ではありません。",
     "footer.updated": "データは {last} まで。作成 {built}。",
+    "site.beta": "ベータ版",
+    "footer.beta": "このサイトはベータ版で、頻繁に変更しています。ページ、データファイル、区分は予告なく変わることがあります。",
     "loading": "読み込み中…",
     "error.load": "データを読み込めませんでした。",
 

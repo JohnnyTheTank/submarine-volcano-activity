@@ -20,6 +20,7 @@
 これは火山の警報ではなく、公的な火山情報でもありません。
 判定には AI (Anthropic の Claude) を使っており、大半の記録は人が確かめていません。
 下の「限界」の節を読んだうえで使ってください。
+このサイトはベータ版で、頻繁に変更しています。ページ、データファイル、区分は予告なく変わることがあります。
 
 ## 対象と監視区域
 
@@ -49,7 +50,7 @@ Tier 3 と 4 の区域は監視していません。2026 年 12 月に、2025 �
 | 高解像度 | Sentinel-2 (L2A)、Landsat 8 と 9 (Collection 2 Level-2) | ふるい分けは 20〜80 m。大半の通過は 40 m、Landsat の大半は 60 m | 2013 年 4 月から |
 | 低解像度 | Sentinel-3 OLCI、NASA GIBS の VIIRS の毎日の画像。候補の確認には MODIS も使う | OLCI は 300 m。VIIRS の画像は 250 m の格子で配信されている | 2017 年 11 月から |
 
-現行の監視は、同じ Sentinel-2 と Landsat の製品を Google Earth Engine 上で 20 m (Sentinel-2。広い区域は 40 m) と 30 m (Landsat) で読み、Landsat はすべての通過を読みます。低解像度の系統は VIIRS の毎日の画像だけを使います。
+現行の監視は、同じ Sentinel-2 と Landsat の製品を Google Earth Engine 上で 20 m (Sentinel-2。広い区域は 40 m) と 30 m (Landsat) で読み、Landsat はすべての通過を読みます。低解像度の系統は、監視しているすべての区域を毎日読みます。読むのは NASA GIBS の VIIRS の画像 (NOAA-20 と NOAA-21) と、Sentinel-3 OLCI の水の反射率です。OLCI は EUMETSAT の準リアルタイムの配信から通過の約 2 時間後に読み、そこに届かないときは Planetary Computer の版 (数日遅れ) で代えます。2026 年 12 月 9 日までは、VIIRS の画像だけを、Sentinel-2 が撮らない区域についてだけ読んでいました。
 
 ## ふるい分け
 
@@ -184,7 +185,7 @@ Tier 3 と 4 の区域を 1 年分調べたときの候補は、同じ図をも�
 
 ## 出典
 
-- Sentinel-2 と Sentinel-3 は、Copernicus Sentinel のデータ (2015〜2026 年) を加工したものです。Element 84 の Earth Search、Microsoft の Planetary Computer、Google Cloud が公開している Sentinel-2 の写しから取得しました。
+- Sentinel-2 と Sentinel-3 は、Copernicus Sentinel のデータ (2015〜2026 年) を加工したものです。Element 84 の Earth Search、Microsoft の Planetary Computer、Google Cloud が公開している Sentinel-2 の写し、EUMETSAT の Data Store (2026 年 12 月からの Sentinel-3 OLCI) から取得しました。
 - Landsat 8 と 9 は米国地質調査所 (USGS) のデータで、Planetary Computer から取得しました。
 - VIIRS と MODIS の画像は NASA の Global Imagery Browse Services (GIBS) から取得しました。
 - 噴火期間と火山番号は、スミソニアンの Global Volcanism Program の Volcanoes of the World によります (2026 年 11 月 11 日に取得)。

@@ -18,6 +18,7 @@ The archive's other passes stay, among them most Sentinel-2 passes of 2015 to 20
 This is not a volcano warning and not official volcano information.
 The reviews were made with the help of AI (Claude, by Anthropic), and most records have not been checked by a person.
 Please read the section "Limits" below before you use the data.
+The site is a beta and changes often: its pages, data files and classes may change without notice.
 
 ## Targets and monitoring zones
 
@@ -47,7 +48,11 @@ The rules are given with the table `crosswalk.csv` in `docs/DATA.md`.
 | High resolution | Sentinel-2 (L2A), Landsat 8 and 9 (Collection 2 Level-2) | screened at 20 to 80 m: most passes at 40 m, most Landsat passes at 60 m | from April 2013 |
 | Low resolution | Sentinel-3 OLCI; daily VIIRS images of NASA GIBS; MODIS is also used to check candidates | 300 m (OLCI); the VIIRS images are served on a 250 m grid | from November 2017 |
 
-The current monitor reads the same Sentinel-2 and Landsat products on Google Earth Engine, at 20 m (Sentinel-2; 40 m for large areas) and 30 m (Landsat), every Landsat pass included; its low-resolution lane uses the daily VIIRS images only.
+The current monitor reads the same Sentinel-2 and Landsat products on Google Earth Engine, at 20 m (Sentinel-2; 40 m for large areas) and 30 m (Landsat), every Landsat pass included. Its low-resolution lane reads every area it watches each day: the
+VIIRS images of NASA GIBS (NOAA-20 and NOAA-21) and the Sentinel-3 OLCI water reflectance, from
+EUMETSAT's near-real-time service about two hours after the pass (from the Planetary Computer, a few
+days later, when that service cannot be reached). Until 9 December 2026 it read the VIIRS images
+only, and only for the areas that Sentinel-2 does not image.
 
 ## Screening
 
@@ -181,7 +186,7 @@ The address is `https://gis.ikgm.net/submvolc/ql/<zone>/<zone>_<time>_<satellite
 
 ## Sources
 
-- Sentinel-2 and Sentinel-3: contains modified Copernicus Sentinel data (2015 to 2026), obtained from Element 84's Earth Search, Microsoft's Planetary Computer and Google Cloud's public copy of the Sentinel-2 products.
+- Sentinel-2 and Sentinel-3: contains modified Copernicus Sentinel data (2015 to 2026), obtained from Element 84's Earth Search, Microsoft's Planetary Computer, Google Cloud's public copy of the Sentinel-2 products and EUMETSAT's Data Store (Sentinel-3 OLCI from December 2026).
 - Landsat 8 and 9: data of the U.S. Geological Survey (USGS), obtained from the Planetary Computer.
 - VIIRS and MODIS images: NASA's Global Imagery Browse Services (GIBS).
 - Eruption periods and volcano numbers: Volcanoes of the World, Global Volcanism Program, Smithsonian Institution (retrieved on 11 November 2026).

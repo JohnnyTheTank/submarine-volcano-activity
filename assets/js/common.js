@@ -103,7 +103,7 @@ export function renderChrome(active) {
   const header = el("header", { class: "site-header" });
   const brand = el("a", { class: "brand", href: "index.html" });
   brand.innerHTML = ICON;
-  brand.append(el("span", { dataset: { i18n: "site.title" } }));
+  brand.append(el("span", { dataset: { i18n: "site.title" } }), el("span", { class: "beta", dataset: { i18n: "site.beta" } }));
   const nav = el("nav", { "aria-label": "Site" },
     ...[["map", "index.html"], ["episodes", "episodes.html"], ["about", "about.html"]].map(([key, href]) =>
       el("a", { href, "aria-current": key === active ? "page" : null, dataset: { i18n: `nav.${key}` } })));
@@ -121,7 +121,8 @@ export function renderChrome(active) {
   header.append(brand, nav, tools);
   document.body.prepend(header);
   const footer = el("footer", { class: "site-footer" },
-    el("div", { dataset: { i18n: "footer.text" } }), el("div", { id: "footer-updated" }));
+    el("div", { dataset: { i18n: "footer.text" } }), el("div", { dataset: { i18n: "footer.beta" } }),
+    el("div", { id: "footer-updated" }));
   document.body.append(footer);
   applyI18n(document);
   Promise.all([loadJSON(DB + "meta.json"), loadJSON(DB + "live/meta.json").catch(() => null)]).then(([meta, live]) => {
