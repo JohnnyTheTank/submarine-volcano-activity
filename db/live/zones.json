@@ -6,7 +6,7 @@
   "shinjima": "Kagoshima Bay beside the city: 3 candidates in 4 clear passes",
   "wakamiko": "Kagoshima Bay (Aira caldera) beside the city; JMA watches it"
  },
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "zones": {
   "94s01": {
    "baseline_class": "quiet",
@@ -30,7 +30,7 @@
    "check": "scheduled",
    "lat": -59.7062,
    "lon": -27.8599,
-   "lowres": false,
+   "lowres": true,
    "name": "Adventure Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -40,7 +40,7 @@
    "check": "scheduled",
    "lat": 18.7697,
    "lon": 145.667,
-   "lowres": false,
+   "lowres": true,
    "name": "Agrigan",
    "sensors": "s2+landsat",
    "tier": 2
@@ -50,7 +50,7 @@
    "check": "scheduled",
    "lat": 20.4323,
    "lon": 145.025,
-   "lowres": false,
+   "lowres": true,
    "name": "Ahyi",
    "sensors": "s2+landsat",
    "tier": 1
@@ -60,7 +60,7 @@
    "check": "scheduled",
    "lat": 34.8072,
    "lon": 139.1894,
-   "lowres": false,
+   "lowres": true,
    "name": "Akazawa Knoll",
    "sensors": "s2+landsat",
    "tier": 2
@@ -70,7 +70,7 @@
    "check": "scheduled",
    "lat": 17.5977,
    "lon": 145.8291,
-   "lowres": false,
+   "lowres": true,
    "name": "Almagan",
    "note_en": "From the pass of 2024-10-03 00:52 UTC (Sentinel-2) on, discoloured water seems to come out at various places along the coast. This may reflect a long-term rise in volcanic activity (the author, 2026-12-07).",
    "note_ja": "2024-10-03 00:52 (UTC、Sentinel-2) の通過から、海岸線のさまざまな箇所から変色海水が出るようになったようです。長期的な火山活動の高まりを反映したものかもしれません (作者、2026-12-07)。",
@@ -82,7 +82,7 @@
    "check": "scheduled",
    "lat": 16.3524,
    "lon": 145.6782,
-   "lowres": false,
+   "lowres": true,
    "name": "Anatahan",
    "sensors": "s2+landsat",
    "tier": 2
@@ -126,7 +126,7 @@
    "check": "scheduled",
    "lat": 19.6844,
    "lon": 145.3981,
-   "lowres": false,
+   "lowres": true,
    "name": "Asuncion",
    "sensors": "s2+landsat",
    "tier": 2
@@ -221,7 +221,7 @@
    "check": "scheduled",
    "lat": -4.5153,
    "lon": 129.9006,
-   "lowres": false,
+   "lowres": true,
    "name": "Banda Besar Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -231,7 +231,7 @@
    "check": "scheduled",
    "lat": 3.1465,
    "lon": 125.4452,
-   "lowres": false,
+   "lowres": true,
    "name": "Banua Wuhu",
    "sensors": "s2+landsat",
    "tier": 1
@@ -258,7 +258,7 @@
    "check": "scheduled",
    "lat": 31.8882,
    "lon": 139.9155,
-   "lowres": false,
+   "lowres": true,
    "name": "Bayonnaise Rocks",
    "sensors": "s2+landsat",
    "tier": 1
@@ -268,7 +268,7 @@
    "check": "scheduled",
    "lat": 53.9336,
    "lon": -168.0379,
-   "lowres": false,
+   "lowres": true,
    "name": "Bogoslof",
    "sensors": "s2+landsat",
    "tier": 1
@@ -314,7 +314,7 @@
    "check": "scheduled",
    "lat": -37.6812,
    "lon": 177.1253,
-   "lowres": false,
+   "lowres": true,
    "name": "Calypso Vent Field",
    "sensors": "s2+landsat",
    "tier": 2
@@ -375,7 +375,7 @@
    "check": "scheduled",
    "lat": 48.9849,
    "lon": 153.4854,
-   "lowres": false,
+   "lowres": true,
    "name": "Chirinkotan",
    "sensors": "s2+landsat",
    "tier": 2
@@ -453,7 +453,7 @@
    "check": "scheduled",
    "lat": -15.6195,
    "lon": -173.6231,
-   "lowres": false,
+   "lowres": true,
    "name": "Curacoa",
    "note_en": "The nearly circular blue area that is always visible here is a shoal. It lay on the east side of the old polygon, partly outside it; on 2026-12-05 the polygon was moved so that the shoal lies at its centre. The passes rated 'likely' from 2019 on all picked up the blue of this shoal; nothing unusual was seen (the author, 2026-12-05).",
    "note_ja": "ここにいつも見えるほぼ円形の青い領域は浅瀬です。旧ポリゴンの東 (右) 側にあって一部がはみ出していたので、2026-12-05 に浅瀬が中心になるようにポリゴンを移しました。2019 年以降に「可能性が高い」とされた通過は、どれもこの浅瀬の青色を拾ったもので、異常は見られません (作者、2026-12-05)。",
@@ -465,7 +465,7 @@
    "check": "scheduled",
    "lat": -15.5441,
    "lon": -173.6976,
-   "lowres": false,
+   "lowres": true,
    "name": "Curacoa Caldera",
    "sensors": "s2+landsat",
    "tier": 1
@@ -475,7 +475,7 @@
    "check": "scheduled",
    "lat": -30.5471,
    "lon": -178.5557,
-   "lowres": false,
+   "lowres": true,
    "name": "Curtis",
    "sensors": "s2+landsat",
    "tier": 1
@@ -485,7 +485,7 @@
    "check": "scheduled",
    "lat": 28.4663,
    "lon": 128.7705,
-   "lowres": false,
+   "lowres": true,
    "name": "Daiichi-Amami Knoll",
    "sensors": "s2+landsat",
    "tier": 2
@@ -811,7 +811,7 @@
    "check": "scheduled",
    "lat": -5.0508,
    "lon": 150.0977,
-   "lowres": false,
+   "lowres": true,
    "name": "Dakataua",
    "sensors": "s2+landsat",
    "tier": 2
@@ -821,7 +821,7 @@
    "check": "scheduled",
    "lat": -62.9585,
    "lon": -60.6356,
-   "lowres": false,
+   "lowres": true,
    "name": "Deception Island",
    "sensors": "s2+landsat",
    "tier": 1
@@ -831,7 +831,7 @@
    "check": "scheduled",
    "lat": -29.2708,
    "lon": -177.964,
-   "lowres": false,
+   "lowres": true,
    "name": "Denham Caldera",
    "sensors": "s2+landsat",
    "tier": 1
@@ -841,7 +841,7 @@
    "check": "scheduled",
    "lat": 19.0785,
    "lon": 122.2085,
-   "lowres": false,
+   "lowres": true,
    "name": "Didicas",
    "sensors": "s2+landsat",
    "tier": 1
@@ -870,7 +870,7 @@
    "check": "scheduled",
    "lat": 38.2237,
    "lon": -26.5918,
-   "lowres": false,
+   "lowres": true,
    "name": "Don Joao de Castro Bank",
    "sensors": "s2+landsat",
    "tier": 2
@@ -880,7 +880,7 @@
    "check": "scheduled",
    "lat": -59.4346,
    "lon": -27.2888,
-   "lowres": false,
+   "lowres": true,
    "name": "Douglas Strait Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -890,7 +890,7 @@
    "check": "scheduled",
    "lat": 27.686,
    "lon": 140.8117,
-   "lowres": false,
+   "lowres": true,
    "name": "Doyo Seamount",
    "sensors": "s2+landsat",
    "tier": 2
@@ -917,7 +917,7 @@
    "check": "scheduled",
    "lat": 15.9326,
    "lon": 145.6749,
-   "lowres": false,
+   "lowres": true,
    "name": "East Diamante",
    "sensors": "s2+landsat",
    "tier": 2
@@ -978,7 +978,7 @@
    "check": "scheduled",
    "lat": -16.7411,
    "lon": 168.3751,
-   "lowres": false,
+   "lowres": true,
    "name": "Epi Caldera",
    "sensors": "s2+landsat",
    "tier": 1
@@ -988,7 +988,7 @@
    "check": "scheduled",
    "lat": 14.9628,
    "lon": 145.2333,
-   "lowres": false,
+   "lowres": true,
    "name": "Esmeralda Bank",
    "sensors": "s2+landsat",
    "tier": 1
@@ -998,7 +998,7 @@
    "check": "scheduled",
    "lat": 20.5451,
    "lon": 144.8949,
-   "lowres": false,
+   "lowres": true,
    "name": "Farallon de Pajaros",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7015,7 +7015,7 @@
    "check": "scheduled",
    "lat": -20.3175,
    "lon": -175.4134,
-   "lowres": false,
+   "lowres": true,
    "name": "Fonuafo'ou",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7025,7 +7025,7 @@
    "check": "scheduled",
    "lat": -18.02,
    "lon": -174.3157,
-   "lowres": false,
+   "lowres": true,
    "name": "Fonualei",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7096,7 +7096,7 @@
    "check": "scheduled",
    "lat": 24.316,
    "lon": 141.4731,
-   "lowres": false,
+   "lowres": true,
    "name": "Fukutoku Volcanic Complex",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7174,7 +7174,7 @@
    "check": "scheduled",
    "lat": -20.9762,
    "lon": 170.3054,
-   "lowres": false,
+   "lowres": true,
    "name": "Gemini-Oscostar",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7218,7 +7218,7 @@
    "check": "scheduled",
    "lat": -30.0333,
    "lon": -178.708,
-   "lowres": false,
+   "lowres": true,
    "name": "Giggenbach",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7262,7 +7262,7 @@
    "check": "scheduled",
    "lat": 46.4907,
    "lon": 150.8802,
-   "lowres": false,
+   "lowres": true,
    "name": "Gorshkov Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7289,7 +7289,7 @@
    "check": "scheduled",
    "lat": 17.3029,
    "lon": 145.8401,
-   "lowres": false,
+   "lowres": true,
    "name": "Guguan",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7367,7 +7367,7 @@
    "check": "scheduled",
    "lat": -31.1083,
    "lon": -179.0353,
-   "lowres": false,
+   "lowres": true,
    "name": "Havre",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7479,7 +7479,7 @@
    "check": "scheduled",
    "lat": 32.4612,
    "lon": 139.9011,
-   "lowres": false,
+   "lowres": true,
    "name": "Higashi-Aogashima Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7489,7 +7489,7 @@
    "check": "scheduled",
    "lat": 26.1244,
    "lon": 141.1105,
-   "lowres": false,
+   "lowres": true,
    "name": "Higashi Kaitoku-Ba",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7606,7 +7606,7 @@
    "check": "scheduled",
    "lat": -18.9837,
    "lon": -174.7853,
-   "lowres": false,
+   "lowres": true,
    "name": "Home Reef",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7701,7 +7701,7 @@
    "check": "scheduled",
    "lat": -20.5596,
    "lon": -175.3855,
-   "lowres": false,
+   "lowres": true,
    "name": "Hunga Tonga-Hunga Ha'apai",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7711,7 +7711,7 @@
    "check": "scheduled",
    "lat": -22.3931,
    "lon": 172.0922,
-   "lowres": false,
+   "lowres": true,
    "name": "Hunter Island",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7840,7 +7840,7 @@
    "check": "scheduled",
    "lat": 27.8812,
    "lon": 128.225,
-   "lowres": false,
+   "lowres": true,
    "name": "Io-Torishima",
    "sensors": "s2+landsat",
    "tier": 1
@@ -7850,7 +7850,7 @@
    "check": "scheduled",
    "lat": 27.8685,
    "lon": 127.9649,
-   "lowres": false,
+   "lowres": true,
    "name": "Io-Torishima Bank",
    "sensors": "s2+landsat",
    "tier": 2
@@ -7860,7 +7860,7 @@
    "check": "scheduled",
    "lat": 24.781,
    "lon": 141.3191,
-   "lowres": false,
+   "lowres": true,
    "name": "Ioto",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8210,7 +8210,7 @@
    "check": "scheduled",
    "lat": 26.6965,
    "lon": 141.054,
-   "lowres": false,
+   "lowres": true,
    "name": "Kaikata Seamount East Peak",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8220,7 +8220,7 @@
    "check": "scheduled",
    "lat": 26.6684,
    "lon": 140.9309,
-   "lowres": false,
+   "lowres": true,
    "name": "Kaikata Seamount West Peak",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8230,7 +8230,7 @@
    "check": "scheduled",
    "lat": 18.9197,
    "lon": -155.2503,
-   "lowres": false,
+   "lowres": true,
    "name": "Kama'ehuakanaloa",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8325,7 +8325,7 @@
    "check": "scheduled",
    "lat": -19.6703,
    "lon": -175.0166,
-   "lowres": false,
+   "lowres": true,
    "name": "Kao",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8389,7 +8389,7 @@
    "check": "scheduled",
    "lat": -8.999,
    "lon": 157.9739,
-   "lowres": false,
+   "lowres": true,
    "name": "Kavachi",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8562,7 +8562,7 @@
    "check": "scheduled",
    "lat": 12.3016,
    "lon": -61.6349,
-   "lowres": false,
+   "lowres": true,
    "name": "Kick 'em Jenny",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8572,7 +8572,7 @@
    "check": "scheduled",
    "lat": 30.7506,
    "lon": 130.3886,
-   "lowres": false,
+   "lowres": true,
    "name": "Kikai Central Rise",
    "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
    "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
@@ -8584,7 +8584,7 @@
    "check": "scheduled",
    "lat": 30.7091,
    "lon": 130.2896,
-   "lowres": false,
+   "lowres": true,
    "name": "Kikai Western Highland",
    "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
    "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
@@ -8630,7 +8630,7 @@
    "check": "scheduled",
    "lat": 24.433,
    "lon": 141.422,
-   "lowres": false,
+   "lowres": true,
    "name": "Kita Fukutoku-tai",
    "note_en": "Kita-Fukutoku-tai is a seamount of its own, about 15 km north-north-west of Fukutoku-Oka-no-Ba. The eruption of 2021 was Fukutoku-Oka-no-Ba's, not Kita-Fukutoku-tai's (the author, 2026-12-02).",
    "note_ja": "北福徳堆は福徳岡ノ場の北北西約 15 km にある別の海山です。2021 年の噴火は福徳岡ノ場のもので、北福徳堆のものではありません (作者、2026-12-02)。",
@@ -8642,7 +8642,7 @@
    "check": "scheduled",
    "lat": 25.4442,
    "lon": 141.2383,
-   "lowres": false,
+   "lowres": true,
    "name": "Kita Ioto",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8669,7 +8669,7 @@
    "check": "scheduled",
    "lat": 29.2246,
    "lon": 129.3256,
-   "lowres": false,
+   "lowres": true,
    "name": "Kodakarajima",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8696,7 +8696,7 @@
    "check": "scheduled",
    "lat": -6.1161,
    "lon": 105.4099,
-   "lowres": false,
+   "lowres": true,
    "name": "Krakatau",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8825,7 +8825,7 @@
    "check": "scheduled",
    "lat": 33.3983,
    "lon": 139.6832,
-   "lowres": false,
+   "lowres": true,
    "name": "Kurose Hole",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8852,7 +8852,7 @@
    "check": "scheduled",
    "lat": -16.8295,
    "lon": 168.5229,
-   "lowres": false,
+   "lowres": true,
    "name": "Kuwae",
    "sensors": "s2+landsat",
    "tier": 1
@@ -8896,7 +8896,7 @@
    "check": "scheduled",
    "lat": -18.8042,
    "lon": -174.648,
-   "lowres": false,
+   "lowres": true,
    "name": "Late",
    "sensors": "s2+landsat",
    "tier": 2
@@ -8906,7 +8906,7 @@
    "check": "scheduled",
    "lat": -19.1694,
    "lon": -174.8533,
-   "lowres": false,
+   "lowres": true,
    "name": "Lateiki",
    "sensors": "s2+landsat",
    "tier": 1
@@ -9086,7 +9086,7 @@
    "check": "scheduled",
    "lat": -30.2073,
    "lon": -178.4782,
-   "lowres": false,
+   "lowres": true,
    "name": "Macauley",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9113,7 +9113,7 @@
    "check": "scheduled",
    "lat": -22.3368,
    "lon": 171.3519,
-   "lowres": false,
+   "lowres": true,
    "name": "Matthew Island",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9123,7 +9123,7 @@
    "check": "scheduled",
    "lat": 20.0224,
    "lon": 145.2216,
-   "lowres": false,
+   "lowres": true,
    "name": "Maug Islands",
    "sensors": "s2+landsat",
    "tier": 1
@@ -9228,7 +9228,7 @@
    "check": "scheduled",
    "lat": 24.2294,
    "lon": 141.4634,
-   "lowres": false,
+   "lowres": true,
    "name": "Minami Ioto",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9352,7 +9352,7 @@
    "check": "scheduled",
    "lat": 32.1067,
    "lon": 139.8482,
-   "lowres": false,
+   "lowres": true,
    "name": "Myojin Knoll Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9362,7 +9362,7 @@
    "check": "scheduled",
    "lat": 31.8891,
    "lon": 139.9871,
-   "lowres": false,
+   "lowres": true,
    "name": "Myojin-sho Caldera",
    "sensors": "s2+landsat",
    "tier": 1
@@ -9372,7 +9372,7 @@
    "check": "scheduled",
    "lat": -4.518,
    "lon": 129.8853,
-   "lowres": false,
+   "lowres": true,
    "name": "Naira Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9581,7 +9581,7 @@
    "check": "scheduled",
    "lat": 34.8441,
    "lon": 139.2649,
-   "lowres": false,
+   "lowres": true,
    "name": "Nishi-Chigasaki Knoll",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9625,7 +9625,7 @@
    "check": "scheduled",
    "lat": 26.0684,
    "lon": 140.9343,
-   "lowres": false,
+   "lowres": true,
    "name": "Nishi Kaitoku-Ba",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9686,7 +9686,7 @@
    "check": "scheduled",
    "lat": 27.2453,
    "lon": 140.8804,
-   "lowres": false,
+   "lowres": true,
    "name": "Nishinoshima",
    "sensors": "s2+landsat",
    "tier": 1
@@ -9696,7 +9696,7 @@
    "check": "scheduled",
    "lat": -15.6067,
    "lon": -175.6395,
-   "lowres": false,
+   "lowres": true,
    "name": "Niuafo'ou",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9869,7 +9869,7 @@
    "check": "scheduled",
    "lat": 34.5435,
    "lon": 139.4409,
-   "lowres": false,
+   "lowres": true,
    "name": "Omurodashi",
    "sensors": "s2+landsat",
    "tier": 2
@@ -9930,7 +9930,7 @@
    "check": "scheduled",
    "lat": 41.5096,
    "lon": 139.3579,
-   "lowres": false,
+   "lowres": true,
    "name": "Oshima Oshima",
    "sensors": "s2+landsat",
    "tier": 2
@@ -10025,7 +10025,7 @@
    "check": "scheduled",
    "lat": -55.941,
    "lon": -28.1065,
-   "lowres": false,
+   "lowres": true,
    "name": "Protector Shoal",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10120,7 +10120,7 @@
    "check": "scheduled",
    "lat": -59.4294,
    "lon": -27.0631,
-   "lowres": false,
+   "lowres": true,
    "name": "Resolution Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -10147,7 +10147,7 @@
    "check": "scheduled",
    "lat": -5.5215,
    "lon": 148.1143,
-   "lowres": false,
+   "lowres": true,
    "name": "Ritter Island",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10191,7 +10191,7 @@
    "check": "scheduled",
    "lat": 15.6061,
    "lon": 145.5746,
-   "lowres": false,
+   "lowres": true,
    "name": "Ruby",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10493,7 +10493,7 @@
    "check": "scheduled",
    "lat": 30.7987,
    "lon": 130.3422,
-   "lowres": false,
+   "lowres": true,
    "name": "Showa Ioto (Kikai)",
    "note_en": "The persistent discoloured water of Satsuma-Iojima often drifts into this zone and raises alerts (the author, 2026-12-02).",
    "note_ja": "薩摩硫黄島の恒常的な変色水がこの区域にたなびいて入り込み、警戒になることがよくあります (作者、2026-12-02)。",
@@ -10624,7 +10624,7 @@
    "check": "scheduled",
    "lat": 29.7865,
    "lon": 140.3419,
-   "lowres": false,
+   "lowres": true,
    "name": "Soufugan",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10651,7 +10651,7 @@
    "check": "scheduled",
    "lat": 16.5942,
    "lon": 145.7819,
-   "lowres": false,
+   "lowres": true,
    "name": "South Sarigan",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10712,7 +10712,7 @@
    "check": "scheduled",
    "lat": 31.471,
    "lon": 140.0481,
-   "lowres": false,
+   "lowres": true,
    "name": "Sumisu",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10739,7 +10739,7 @@
    "check": "scheduled",
    "lat": 20.1448,
    "lon": 145.0976,
-   "lowres": false,
+   "lowres": true,
    "name": "Supply Reef",
    "sensors": "s2+landsat",
    "tier": 1
@@ -10885,7 +10885,7 @@
    "check": "scheduled",
    "lat": -4.1173,
    "lon": 152.212,
-   "lowres": false,
+   "lowres": true,
    "name": "Tavui",
    "sensors": "s2+landsat",
    "tier": 2
@@ -10946,7 +10946,7 @@
    "check": "scheduled",
    "lat": -3.1355,
    "lon": 147.8895,
-   "lowres": false,
+   "lowres": true,
    "name": "Titan Ridge",
    "note_en": "The last discoloured water that the detection picked up correctly is on the pass of 2026-09-17 00:37 UTC (Sentinel-2). On the next pass, 2026-09-24 00:18 (Landsat 8), the detection missed it, but by eye a faint band of discoloured water can be seen stretching south-west from the upper left of the zone's yellow outline. No discoloured water can be seen on the images after that, as of 2026-12-07 (the author, 2026-12-07).",
    "note_ja": "正常に検知された最後の変色水は 2026-09-17 00:37 (UTC、Sentinel-2) の通過です。次の 2026-09-24 00:18 (Landsat 8) の通過では検知に失敗していますが、目視では区域の黄色い輪郭の左上から南西へ薄く変色水が伸びているのが確認できます。現時点 (2026-12-07) で、それ以降の画像には変色水は見えません (作者、2026-12-07)。",
@@ -10958,7 +10958,7 @@
    "check": "scheduled",
    "lat": -19.7539,
    "lon": -175.0664,
-   "lowres": false,
+   "lowres": true,
    "name": "Tofua",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11036,7 +11036,7 @@
    "check": "scheduled",
    "lat": -21.34,
    "lon": -175.6514,
-   "lowres": false,
+   "lowres": true,
    "name": "Tofua Arc at 21.3 deg S",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11182,7 +11182,7 @@
    "check": "scheduled",
    "lat": -21.2927,
    "lon": -175.6968,
-   "lowres": false,
+   "lowres": true,
    "name": "Tonga Arc 21.30S",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11243,7 +11243,7 @@
    "check": "scheduled",
    "lat": 30.5372,
    "lon": 140.2893,
-   "lowres": false,
+   "lowres": true,
    "name": "Torishima",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11253,7 +11253,7 @@
    "check": "scheduled",
    "lat": 34.566,
    "lon": 139.2487,
-   "lowres": false,
+   "lowres": true,
    "name": "Toshima Hole",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11365,7 +11365,7 @@
    "check": "scheduled",
    "lat": 47.1293,
    "lon": 152.2342,
-   "lowres": false,
+   "lowres": true,
    "name": "Uratman Caldera",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11392,7 +11392,7 @@
    "check": "scheduled",
    "lat": -14.2183,
    "lon": -169.0644,
-   "lowres": false,
+   "lowres": true,
    "name": "Vailulu'u",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11419,7 +11419,7 @@
    "check": "scheduled",
    "lat": -21.1445,
    "lon": -175.7397,
-   "lowres": false,
+   "lowres": true,
    "name": "Volcano 1",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11524,7 +11524,7 @@
    "check": "scheduled",
    "lat": -22.839,
    "lon": -176.4182,
-   "lowres": false,
+   "lowres": true,
    "name": "Volcano 8 (Pelorus Reef)",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11534,7 +11534,7 @@
    "check": "scheduled",
    "lat": -20.8557,
    "lon": -175.549,
-   "lowres": false,
+   "lowres": true,
    "name": "Volcano A",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11561,7 +11561,7 @@
    "check": "scheduled",
    "lat": -18.344,
    "lon": -174.3873,
-   "lowres": false,
+   "lowres": true,
    "name": "Volcano F",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11639,7 +11639,7 @@
    "check": "scheduled",
    "lat": -30.6297,
    "lon": -178.5124,
-   "lowres": false,
+   "lowres": true,
    "name": "Vulkanolog",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11683,7 +11683,7 @@
    "check": "scheduled",
    "lat": -15.0953,
    "lon": -173.7485,
-   "lowres": false,
+   "lowres": true,
    "name": "West Mata",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11797,7 +11797,7 @@
    "check": "scheduled",
    "lat": -37.5183,
    "lon": 177.1828,
-   "lowres": false,
+   "lowres": true,
    "name": "Whakaari (White Island)",
    "sensors": "s2+landsat",
    "tier": 1
@@ -11858,7 +11858,7 @@
    "check": "scheduled",
    "lat": 28.8134,
    "lon": 129.0017,
-   "lowres": false,
+   "lowres": true,
    "name": "Yokoatejima",
    "sensors": "s2+landsat",
    "tier": 2
@@ -11919,7 +11919,7 @@
    "check": "scheduled",
    "lat": 16.879,
    "lon": 145.8381,
-   "lowres": false,
+   "lowres": true,
    "name": "Zealandia Bank",
    "sensors": "s2+landsat",
    "tier": 2
