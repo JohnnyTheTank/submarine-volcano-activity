@@ -83,7 +83,7 @@ A pass with the sun lower than 15° raises no alert.
 At volcanoes where something always shows, such as reefs, shoals or a young island that is being eroded, a pass raises an alert only when it exceeds the zone's own past.
 
 In the low-resolution tier the areas of water of a different colour and of bright floating matter are measured in the daily image of each volcano, against the open ocean of the same image.
-The bars in the lower panel of a timeline are these daily values; they have not been reviewed one by one.
+The bars in the lower panel of a timeline are these daily values; they have not been reviewed one by one, except the days the AI review of the current monitor has judged (below).
 
 ## Episodes
 
@@ -105,6 +105,7 @@ Each episode also carries a review status, as earthquake catalogues do: "human-r
 The status carries the day of the author's review; passes added to an episode after that day were not part of it.
 
 The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after.
+From 10 December 2026 the same model also judges the days of the low-resolution lane that the screening ranks L2 or L3, from all passes of the day, geostationary images of the same day and earlier clear passes.
 Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away.
 The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.
 

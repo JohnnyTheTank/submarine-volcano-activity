@@ -53,7 +53,7 @@
 <tr><td>L3</td><td>Discoloured water of 1 km² or more and three times the threshold or more, or several reasons at once</td></tr>
 </tbody></table>
 <p>The threshold for discoloured water is 0.05 km². It is raised on passes with the sea only partly visible, on passes with sun glint, for white candidates and for Landsat, and it is never lower than twice the 75th percentile of the areas the zone showed in the past. A pass with the sun lower than 15° raises no alert. At volcanoes where something always shows, such as reefs, shoals or a young island that is being eroded, a pass raises an alert only when it exceeds the zone's own past.</p>
-<p>In the low-resolution tier the areas of water of a different colour and of bright floating matter are measured in the daily image of each volcano, against the open ocean of the same image. The bars in the lower panel of a timeline are these daily values; they have not been reviewed one by one.</p>
+<p>In the low-resolution tier the areas of water of a different colour and of bright floating matter are measured in the daily image of each volcano, against the open ocean of the same image. The bars in the lower panel of a timeline are these daily values; they have not been reviewed one by one, except the days the AI review of the current monitor has judged (below).</p>
 <h2>Episodes</h2>
 <p>An episode is a run of alert passes (L2 or L3) of one zone with no more than 21 days between neighbours. In the low-resolution survey it is a run of alert days. Of the low-resolution episodes, the list holds only those where discoloured water lay within 5 km of the zone centre on two days or more. Most of these were reviewed from the images; those at two reef zones were dismissed together, and a few are not reviewed.</p>
 <h2>Review</h2>
@@ -64,7 +64,7 @@
 <li>The author's verdict. The author, a volcanologist, read the reports and judged some of the cases himself.</li>
 </ol>
 <p>The field "Basis" of an episode says which stage its class comes from. Each episode also carries a review status, as earthquake catalogues do: "human-reviewed" when the author has judged it from the images, "AI-reviewed" when only the AI-assisted review has looked at it, and "automatic" when nobody has looked at it: it rests on the screening and a date match, or on a decision taken for its whole zone. The status carries the day of the author's review; passes added to an episode after that day were not part of it.</p>
-<p>The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after. Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away. The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.</p>
+<p>The current monitor's alerts are looked at by an AI model (Google Gemini) from the alert pass, a close-up of the candidate and the passes before and after. From 10 December 2026 the same model also judges the days of the low-resolution lane that the screening ranks L2 or L3, from all passes of the day, geostationary images of the same day and earlier clear passes. Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away. The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.</p>
 <p>The archives were searched twice in November 2026; the notes call the two runs the first and the second hindcast and refer to their reports. The second run kept the review of the first for every episode that overlaps an episode reviewed there. Where the two share no alert pass, the episode is listed as not reviewed; where they share only some, "Basis" says so. "The owner" in the review notes means the author of this database.</p>
 <h2>Classes</h2>
 <table><thead><tr><th>Class</th><th>Meaning</th></tr></thead><tbody>
@@ -170,7 +170,7 @@
 <tr><td>L3</td><td>変色水が 1 km² 以上でしきい値の 3 倍以上、または複数の理由が重なった</td></tr>
 </tbody></table>
 <p>変色水のしきい値は 0.05 km² を基本にし、海面が一部しか見えない通過、サングリントのある通過、白い候補、Landsat の通過では上げています。その区域に過去に出た面積の 75% 点の 2 倍を下回ることはありません。太陽高度が 15° より低い通過は警戒にしません。礁や浅瀬、侵食される若い島のように、いつも何かが写る火山では、その区域自身の過去の分布を超えたときだけ警戒にします。</p>
-<p>低解像度の系統では火山ごとの毎日の画像について、同じ画像の外洋と比べて色の違う水と明るい浮遊物の面積を測ります。時間軸の下段にある棒はこの毎日の値で、1 件ずつは判定していません。</p>
+<p>低解像度の系統では火山ごとの毎日の画像について、同じ画像の外洋と比べて色の違う水と明るい浮遊物の面積を測ります。時間軸の下段にある棒はこの毎日の値で、現行の監視の AI が判定した日 (下記) を除き、1 件ずつは判定していません。</p>
 <h2>エピソード</h2>
 <p>警戒 (L2 か L3) の通過が 1 つの区域で 21 日以内の間隔で続いたまとまりを 1 エピソードとします。低解像度の調査では警戒の日のまとまりです。低解像度のエピソードのうち一覧に載せているのは、変色水が区域の中心から 5 km 以内に 2 日以上出たものだけです。その大半は画像を見て判定しましたが、礁の 2 区域のものはまとめて棄却しており、未判定のものも少数あります。</p>
 <h2>判定</h2>
@@ -181,7 +181,7 @@
 <li>作者の判定。作者 (火山研究者) が報告書を読み、一部の事例を自分で判定しました。</li>
 </ol>
 <p>各エピソードの「根拠」の欄がどの段の結果かを示します。エピソードには地震のカタログにならって確認の状態も付けています。作者が画像を見て判定したものは human-reviewed、AI の判定だけのものは AI-reviewed、誰も見ていないものは automatic です。automatic に入るのは、ふるい分けと日付の照合だけのエピソードと、区域ごとにまとめて決めたエピソードです。確認の状態には作者が確認した日が付きます。その日よりあとにエピソードに加わった通過は、確認に含まれていません。</p>
-<p>現行の監視の警戒は、AI のモデル (Google の Gemini) が警戒の通過、候補の拡大図、前後の通過を見て判定します。その判定は、作者が判定するまでエピソードの区分を決め、確認の状態は AI-reviewed になります。この判定で警戒を取り消すことはありません。Tier 3 と 4 の区域を 1 年分調べたときの候補は、同じ図をもとに Anthropic の Claude Sonnet 5.5 が同じ方法で判定しました。火山の現象がある確率を 0.2 以上としたものなど、否定しきれない候補は作者に回しています。</p>
+<p>現行の監視の警戒は、AI のモデル (Google の Gemini) が警戒の通過、候補の拡大図、前後の通過を見て判定します。2026 年 12 月 10 日からは、低解像度の系統で L2 か L3 になった日も、その日の全通過、同じ日の静止衛星の画像、それより前の晴れた通過をもとに同じモデルが判定します。その判定は、作者が判定するまでエピソードの区分を決め、確認の状態は AI-reviewed になります。この判定で警戒を取り消すことはありません。Tier 3 と 4 の区域を 1 年分調べたときの候補は、同じ図をもとに Anthropic の Claude Sonnet 5.5 が同じ方法で判定しました。火山の現象がある確率を 0.2 以上としたものなど、否定しきれない候補は作者に回しています。</p>
 <p>保管庫の調査は 2026 年 11 月に 2 回行いました。所見では 1 回目の遡及調査、2 回目の遡及調査と呼び、それぞれの報告書に触れていることがあります。2 回目の調査では、1 回目に判定したエピソードと期間が重なるエピソードに、1 回目の判定を引き継ぎました。警戒の通過が 1 つも共通しない場合は未判定とし、一部だけが共通する場合は「根拠」の欄にそう書いています。所見の文章に出てくる「所有者」は、このデータベースの作者のことです。</p>
 <h2>区分</h2>
 <table><thead><tr><th>区分</th><th>意味</th></tr></thead><tbody>
