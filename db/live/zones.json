@@ -42,6 +42,8 @@
    "lon": 145.667,
    "lowres": true,
    "name": "Agrigan",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic: they were cloud (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません。雲の誤検知でした (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -233,6 +235,8 @@
    "lon": 125.4452,
    "lowres": true,
    "name": "Banua Wuhu",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic: they were cloud (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません。雲の誤検知でした (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -377,6 +381,8 @@
    "lon": 153.4854,
    "lowres": true,
    "name": "Chirinkotan",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -813,6 +819,8 @@
    "lon": 150.0977,
    "lowres": true,
    "name": "Dakataua",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -7608,6 +7616,8 @@
    "lon": -174.7853,
    "lowres": true,
    "name": "Home Reef",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are volcanic on some days and not on others (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、日によって火山性のことも、そうでないこともあります (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -7862,6 +7872,8 @@
    "lon": 141.3191,
    "lowres": true,
    "name": "Ioto",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -8391,6 +8403,8 @@
    "lon": 157.9739,
    "lowres": true,
    "name": "Kavachi",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -8698,6 +8712,8 @@
    "lon": 105.4099,
    "lowres": true,
    "name": "Krakatau",
+   "note_en": "The sea here seems to carry a persistent turbidity (probably from the tides in the strait), which raised many false alerts in the low-resolution images (VIIRS, OLCI). By eye these images cannot tell the persistent turbidity from volcanic turbidity; the days were recognised as volcanic only from the plume of Anak Krakatau (the author, 2026-12-10).",
+   "note_ja": "この海域には恒常的な濁り (おそらく海峡の潮汐の影響) があるようで、低解像度の画像 (VIIRS、OLCI) で多数の誤検知を起こしています。低解像度の画像の目視では恒常的な濁りと火山性の濁りを区別することは難しく、火山性と認めたのはアナク・クラカタウからの噴煙だけです (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -8898,6 +8914,8 @@
    "lon": -174.648,
    "lowres": true,
    "name": "Late",
+   "note_en": "In the low-resolution images (VIIRS, OLCI) of 2026-10-08, discoloured water spread over a wide area around the island and part of it was detected: anomalies away from the vent can be volcanic here (the author, 2026-12-10).",
+   "note_ja": "2026-10-08 の低解像度の画像 (VIIRS、OLCI) では、島の周辺の広い範囲に海水変色が広がっていて、その一部が検知されていました。ここでは火口から離れた異常も火山性のことがあります (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 2
   },
@@ -8908,6 +8926,8 @@
    "lon": -174.8533,
    "lowres": true,
    "name": "Lateiki",
+   "note_en": "In the low-resolution images (VIIRS, OLCI) of 2026-08-23, clear discoloured water streamed east from the vent and part of it was detected: anomalies away from the vent can be volcanic here (the author, 2026-12-10).",
+   "note_ja": "2026-08-23 の低解像度の画像 (VIIRS、OLCI) では、火口から東へ明瞭な海水変色がたなびいていて、その一部が検知されていました。ここでは火口から離れた異常も火山性のことがあります (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -9325,6 +9345,8 @@
    "lon": -177.1841,
    "lowres": true,
    "name": "Monowai",
+   "note_en": "The anomaly detected away from the vent in the low-resolution images (VIIRS, OLCI) of 2026-11-14 was volcanic (the author, 2026-12-10).",
+   "note_ja": "2026-11-14 の低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性でした (作者、2026-12-10)。",
    "sensors": "lowres_only",
    "tier": 1
   },
@@ -9688,6 +9710,8 @@
    "lon": 140.8804,
    "lowres": true,
    "name": "Nishinoshima",
+   "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -10149,6 +10173,8 @@
    "lon": 148.1143,
    "lowres": true,
    "name": "Ritter Island",
+   "note_en": "In the low-resolution images (VIIRS, OLCI) the place that was detected is blue-green on both images: it is considered a broad shoal (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で検知された場所は、2 枚とも同じ場所が青緑色に写っており、広い範囲の浅瀬と考えられます (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -10949,8 +10975,8 @@
    "lowres": true,
    "lowres_area": "polygon",
    "name": "Titan Ridge",
-   "note_en": "The last discoloured water that the detection picked up correctly is on the pass of 2026-09-17 00:37 UTC (Sentinel-2). On the next pass, 2026-09-24 00:18 (Landsat 8), the detection missed it, but by eye a faint band of discoloured water can be seen stretching south-west from the upper left of the zone's yellow outline. No discoloured water can be seen on the images after that, as of 2026-12-07 (the author, 2026-12-07).",
-   "note_ja": "正常に検知された最後の変色水は 2026-09-17 00:37 (UTC、Sentinel-2) の通過です。次の 2026-09-24 00:18 (Landsat 8) の通過では検知に失敗していますが、目視では区域の黄色い輪郭の左上から南西へ薄く変色水が伸びているのが確認できます。現時点 (2026-12-07) で、それ以降の画像には変色水は見えません (作者、2026-12-07)。",
+   "note_en": "The last discoloured water that the detection picked up correctly is on the pass of 2026-09-17 00:37 UTC (Sentinel-2). On the next pass, 2026-09-24 00:18 (Landsat 8), the detection missed it, but by eye a faint band of discoloured water can be seen stretching south-west from the upper left of the zone's yellow outline. No discoloured water can be seen on the images after that, as of 2026-12-07 (the author, 2026-12-07). In the low-resolution images (VIIRS, OLCI) the atolls and shoals were detected again and again as false alerts (the author, 2026-12-10).",
+   "note_ja": "正常に検知された最後の変色水は 2026-09-17 00:37 (UTC、Sentinel-2) の通過です。次の 2026-09-24 00:18 (Landsat 8) の通過では検知に失敗していますが、目視では区域の黄色い輪郭の左上から南西へ薄く変色水が伸びているのが確認できます。現時点 (2026-12-07) で、それ以降の画像には変色水は見えません (作者、2026-12-07)。低解像度の画像 (VIIRS、OLCI) では、環礁と浅瀬が繰り返し誤検知されていました (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
@@ -11800,6 +11826,8 @@
    "lon": 177.1828,
    "lowres": true,
    "name": "Whakaari (White Island)",
+   "note_en": "The places where the low-resolution images (VIIRS, OLCI) showed anomalies are all wide discoloration of the sea by plankton blooms. There may be volcanic discoloured water as well, but the two are hard to separate (the author, 2026-12-10).",
+   "note_ja": "低解像度の画像 (VIIRS、OLCI) で異常が検知された地点は、いずれもプランクトンのブルームによる広域的な海水変色です。火山性の海水変色もあるかもしれませんが、切り分けは困難です (作者、2026-12-10)。",
    "sensors": "s2+landsat",
    "tier": 1
   },
