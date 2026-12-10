@@ -377,7 +377,7 @@ function renderLowresDay(d) {
     ...(Number(d.dw_two_pass_km2) > 0 ? row(t("v.low.two"), `${fmtNum(d.dw_two_pass_km2, 2)} km²`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
       classBadge(e.class, true))) : [])),
-  el("p", { class: "notice", text: t("v.low.card") + (d.larea === "polygon" ? " " + t("v.low.areaPolygon") : "") }));
+  el("p", { class: "notice", text: `${t("v.low.card")} ${t(d.larea === "polygon" ? "v.low.areaPolygon" : "v.low.areaCircle")}` }));
 }
 
 /** Scroll to the card of an episode; a dismissed one is listed first if the list hides them. */
