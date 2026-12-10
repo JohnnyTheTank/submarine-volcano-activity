@@ -265,9 +265,12 @@ export function quicklookURL(base, p) {
   return `${base}/ql/${p.zone_id}/${p.zone_id}_${stamp}_${p.sat}.jpg${v}`;
 }
 
+/** Drawing of the cards of low-resolution days, as LIVE_DRAWING (2: passes named in full, 2026-12-10). */
+export const LOWRES_DRAWING = 2;
+
 /** URL of the card of a low-resolution day of the live part (all passes of the day, as the AI review saw them). */
 export function lowresURL(base, d) {
-  return `${base}/lowres/${d.lzone}/${d.lzone}_${d.date.replaceAll("-", "")}.jpg`;
+  return `${base}/lowres/${d.lzone}/${d.lzone}_${d.date.replaceAll("-", "")}.jpg?d=${LOWRES_DRAWING}`;
 }
 
 /** The satellite of a pass by its full name (the tables keep the short code). */
