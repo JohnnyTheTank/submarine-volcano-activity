@@ -313,13 +313,14 @@ listed episodes out; the tables of `db/legacy/` keep everything. Made by `tools/
 `db/live/` is written by the current monitoring system after each scheduled run: the tables below,
 for the zones it watches (the areas of tiers 1 and 2 that are not left out). Its high-resolution
 passes are Sentinel-2 and Landsat 8 and 9 scenes read on Google Earth Engine; its low-resolution
-days are VIIRS images of NASA's GIBS, read for the zones that the archive's survey also covered.
+days are VIIRS images of NASA's GIBS and Sentinel-3 OLCI water-leaving reflectance, read for every
+watched zone.
 
 | File | Content |
 |---|---|
 | `zones.json` | The watched zones (`name`, `tier`, `baseline_class`, `sensors`, `lowres`, `lat`, `lon`, `check`, and the author's note on the zone in `note_en` and `note_ja` where there is one, shown on the area page) and the areas left out with the reason (`excluded`). `check` is `scheduled` for a zone of the scheduled monitor (Tier 1–2) and `screening` for a zone looked at once over a past year (Tier 3–4), which also has `period_start` and `period_end` (the first and last day), `images` (where the images were read: `earth-search` for Sentinel-2 through Element 84 Earth Search, `earth-engine` for Landsat through Google Earth Engine) and `review` (the model that reviewed the candidates) |
 | `passes/<zone_id>.csv` | Every pass, with the columns of `legacy/passes/`. `img` is `1` once the quicklook is in the image store |
-| `lowres/<zone_id>.csv` | Days of the low-resolution lane: `date`, `src` (`viirs`), `n_passes`, `cls`, `level`, `dw_km2`, `bright_km2` (bright patches, which answer to cloud), `dw_two_pass_km2` (discoloured water seen on two passes of the day) |
+| `lowres/<zone_id>.csv` | Days of the low-resolution lane: `date`, `src` (`viirs`, `olci` or `viirs+olci`), `n_passes`, `cls`, `level`, `dw_km2`, `bright_km2` (bright patches, which answer to cloud), `dw_two_pass_km2` (discoloured water seen on two passes of the day), `img` (`1` once the card of an L2 or L3 day is in the image store, at `lowres/<zone_id>/<zone_id>_<YYYYMMDD>.jpg`: one row per pass of the day with true colour, the same stretched about the open sea with the anomaly outlined, and false colour) |
 | `episodes.csv` | Episodes, with the columns of `legacy/episodes.csv`. `volcano_id` and `zone_id` are the live zone; the low-resolution episodes are `W-<zone>_<YYYYMMDD>` |
 | `known_periods.csv` | The eruption periods of the monitor's own list (`source` `own`); `continuing` is `yes` for a period without an end |
 | `runs.csv` | One row per run: `run`, `time`, `n_obs`, `n_alerts`, `n_gated`, `n_lowres_alerts` |

@@ -265,6 +265,15 @@ export function quicklookURL(base, p) {
   return `${base}/ql/${p.zone_id}/${p.zone_id}_${stamp}_${p.sat}.jpg${v}`;
 }
 
+/** URL of the card of a low-resolution day of the live part (all passes of the day, as the AI review saw them). */
+export function lowresURL(base, d) {
+  return `${base}/lowres/${d.lzone}/${d.lzone}_${d.date.replaceAll("-", "")}.jpg`;
+}
+
+/** The satellite of a pass by its full name (the tables keep the short code). */
+const SAT_NAMES = { S2A: "Sentinel-2A", S2B: "Sentinel-2B", S2C: "Sentinel-2C", S2D: "Sentinel-2D", L8: "Landsat 8", L9: "Landsat 9" };
+export function satName(code) { return SAT_NAMES[code] || code; }
+
 export function showError(container, err) {
   console.error(err);
   const detail = err && err.message ? err.message : "";

@@ -97,3 +97,13 @@ First publication.
   reviewed on 2026-11-14.
 - Classes now: 95 known, 77 likely, 76 possible, 214 recurrent, 22 airborne, 161 undetermined, 3,180
   not volcanic, 100 unreviewed; 242 `human-reviewed`, 3,445 `ai-reviewed`, 238 `automatic`.
+
+## 2026-12-10
+
+- The live low-resolution day tables (`db/live/lowres/`) have a column `img`. The card of every L2
+  or L3 day, one row per pass of the day as the AI review sees it, is in the image store at
+  `lowres/<zone_id>/<zone_id>_<YYYYMMDD>.jpg`, and the area pages show these days among the pass
+  images.
+- A cause `neighbour_volcano` (activity of a neighbouring volcano): a low-resolution verdict
+  concerns the volcano of the zone, and a plume or discoloured water from another volcano is not
+  volcanic for it (the author's decision of 2026-12-09).

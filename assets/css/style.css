@@ -251,6 +251,7 @@ button.chip[aria-pressed="false"] { opacity: .45; }
 .viewer { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: .8rem; margin-top: .8rem; align-items: start; }
 .viewer figure { margin: 0; background: #000; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
 .viewer figure img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: #000; image-rendering: auto; }
+.viewer figure img.card { aspect-ratio: auto; background: #fff; }
 .viewer .halves { display: grid; grid-template-columns: 1fr 1fr; color: #cfcfcf; font-size: .76rem; background: #111; }
 .viewer .halves span { padding: .15rem .5rem; }
 .viewer .info { font-size: .88rem; }
@@ -264,6 +265,11 @@ button.chip[aria-pressed="false"] { opacity: .45; }
 .strip img { display: block; width: 116px; height: 116px; object-fit: cover; object-position: left center; border-radius: 2px; }
 .strip .cap { position: absolute; left: 0; right: 0; bottom: 0; font-size: .68rem; color: #fff; background: rgba(0, 0, 0, .55); padding: 0 .25rem; text-align: left; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; align-items: center; }
 .strip .cap .dot { width: 8px; height: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .6); }
+/* A low-resolution day: the card's first panel (true colour of the first pass), cut out of the card. */
+.strip button.lowres { border-top-color: var(--c-lowres); }
+.strip button.lowres[aria-current="true"] { border-color: var(--accent); }
+.strip .crop { display: block; width: 116px; height: 116px; overflow: hidden; position: relative; border-radius: 2px; background: #fff; }
+.strip .crop img { position: absolute; left: 0; top: -7px; width: 353px; height: auto; max-width: none; object-fit: fill; border-radius: 0; }
 .episodes { display: grid; gap: .5rem; }
 .episode { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .8rem; border-left: 4px solid var(--muted); }
 .episode.known { border-left-color: var(--c-known); }
@@ -278,6 +284,8 @@ button.chip[aria-pressed="false"] { opacity: .45; }
 .episode .dates { font-weight: 650; font-variant-numeric: tabular-nums; }
 .episode .nums { color: var(--ink-2); font-size: .86rem; }
 .episode .note { margin: .3rem 0 0; max-width: 100ch; }
+.episode .note.folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.episode .fold .linkish { margin: .1rem 0 0; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem; }
 .episode .extra { color: var(--ink-2); font-size: .86rem; margin: .2rem 0 0; }
 .episode .extra b { color: var(--ink); font-weight: 600; }
 .episode .actions { margin-top: .35rem; display: flex; gap: .4rem; flex-wrap: wrap; }

@@ -1,7 +1,7 @@
 // Timeline of one volcano on a canvas: episodes, high-resolution passes, low-resolution days.
 // Each panel has its own single y scale; the x axis (time) is shared.
 
-import { cssVar, t, classLabel, fmtNum, phenomena, RANK } from "./common.js";
+import { cssVar, t, classLabel, fmtNum, phenomena, RANK, satName } from "./common.js";
 
 const DAY = 86400000;
 const MEASURED = 0.05;   // km2: the base threshold; smaller candidates are not drawn
@@ -279,7 +279,9 @@ export class Timeline {
 
   // ------------------------------------------------------------------ interaction
 
-  nearest(px, py) {
+  /** The item nearest to a point: a pass, or a low-resolution day in the lower band. `pick` (item, inLow)
+   *  leaves out items that cannot be chosen. */
+  nearest(px, py, pick = null) {
     const L = this.L;
     if (!L || px < L.x0 - 8 || px > L.x1 + 8) return null;
     const inLow = L.lowres && py >= L.lowres[0] && (!L.hires || py > L.rugs[1] + 4);
@@ -288,6 +290,7 @@ export class Timeline {
     // Alerts win over quiet passes at the same distance: the reader aims at the dots.
     for (const item of pool) {
       if (item.t < this.range[0] - DAY || item.t > this.range[1] + DAY) continue;
+      if (pick && !pick(item, inLow)) continue;
       const dx = Math.abs(this.x(item.t, L) - px);
       const dAdj = dx - (item.alert && (inLow || this.visible(item)) ? 3 : 0);
       if (dAdj < bestD) { bestD = dAdj; best = item; }
@@ -312,7 +315,7 @@ export class Timeline {
       line(t("v.pass.dw"), `${fmtNum(it.dw, 2)} km²`);
       line(t("v.pass.level"), it.level);
     } else {
-      line(`UTC · ${it.sat} · ${it.zone_id}`, it.time.replace("T", " "));
+      line(`UTC · ${satName(it.sat)} · ${it.zone_id}`, it.time.replace("T", " "));
       if (it.alert) {
         const e = this.byEpisode.get(it.episode_id);
         line(phenomena(it.reasons), it.level);
@@ -371,8 +374,9 @@ export class Timeline {
       this.pointers.delete(e.pointerId);
       if (this.pointers.size < 2) this.pinch = null;
       if (p && this.drag && !this.drag.moved && e.type === "pointerup") {
-        const hit = this.nearest(p.x, p.y);
-        if (hit && !hit.lowres) { this.selected = hit.item; this.onSelect(hit.item); this.draw(); }
+        // A low-resolution day can be chosen when its image is in the store.
+        const hit = this.nearest(p.x, p.y, (it, low) => !low || it.img);
+        if (hit) { this.selected = hit.item; this.onSelect(hit.item); this.draw(); }
       }
     };
     c.addEventListener("pointerup", up);

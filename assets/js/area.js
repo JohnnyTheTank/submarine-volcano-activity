@@ -6,7 +6,7 @@
 import {
   CLASSES, RANK, DB, LANG, t, el, clear, add, renderChrome, loadJSON, loadCSV, onLang, onTheme, applyI18n, cssVar,
   countryName, classLabel, classBadge, phenomena, fmtNum, fmtInt, fmtLatLon, dateRange, noteText,
-  quicklookURL, showError,
+  quicklookURL, lowresURL, satName, showError,
 } from "./common.js";
 import { Timeline, ms, DAY } from "./timeline.js";
 import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText } from "./data.js";
@@ -87,7 +87,8 @@ async function load() {
     Promise.all(A.legacy.map((v) => loadCSV(`${LEGACY}passes/${v}.csv`, { optional: true }))),
     Promise.all(A.live.map((z) => loadCSV(`${LIVE}passes/${z}.csv`, { optional: true }))),
     Promise.all(lowVols.map((v) => loadCSV(`${LEGACY}lowres/${v}.csv`, { optional: true }))),
-    Promise.all(A.live.filter((z) => (LZ[z] || {}).lowres).map((z) => loadCSV(`${LIVE}lowres/${z}.csv`, { optional: true }))),
+    Promise.all(A.live.filter((z) => (LZ[z] || {}).lowres).map((z) => loadCSV(`${LIVE}lowres/${z}.csv`, { optional: true })
+      .then((rows) => rows.map((r) => ({ ...r, lzone: z }))))),
     loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
     loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
@@ -105,6 +106,15 @@ async function load() {
     .filter((d) => (seenDay.has(d.date) ? false : (seenDay.add(d.date), true)))
     .map((d) => ({ ...d, t: ms(d.date), dw: Number(d.dw_km2 || 0), alert: d.level === "L2" || d.level === "L3" }))
     .sort((a, b) => a.t - b.t);
+  // An alert day of the live part whose card is in the image store is shown like a pass: in the strip and
+  // the viewer, with the low-resolution episode it belongs to.
+  const lowEps = episodes.filter((e) => e.tier === "lowres" && e.part === "live");
+  for (const d of lowres) {
+    d.kind = "lowres";
+    d.img = d.part === "live" && d.alert && d.img === "1";
+    const e = d.alert && lowEps.find((x) => x.zone_id === `W-${d.lzone}` && x.start <= d.date && d.date <= x.end);
+    d.episode_id = e ? e.episode_id : "";
+  }
   figures = fg.filter((f) => A.legacy.includes(f.volcano_id) && (zoneArea.get(`${f.volcano_id}-A`) || id) === id);
   ring = rw.filter((r) => mine.has(siteOf(r.zone_id)));
   bands = ab.filter((r) => mine.has(siteOf(r.zone_id)));
@@ -245,7 +255,9 @@ function drawMap(box) {
 // ------------------------------------------------------------------ timeline and viewer
 
 function zonePasses() { return S.zone ? passes.filter((p) => p.site === S.zone) : passes; }
-function viewable() { return zonePasses().filter((p) => p.img); }
+function viewable() {
+  return [...zonePasses().filter((p) => p.img), ...lowres.filter((d) => d.img)].sort((a, b) => a.t - b.t);
+}
 function isShownAlert(p) {
   if (!p.alert) return false;
   const e = chart.byEpisode.get(p.episode_id);
@@ -296,9 +308,12 @@ function renderStrip() {
   for (const p of list) {
     const e = chart.byEpisode.get(p.episode_id);
     const cls = isShownAlert(p) ? (e ? e.class : "unreviewed") : null;
-    const b2 = el("button", { type: "button", title: `${p.time.replace("T", " ")} UTC · ${p.sat}`, "aria-current": String(p === S.selected), onclick: () => select(p) },
-      el("img", { loading: "lazy", alt: "", src: quicklookURL(meta.image_base, p), width: 116, height: 116 }),
-      el("span", { class: "cap" }, p.time.slice(0, 10), cls ? el("i", { class: `dot ${cls}` }) : null));
+    const low = p.kind === "lowres";
+    const b2 = el("button", { type: "button", class: low ? "lowres" : null, "aria-current": String(p === S.selected), onclick: () => select(p),
+      title: low ? `${p.date} · ${t("tier.lowres")} · ${p.src.toUpperCase()}` : `${p.time.replace("T", " ")} UTC · ${satName(p.sat)}` },
+      low ? el("span", { class: "crop" }, el("img", { loading: "lazy", alt: "", src: lowresURL(meta.image_base, p) }))
+        : el("img", { loading: "lazy", alt: "", src: quicklookURL(meta.image_base, p), width: 116, height: 116 }),
+      el("span", { class: "cap" }, low ? p.date : p.time.slice(0, 10), cls ? el("i", { class: `dot ${cls}` }) : null));
     b2._pass = p;
     box.append(b2);
   }
@@ -313,9 +328,13 @@ function renderPass() {
     info.append(el("p", { class: "notice", text: t("v.image.none") }));
     return;
   }
+  // The labels of the two halves belong to a quicklook; a low-resolution card labels its own panels.
+  document.querySelector("#viewer-section .halves").hidden = p.kind === "lowres";
+  img.classList.toggle("card", p.kind === "lowres");
+  if (p.kind === "lowres") { renderLowresDay(p); return; }
   const url = quicklookURL(meta.image_base, p);
   img.hidden = false;
-  img.alt = `${areaName(A)} ${p.time} UTC ${p.sat}`;
+  img.alt = `${areaName(A)} ${p.time} UTC ${satName(p.sat)}`;
   img.onerror = () => { img.hidden = true; info.prepend(el("p", { class: "error", text: t("v.image.missing") })); };
   img.src = url;
   open.hidden = false; open.href = url;
@@ -324,7 +343,7 @@ function renderPass() {
   const has = (x) => Number(x) > 0;
   info.append(el("dl", {},
     ...row(t("v.pass.time"), p.time.replace("T", " ")),
-    ...row(t("v.pass.sat"), p.sat),
+    ...row(t("v.pass.sat"), satName(p.sat)),
     ...row(t("v.pass.zone"), p.zone_id),
     ...row(t("v.pass.cls"), `${p.cls} · ${t("v.pass.cls." + p.cls)}`),
     ...row(t("v.pass.level"), p.level + (p.reasons ? ` · ${phenomena(p.reasons)}` : "")),
@@ -336,6 +355,29 @@ function renderPass() {
     ...(has(p.ap_km2) ? row(t("v.pass.ap"), `${fmtNum(p.ap_km2, 2)} km²`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
       classBadge(e.class, true))) : [])));
+}
+
+/** The card of a low-resolution day in the viewer, with what the screening measured on it. */
+function renderLowresDay(d) {
+  const info = clear($("pass-info")), img = $("ql"), open = $("ql-open");
+  const url = lowresURL(meta.image_base, d);
+  img.hidden = false;
+  img.alt = `${areaName(A)} ${d.date} ${t("tier.lowres")} ${d.src.toUpperCase()}`;
+  img.onerror = () => { img.hidden = true; info.prepend(el("p", { class: "error", text: t("v.image.missing") })); };
+  img.src = url;
+  open.hidden = false; open.href = url;
+  const e = chart.byEpisode.get(d.episode_id);
+  const row = (k, v) => (v === "" || v === null || v === undefined ? [] : [el("dt", { text: k }), el("dd", {}, v)]);
+  info.append(el("dl", {},
+    ...row(t("v.low.day"), d.date),
+    ...row(t("v.low.images"), `${t("tier.lowres")} · ${d.src.toUpperCase()}`),
+    ...row(t("v.low.passes"), d.n_passes),
+    ...row(t("v.pass.level"), d.level),
+    ...row(t("v.pass.dw"), `${fmtNum(d.dw, 2)} km²`),
+    ...(Number(d.dw_two_pass_km2) > 0 ? row(t("v.low.two"), `${fmtNum(d.dw_two_pass_km2, 2)} km²`) : []),
+    ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
+      classBadge(e.class, true))) : [])),
+  el("p", { class: "notice", text: t("v.low.card") }));
 }
 
 /** Scroll to the card of an episode; a dismissed one is listed first if the list hides them. */
@@ -396,7 +438,7 @@ function setupTimeline() {
   renderLegend();
   const own = [(A.liveZone || {}).baseline_class, ...legacyVols.map((v) => v.baseline_class)].some((b) => b && b !== "quiet");
   $("own-history").hidden = !own || !passes.length;
-  if (passes.some((p) => p.img)) $("viewer-section").hidden = false;
+  if (passes.some((p) => p.img) || lowres.some((d) => d.img)) $("viewer-section").hidden = false;
 
   // What to show first: the episode asked for, else the latest significant one.
   const order = (e) => [RANK[e.class] <= 2 ? 0 : e.class === "nonvolcanic" ? 2 : 1, -e.t1];
@@ -404,8 +446,8 @@ function setupTimeline() {
     || [...episodes].sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1])[0];
   if (wantEpisode && pick) showEpisode(pick, false);
   else {
-    const p = pick && passByKey.get(pick.peak);
-    if (p && p.img) select(p); else { const v = viewable(); if (v.length) select(v[v.length - 1]); else renderStrip(); }
+    const p = pick && frameOf(pick);
+    if (p) select(p); else { const v = viewable(); if (v.length) select(v[v.length - 1]); else renderStrip(); }
   }
 }
 
@@ -420,9 +462,17 @@ function showEpisode(e, scroll = true) {
   if (refeed) { feedChart(); renderLegend(); }
   const pad = Math.max(60 * DAY, (e.t1 - e.t0) * 0.6);
   chart.setRange(e.t0 - pad, e.t1 + pad + DAY);
-  const p = passByKey.get(e.peak);
-  if (p && p.img) select(p);
+  const p = frameOf(e);
+  if (p) select(p);
   if (scroll) $("timeline-section").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** The image that stands for an episode: its peak pass, or for a low-resolution episode its peak day
+ *  (else its largest day) with a card. */
+function frameOf(e) {
+  if (e.tier !== "lowres") { const p = passByKey.get(e.peak); return p && p.img ? p : null; }
+  const days = lowres.filter((d) => d.img && d.episode_id === e.episode_id);
+  return days.find((d) => d.date === e.peak) || days.sort((a, b) => b.dw - a.dw)[0] || null;
 }
 
 // ------------------------------------------------------------------ episodes
@@ -454,7 +504,7 @@ function renderEpisodes() {
           phenomena(e.phenomena), e.max_dw_km2 && Number(e.max_dw_km2) > 0 ? t("v.ep.maxdw", { v: fmtNum(e.max_dw_km2, 2) }) : "",
           t(low ? "v.ep.days" : "v.ep.passes", { a: e.n_detect, u: e.n_seen }), e.sensors, low ? "" : e.zone_id,
         ].filter(Boolean).join(" · ") })),
-      note.text ? el("p", { class: "note", lang: note.fallback ? (LANG === "ja" ? "en" : "ja") : null, text: note.text }) : null,
+      note.text ? foldable(el("p", { class: "note", lang: note.fallback ? (LANG === "ja" ? "en" : "ja") : null, text: note.text })) : null,
       extra(t("v.ep.cause"), e.class === "nonvolcanic" && e.cause ? t("cause." + e.cause) : ""),
       extra(t("v.ep.known"), e.known_ref),
       extra(t("v.ep.owner"), owner.text),
@@ -465,6 +515,23 @@ function renderEpisodes() {
         el("button", { type: "button", class: "btn", text: t("v.ep.show"), onclick: () => showEpisode(e) }),
         e.image ? el("a", { class: "btn", href: `${meta.image_base}/${e.image}`, target: "_blank", rel: "noopener", text: t("v.ep.sheet") }) : null)));
   }
+}
+
+/** A long note shows its first lines; a button opens and folds it (only when the text is longer). */
+function foldable(p) {
+  p.classList.add("folded");
+  const box = el("div", { class: "fold" }, p);
+  requestAnimationFrame(() => {
+    if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove("folded"); return; }
+    const b = el("button", { type: "button", class: "linkish", text: t("v.note.more"), "aria-expanded": "false" });
+    b.onclick = () => {
+      const open = p.classList.toggle("folded") === false;
+      b.textContent = t(open ? "v.note.less" : "v.note.more");
+      b.setAttribute("aria-expanded", String(open));
+    };
+    box.append(b);
+  });
+  return box;
 }
 
 // ------------------------------------------------------------------ figures, records, zones
