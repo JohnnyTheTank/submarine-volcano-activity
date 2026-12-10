@@ -1,19 +1,20 @@
 {
- "generated": "2026-12-10T00:03Z",
+ "generated": "2026-12-10T02:59Z",
  "last_run": "20261210_0830",
  "first_pass": "2013-04-03",
- "last_pass": "2026-12-09",
+ "last_pass": "2026-12-10",
  "zones": 674,
  "passes": 205366,
  "quicklooks": 94786,
- "episodes": 2495,
+ "episodes": 2496,
  "episodes_by_class": {
   "airborne": 4,
   "known": 17,
   "likely": 437,
-  "nonvolcanic": 1887,
+  "nonvolcanic": 1886,
   "possible": 130,
-  "undetermined": 20
+  "undetermined": 20,
+  "unreviewed": 2
  },
  "runs": 8,
  "image_base": "https://gis.ikgm.net/submvolc"
