@@ -10947,6 +10947,7 @@
    "lat": -3.1355,
    "lon": 147.8895,
    "lowres": true,
+   "lowres_area": "polygon",
    "name": "Titan Ridge",
    "note_en": "The last discoloured water that the detection picked up correctly is on the pass of 2026-09-17 00:37 UTC (Sentinel-2). On the next pass, 2026-09-24 00:18 (Landsat 8), the detection missed it, but by eye a faint band of discoloured water can be seen stretching south-west from the upper left of the zone's yellow outline. No discoloured water can be seen on the images after that, as of 2026-12-07 (the author, 2026-12-07).",
    "note_ja": "正常に検知された最後の変色水は 2026-09-17 00:37 (UTC、Sentinel-2) の通過です。次の 2026-09-24 00:18 (Landsat 8) の通過では検知に失敗していますが、目視では区域の黄色い輪郭の左上から南西へ薄く変色水が伸びているのが確認できます。現時点 (2026-12-07) で、それ以降の画像には変色水は見えません (作者、2026-12-07)。",
