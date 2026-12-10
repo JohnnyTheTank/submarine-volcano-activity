@@ -54,6 +54,7 @@ VIIRS images of NASA GIBS (NOAA-20 and NOAA-21) and the Sentinel-3 OLCI water re
 EUMETSAT's near-real-time service about two hours after the pass (from the Planetary Computer, a few
 days later, when that service cannot be reached). Until 9 December 2026 it read the VIIRS images
 only, and only for the areas that Sentinel-2 does not image.
+The candidates are found in the water reflectance; the pictures of a day show each OLCI pass in natural colour, drawn from the Level-1 product (top-of-atmosphere reflectance, as Copernicus Browser shows OLCI), from 10 December 2026 on.
 
 ## Screening
 

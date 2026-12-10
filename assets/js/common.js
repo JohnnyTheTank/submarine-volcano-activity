@@ -266,8 +266,9 @@ export function quicklookURL(base, p) {
 }
 
 /** Drawing of the cards of low-resolution days, as LIVE_DRAWING (2: passes named in full, 2026-12-10;
- *  3: Titan Ridge judged and drawn on its polygon, 2026-12-10). */
-export const LOWRES_DRAWING = 3;
+ *  3: Titan Ridge judged and drawn on its polygon, 2026-12-10; 4: OLCI passes as natural true colour
+ *  from the Level-1 product, 2026-12-10). */
+export const LOWRES_DRAWING = 4;
 
 /** URL of the card of a low-resolution day of the live part (all passes of the day, as the AI review saw them). */
 export function lowresURL(base, d) {
