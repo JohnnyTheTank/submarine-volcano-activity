@@ -28,6 +28,7 @@ The author chose them from the volcano list of the Smithsonian's Global Volcanis
 Each volcano has monitoring zones.
 A high-resolution zone is a circle of 2 to 20 km radius around a summit, a vent or a caldera; there are 193 of them at 169 volcanoes.
 The low-resolution zone is one circle of 30 km radius per volcano.
+In the live monitor a zone whose circle takes in reefs or shoals far from the volcano is judged on its own polygon instead (Titan Ridge, from 2026-12-10).
 Sentinel-2 and Landsat do not image 35 of the volcanoes, which are watched in low-resolution imagery only.
 
 ## Areas of interest

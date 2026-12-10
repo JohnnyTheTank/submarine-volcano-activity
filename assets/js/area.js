@@ -88,7 +88,7 @@ async function load() {
     Promise.all(A.live.map((z) => loadCSV(`${LIVE}passes/${z}.csv`, { optional: true }))),
     Promise.all(lowVols.map((v) => loadCSV(`${LEGACY}lowres/${v}.csv`, { optional: true }))),
     Promise.all(A.live.filter((z) => (LZ[z] || {}).lowres).map((z) => loadCSV(`${LIVE}lowres/${z}.csv`, { optional: true })
-      .then((rows) => rows.map((r) => ({ ...r, lzone: z }))))),
+      .then((rows) => rows.map((r) => ({ ...r, lzone: z, larea: (LZ[z] || {}).lowres_area || "circle" }))))),
     loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
     loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
@@ -377,7 +377,7 @@ function renderLowresDay(d) {
     ...(Number(d.dw_two_pass_km2) > 0 ? row(t("v.low.two"), `${fmtNum(d.dw_two_pass_km2, 2)} km²`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
       classBadge(e.class, true))) : [])),
-  el("p", { class: "notice", text: t("v.low.card") }));
+  el("p", { class: "notice", text: t("v.low.card") + (d.larea === "polygon" ? " " + t("v.low.areaPolygon") : "") }));
 }
 
 /** Scroll to the card of an episode; a dismissed one is listed first if the list hides them. */

@@ -107,3 +107,6 @@ First publication.
 - A cause `neighbour_volcano` (activity of a neighbouring volcano): a low-resolution verdict
   concerns the volcano of the zone, and a plume or discoloured water from another volcano is not
   volcanic for it (the author's decision of 2026-12-09).
+- Titan Ridge's low-resolution days are judged on its polygon instead of the 30 km circle, which took
+  in the reefs 20 to 30 km to its south (the author, 2026-12-10). Its alert days from 2026-08-11 fell
+  from 63 to 9, all in 2026-08-11 to 08-26; the days after that were the reefs.
