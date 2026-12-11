@@ -1166,8 +1166,8 @@ protector-shoal,2024-12-08T11:37,S2A,Q,0,LQ,,,,,,,,,,,0
 protector-shoal,2024-12-10T11:27,S2B,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-13T11:37,S2B,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-15T11:16,L8,C,0,L0,,,,,,,,,,,0
-protector-shoal,2024-12-15T11:27,S2A,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-15T11:27,S2C,C,0,L0,,,,,,,,,,,0
+protector-shoal,2024-12-15T11:27,S2A,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-16T11:10,L9,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-18T11:37,S2A,C,0,L0,,,,,,,,,,,0
 protector-shoal,2024-12-20T11:27,S2B,A,0.87,L1,,0,,,,0,,0,0,,1
@@ -1540,3 +1540,4 @@ protector-shoal,2026-12-03T11:37,S2B,Q,0,LQ,,,,,,,,,,,0
 protector-shoal,2026-12-05T11:27,S2C,Q,0.03,LQ,,,,,,,,,,,0
 protector-shoal,2026-12-06T11:10,L9,Q,0,LQ,,,,,,,,,,,0
 protector-shoal,2026-12-08T11:37,S2C,C,0,L0,,,,,,,,,,,0
+protector-shoal,2026-12-10T11:27,S2B,C,0,L0,,,,,,,,,,,0
