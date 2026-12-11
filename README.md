@@ -1,5 +1,7 @@
 # Submarine Volcano Activity Database
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=submarine-volcano-discolouration)
+
 A satellite record of shallow submarine volcanoes worldwide since 2013: discoloured water,
 floating pumice, new land, thermal anomalies and bands in the air seen in Sentinel-2, Landsat and
 low-resolution imagery, with the reviews of the detections. The record is shown by the author's
